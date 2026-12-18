@@ -1,0 +1,232 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta name="generator" content="JSDoc 3.6.11">
+  <meta charset="utf-8">
+  <title>election-helpers 0.4.0 &raquo; Source: src/tally.js</title>
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Karla:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Noto+Serif:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Inconsolata:500" type="text/css">
+  <link href="css/baseline.css" rel="stylesheet">
+</head>
+
+<body onload="prettyPrint()">
+  <nav id="jsdoc-navbar" role="navigation" class="jsdoc-navbar">
+    <div id="jsdoc-navbar-container">
+      <div id="jsdoc-navbar-content">
+        <a href="index.html" class="jsdoc-navbar-package-name">election-helpers 0.<wbr>4.<wbr>0</a>
+      </div>
+    </div>
+  </nav>
+  <div id="jsdoc-body-container">
+    <div id="jsdoc-content">
+      <div id="jsdoc-content-container">
+        <div id="jsdoc-banner" role="banner">
+        </div>
+        <div id="jsdoc-main" role="main">
+          <header class="page-header">
+            <h1>Source: src/tally.js</h1>
+          </header>
+          <article>
+            <pre class="prettyprint linenums"><code>/**
+ * Tallying — &quot;how many votes did each candidate get?&quot; from rows as delivered.
+ *
+ * Results arrive in different shapes with respect to vote MODE (election day,
+ * early, absentee, mail, provisional…). Per candidate, a source may give:
+ *   - only a TOTAL row,
+ *   - per-mode rows AND a TOTAL row (e.g. Utah 2020 county returns, whose mode
+ *     rows are all zero),
+ *   - only per-mode rows, no TOTAL (e.g. Georgia 2020: ELECTION DAY / ABSENTEE /
+ *     ADVANCED VOTING / PROV).
+ *
+ * The rule, applied per (unit, candidate) — never per unit:
+ *   - if the candidate has TOTAL rows, their sum is the candidate&#x27;s votes;
+ *   - otherwise the sum of all of the candidate&#x27;s rows is.
+ * Several TOTAL rows for one candidate are distinct ballot lines (fusion voting,
+ * an &quot;OTHER&quot; candidate carrying GREEN + OTHER lines) and are summed. The
+ * candidate&#x27;s &#x60;party&#x60; is the line that carried the most votes (by the same
+ * TOTAL-else-modes rule), not whichever row came first: Jamaal Bowman (NY-16,
+ * 2022) won on DEMOCRAT 127,024 + WORKING FAMILIES 6,543 and is a Democrat even
+ * when the WFP row is delivered first. &#x60;parties&#x60; lists every line, most votes
+ * first (ties keep input order). Any mode
+ * that isn&#x27;t TOTAL is a component, so new mode vocabularies need no whitelist.
+ * When both exist and the modes don&#x27;t add up to the TOTAL, the TOTAL wins and the
+ * candidate carries a &#x60;modes-mismatch&#x60; warning.
+ *
+ * Never derive candidate votes from a &#x60;totalvotes&#x60; column — it&#x27;s a ballots-cast
+ * denominator at best, and often wrong at aggregate levels.
+ */
+
+/**
+ * Is this mode label the aggregate (not a component)? TOTAL in any case, or no mode at all.
+ * @param {string|null|undefined} mode
+ * @returns {boolean}
+ * @example isTotalMode(&#x27;TOTAL&#x27;) // true
+ * @example isTotalMode(&#x27;ELECTION DAY&#x27;) // false
+ * @example isTotalMode(null) // true — a row with no mode is a total
+ */
+export function isTotalMode(mode) {
+  return (
+    mode &#x3D;&#x3D; null ||
+    String(mode).trim() &#x3D;&#x3D;&#x3D; &#x27;&#x27; ||
+    /^total$/i.test(String(mode).trim())
+  );
+}
+
+/**
+ * One tally per candidate from raw result rows for a single unit (county, state, district…).
+ *
+ * @param {object[]} rows - result rows for ONE unit
+ * @param {object} [options]
+ * @param {string} [options.candidateKey&#x3D;&#x27;candidateid&#x27;]
+ * @param {string} [options.votesKey&#x3D;&#x27;votecount&#x27;]
+ * @param {string} [options.modeKey&#x3D;&#x27;mode&#x27;]
+ * @param {string} [options.partyKey&#x3D;&#x27;party&#x27;]
+ * @param {string} [options.nameKey&#x3D;&#x27;candidatename&#x27;]
+ * @param {(mode: any) &#x3D;&gt; boolean} [options.isTotal&#x3D;isTotalMode]
+ * @returns {Array&amp;lt;{candidate: string, name: any, party: any, parties: any[], votes: number,
+ *   source: &#x27;total&#x27;|&#x27;modes&#x27;, modes: Record&amp;lt;string, number&gt;, warnings: string[]}&gt;}
+ *   sorted by votes, descending (ties keep input order). &#x60;party&#x60; is the ballot
+ *   line with the most votes; &#x60;parties&#x60; every line, most votes first.
+ * @example
+ * tallyByCandidate([
+ *   { candidateid: &#x27;B&#x27;, votecount: 10, mode: &#x27;ELECTION DAY&#x27; },
+ *   { candidateid: &#x27;B&#x27;, votecount: 5, mode: &#x27;ABSENTEE&#x27; },
+ *   { candidateid: &#x27;T&#x27;, votecount: 12, mode: &#x27;TOTAL&#x27; },
+ * ]) // → [{ candidate: &#x27;B&#x27;, votes: 15, source: &#x27;modes&#x27;, … }, { candidate: &#x27;T&#x27;, votes: 12, source: &#x27;total&#x27;, … }]
+ */
+export function tallyByCandidate(rows, options &#x3D; {}) {
+  const {
+    candidateKey &#x3D; &#x27;candidateid&#x27;,
+    votesKey &#x3D; &#x27;votecount&#x27;,
+    modeKey &#x3D; &#x27;mode&#x27;,
+    partyKey &#x3D; &#x27;party&#x27;,
+    nameKey &#x3D; &#x27;candidatename&#x27;,
+    isTotal &#x3D; isTotalMode,
+  } &#x3D; options;
+
+  const byCandidate &#x3D; new Map();
+  for (const row of rows || []) {
+    const id &#x3D; String(row[candidateKey]);
+    let c &#x3D; byCandidate.get(id);
+    if (!c) {
+      c &#x3D; {
+        candidate: id,
+        name: row[nameKey],
+        parties: [],
+        // Votes per ballot line, split like the candidate&#x27;s own votes.
+        lineTotal: new Map(),
+        lineModes: new Map(),
+        total: 0,
+        totalRows: 0,
+        modes: {},
+      };
+      byCandidate.set(id, c);
+    }
+    const votes &#x3D; Number(row[votesKey]) || 0;
+    const party &#x3D; row[partyKey];
+    if (party !&#x3D; null &amp;amp;&amp;amp; !c.parties.includes(party)) c.parties.push(party);
+    const lines &#x3D; isTotal(row[modeKey]) ? c.lineTotal : c.lineModes;
+    if (party !&#x3D; null) lines.set(party, (lines.get(party) || 0) + votes);
+    if (isTotal(row[modeKey])) {
+      c.total +&#x3D; votes;
+      c.totalRows++;
+    } else {
+      const mode &#x3D; String(row[modeKey]);
+      c.modes[mode] &#x3D; (c.modes[mode] || 0) + votes;
+    }
+  }
+
+  const tally &#x3D; [...byCandidate.values()].map((c) &#x3D;&gt; {
+    const modeSum &#x3D; Object.values(c.modes).reduce((a, b) &#x3D;&gt; a + b, 0);
+    const hasModes &#x3D; Object.keys(c.modes).length &gt; 0;
+    const source &#x3D; c.totalRows ? &#x27;total&#x27; : &#x27;modes&#x27;;
+    const warnings &#x3D;
+      c.totalRows &amp;amp;&amp;amp; hasModes &amp;amp;&amp;amp; modeSum !&#x3D;&#x3D; c.total ? [&#x27;modes-mismatch&#x27;] : [];
+    // Most-voted ballot line first; Array#sort is stable, so ties keep input order.
+    const lines &#x3D; c.totalRows ? c.lineTotal : c.lineModes;
+    const parties &#x3D; [...c.parties].sort(
+      (a, b) &#x3D;&gt; (lines.get(b) || 0) - (lines.get(a) || 0)
+    );
+    return {
+      candidate: c.candidate,
+      name: c.name,
+      party: parties[0],
+      parties,
+      votes: c.totalRows ? c.total : modeSum,
+      source,
+      modes: c.modes,
+      warnings,
+    };
+  });
+  return tally.sort((a, b) &#x3D;&gt; b.votes - a.votes);
+}
+
+/**
+ * Tallies for many units at once: groups rows by &#x60;unitKey&#x60;, then tallyByCandidate each.
+ * @param {object[]} rows
+ * @param {object} [options] - tallyByCandidate options, plus:
+ * @param {string} [options.unitKey&#x3D;&#x27;geounitid&#x27;]
+ * @returns {Map&amp;lt;string, ReturnType&amp;lt;typeof tallyByCandidate&gt;&gt;}
+ */
+export function tallyByUnit(rows, options &#x3D; {}) {
+  const { unitKey &#x3D; &#x27;geounitid&#x27; } &#x3D; options;
+  const groups &#x3D; new Map();
+  for (const row of rows || []) {
+    const unit &#x3D; String(row[unitKey]);
+    if (!groups.has(unit)) groups.set(unit, []);
+    groups.get(unit).push(row);
+  }
+  const out &#x3D; new Map();
+  for (const [unit, unitRows] of groups)
+    out.set(unit, tallyByCandidate(unitRows, options));
+  return out;
+}
+
+/**
+ * Winner, runner-up and margin from a tally (as returned by tallyByCandidate).
+ * &#x60;totalVotes&#x60; is the sum of candidate votes in the tally.
+ * @param {ReturnType&amp;lt;typeof tallyByCandidate&gt;} tally
+ * @returns {{winner: object, runnerUp: object|null, voteMargin: number, totalVotes: number, marginPct: number}|null}
+ *   null for an empty tally.
+ * @example raceMargin(tallyByCandidate(rows)) // { winner, runnerUp, voteMargin: 3, totalVotes: 27, marginPct: 0.111 }
+ */
+export function raceMargin(tally) {
+  if (!tally || !tally.length) return null;
+  const [winner, runnerUp &#x3D; null] &#x3D; tally;
+  const totalVotes &#x3D; tally.reduce((s, c) &#x3D;&gt; s + c.votes, 0);
+  const voteMargin &#x3D; winner.votes - (runnerUp ? runnerUp.votes : 0);
+  return {
+    winner,
+    runnerUp,
+    voteMargin,
+    totalVotes,
+    // Unopposed is a 100% margin even with no votes cast (seats left off the
+    // ballot, e.g. FL and LA, report 0 votes).
+    marginPct: !runnerUp ? 1 : totalVotes ? voteMargin / totalVotes : 0,
+  };
+}
+</code></pre>
+          </article>
+        </div>
+      </div>
+      <nav id="jsdoc-toc-nav" role="navigation"></nav>
+    </div>
+  </div>
+  <footer id="jsdoc-footer" class="jsdoc-footer">
+    <div id="jsdoc-footer-container">
+      <p>
+        Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc</a> 3.6.11 on December 18, 2026.
+      </p>
+    </div>
+  </footer>
+  <script src="scripts/jquery.min.js"></script>
+  <script src="scripts/tree.jquery.js"></script>
+  <script src="scripts/prettify.js"></script>
+  <script src="scripts/jsdoc-toc.js"></script>
+  <script src="scripts/linenumber.js"></script>
+  <script src="scripts/scrollanchor.js"></script>
+</body>
+
+</html>

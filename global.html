@@ -1,907 +1,7613 @@
 <!doctype html>
 <html>
-
-<head>
-  <meta name="generator" content="JSDoc 3.6.11">
-  <meta charset="utf-8">
-  <title>election-helpers 0.0.8 &raquo; Globals</title>
-  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Karla:400,400i,700,700i" type="text/css">
-  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Noto+Serif:400,400i,700,700i" type="text/css">
-  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Inconsolata:500" type="text/css">
-  <link href="css/baseline.css" rel="stylesheet">
-</head>
-
-<body onload="prettyPrint()">
-  <nav id="jsdoc-navbar" role="navigation" class="jsdoc-navbar">
+        <head>
+                <meta name="generator" content="JSDoc 3.6.11">
+                <meta charset="utf-8">
+        <title>election-helpers 0.4.0 &raquo; Globals</title>
+                <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Karla:400,400i,700,700i" type="text/css">
+                <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Noto+Serif:400,400i,700,700i" type="text/css">
+                <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Inconsolata:500" type="text/css">
+                <link href="css/baseline.css" rel="stylesheet">
+        </head>
+        <body onload="prettyPrint()">
+                <nav id="jsdoc-navbar" role="navigation" class="jsdoc-navbar">
     <div id="jsdoc-navbar-container">
-      <div id="jsdoc-navbar-content">
-        <a href="index.html" class="jsdoc-navbar-package-name">election-helpers 0.<wbr>0.<wbr>8</a>
-      </div>
+        <div id="jsdoc-navbar-content">
+            <a href="index.html" class="jsdoc-navbar-package-name">election-helpers 0.<wbr>4.<wbr>0</a>
+        </div>
     </div>
-  </nav>
-  <div id="jsdoc-body-container">
-    <div id="jsdoc-content">
-      <div id="jsdoc-content-container">
-        <div id="jsdoc-main" role="main">
-          <h1>Globals</h1>
-          <section id="summary">
-            <div class="summary-callout">
-              <h2 class="summary-callout-heading">Property</h2>
-              <div class="summary-content">
-                <div class="summary-column">
-                  <dl class="dl-summary-callout">
-                    <dt><a href="global.html#stateNameHash">stateNameHash</a></dt>
-                    <dd>
-                    </dd>
-                  </dl>
-                </div>
-                <div class="summary-column">
-                </div>
-                <div class="summary-column">
-                </div>
-              </div>
-            </div>
-            <div class="summary-callout">
-              <h2 class="summary-callout-heading">Methods</h2>
-              <div class="summary-content">
-                <div class="summary-column">
-                  <dl class="dl-summary-callout">
-                    <dt><a href="global.html#boundariesAvailableForRaceType">boundariesAvailableForRaceType(raceType)</a></dt>
-                    <dd>
-                    </dd>
-                    <dt><a href="global.html#candidateVotePercentage">candidateVotePercentage(candidateVote, totalVotes)</a></dt>
-                    <dd>
-                    </dd>
-                    <dt><a href="global.html#getStateAbbrFromStateFips">getStateAbbrFromStateFips(stateFips)</a></dt>
-                    <dd>
-                    </dd>
-                    <dt><a href="global.html#getStateCodeFromCountyFips">getStateCodeFromCountyFips(countyFips)</a></dt>
-                    <dd>
-                    </dd>
-                  </dl>
-                </div>
-                <div class="summary-column">
-                  <dl class="dl-summary-callout">
-                    <dt><a href="global.html#getStateFipsFromStateAbbr">getStateFipsFromStateAbbr(stateAbbr)</a></dt>
-                    <dd>
-                    </dd>
-                    <dt><a href="global.html#isBoundaryAvailableForRaceType">isBoundaryAvailableForRaceType(raceType, boundaryType)</a></dt>
-                    <dd>
-                    </dd>
-                    <dt><a href="global.html#stateAbbrToFips">stateAbbrToFips(stateAbbr)</a></dt>
-                    <dd>
-                    </dd>
-                    <dt><a href="global.html#stateAbbrToName">stateAbbrToName(stateAbbr)</a></dt>
-                    <dd>
-                    </dd>
-                  </dl>
-                </div>
-                <div class="summary-column">
-                  <dl class="dl-summary-callout">
-                    <dt><a href="global.html#stateFipsToName">stateFipsToName(stateFips)</a></dt>
-                    <dd>
-                    </dd>
-                    <dt><a href="global.html#stateNameToFips">stateNameToFips(stateName)</a></dt>
-                    <dd>
-                    </dd>
-                  </dl>
-                </div>
-              </div>
-            </div>
-            <div class="summary-callout">
-              <h2 class="summary-callout-heading">Abstract type</h2>
-              <div class="summary-content">
-                <div class="summary-column">
-                  <dl class="dl-summary-callout">
-                    <dt><a href="global.html#Candidate">Candidate</a></dt>
-                    <dd>
-                    </dd>
-                  </dl>
-                </div>
-                <div class="summary-column">
-                </div>
-                <div class="summary-column">
-                </div>
-              </div>
-            </div>
-          </section>
-          <section>
-            <h2>Property</h2>
-            <section>
-              <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div>
-              <h3 id="stateNameHash"><span class="symbol-name">stateNameHash</span></h3>
-              <section>
-                <h4>
-                  Example
-                </h4>
-                <div>
-                  <pre class="prettyprint"><code>stateNameHash[&#x27;01&#x27;]
-// returns &#x27;Alabama&#x27;</code></pre>
-                </div>
-              </section>
-              <section>
-                <h4>Parameter</h4>
-                <table class="jsdoc-details-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Optional</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <p>stateFips</p>
-                      </td>
-                      <td>
-                        <p>string</p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                        <p>The state fips code.</p>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </section>
-              <dl class="dl-compact">
-                <dt>Throws</dt>
+</nav>
+
+                <div id="jsdoc-body-container">
+                        <div id="jsdoc-content">
+                                <div id="jsdoc-content-container">
+                                        <div id="jsdoc-main" role="main">
+        <h1>Globals</h1>
+            
+    <section id="summary">
+                
+
+                
+
+                
+
+                
+
+                    <div class="summary-callout">
+            <h2 class="summary-callout-heading">Properties</h2>
+        <div class="summary-content">
+                    <div class="summary-column">
+        <dl class="dl-summary-callout">
+                <dt><a href="global.html#APPORTIONMENT_METHODS">APPORTIONMENT_METHODS</a></dt>
                 <dd>
-                  <p><code>Error</code> 
-                  <ul>
-                    </p>
-                    <li>If the state fips code is invalid.</li>
-                  </ul>
                 </dd>
-                <dt>Returns</dt>
+                <dt><a href="global.html#COMMON_CANDIDATE_NAMES">COMMON_CANDIDATE_NAMES</a></dt>
                 <dd>
-                  <p><code>string</code> 
-                  <ul>
-                    </p>
-                    <li>The state name</li>
-                  </ul>
                 </dd>
-              </dl>
-            </section>
-            <h2>Methods</h2>
+                <dt><a href="global.html#COUNTRY_PARTY_MAPPINGS">COUNTRY_PARTY_MAPPINGS</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#DEFAULT_CHARSET">DEFAULT_CHARSET</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#DEFAULT_NAME_CONFIG">DEFAULT_NAME_CONFIG</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#DIVISORS">DIVISORS</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#EPS">EPS</a></dt>
+                <dd>
+                </dd>
+        </dl>
+</div>
+
+                    <div class="summary-column">
+        <dl class="dl-summary-callout">
+                <dt><a href="global.html#GEO_UNIT_TYPE">GEO_UNIT_TYPE</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#NAME_PARTICLES">NAME_PARTICLES</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#NAME_PREFIXES">NAME_PREFIXES</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#NAME_SUFFIXES">NAME_SUFFIXES</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#NON_CANDIDATE_PATTERNS">NON_CANDIDATE_PATTERNS</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#PARTY_COLORS">PARTY_COLORS</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#PARTY_PATTERNS">PARTY_PATTERNS</a></dt>
+                <dd>
+                </dd>
+        </dl>
+</div>
+
+                    <div class="summary-column">
+        <dl class="dl-summary-callout">
+                <dt><a href="global.html#PROFANITY_PATTERNS">PROFANITY_PATTERNS</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#RETIRED_COUNTY_FIPS">RETIRED_COUNTY_FIPS</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#stateAbbrHash">stateAbbrHash</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#stateNameHash">stateNameHash</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#US_STATES">US_STATES</a></dt>
+                <dd>
+                </dd>
+        </dl>
+</div>
+
+        </div>
+    </div>
+
+
+                    <div class="summary-callout">
+            <h2 class="summary-callout-heading">Methods</h2>
+        <div class="summary-content">
+                    <div class="summary-column">
+        <dl class="dl-summary-callout">
+                <dt><a href="global.html#allocateSeats">allocateSeats(votes, seats[, options])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#boundariesAvailableForRaceType">boundariesAvailableForRaceType(raceType)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#buildCountyId">buildCountyId(state, county)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#buildDistrictId">buildDistrictId(state, district)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#buildStateId">buildStateId(state)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#buildWidthTable">buildWidthTable(measure[, options])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#candidateVotePercentage">candidateVotePercentage(candidateVote, totalVote)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#cleanCandidateName">cleanCandidateName(name[, config])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#cleanCandidateNames">cleanCandidateNames(names[, config])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#commonName">commonName(raw)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#countyEquivalentLabel">countyEquivalentLabel(countyFips, name)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#detectProfanity">detectProfanity(text)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#dHondt">dHondt(votes, seats)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#fitFontSize">fitFontSize(measuredWidth, targetWidth, fontSize[, options])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#fitTextToWidth">fitTextToWidth(measuredWidth, targetWidth, charCount[, options])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#formatElectionDate">formatElectionDate(date[, format])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#formatNameForDisplay">formatNameForDisplay(name, format[, options])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#geoUnitLabel">geoUnitLabel(id)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#geoUnitType">geoUnitType(id)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#getCountryPartyColors">getCountryPartyColors([country])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#getDaysUntilElection">getDaysUntilElection([fromDate])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#getDefaultPartyMap">getDefaultPartyMap()</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#getElectionDatesForYear">getElectionDatesForYear(year)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#getGeneralElectionDate">getGeneralElectionDate(year)</a></dt>
+                <dd>
+                </dd>
+        </dl>
+</div>
+
+                    <div class="summary-column">
+        <dl class="dl-summary-callout">
+                <dt><a href="global.html#getNextElectionDate">getNextElectionDate([fromDate])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#getPartyColor">getPartyColor(partyName[, country][, options])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#getPartyColorWithIntensity">getPartyColorWithIntensity(partyName, voteShare[, country])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#getPrimaryDate">getPrimaryDate(stateAbbr, year[, party])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#getStateAbbrFromStateFips">getStateAbbrFromStateFips(stateFips)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#getStateCodeFromCountyFips">getStateCodeFromCountyFips(countyFips)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#getStateFipsFromStateAbbr">getStateFipsFromStateAbbr(stateAbbr)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#huntingtonHill">huntingtonHill(populations, seats)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#isBoundaryAvailableForRaceType">isBoundaryAvailableForRaceType(raceType, boundaryType)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#isCanonicalGeoUnitId">isCanonicalGeoUnitId(id[, options])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#isCountyId">isCountyId(id)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#isDistrictId">isDistrictId(id)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#isGeneralElectionDay">isGeneralElectionDay(date)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#isMajorParty">isMajorParty(normalizedParty)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#isMidtermElectionYear">isMidtermElectionYear(year)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#isoToStateAbbr">isoToStateAbbr(isoCode)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#isoToStateFips">isoToStateFips(isoCode)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#isPresidentialElectionYear">isPresidentialElectionYear(year)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#isStateId">isStateId(id)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#isThirdParty">isThirdParty(normalizedParty)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#isTotalMode">isTotalMode(mode)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#justifyLetterSpacing">justifyLetterSpacing(measuredWidth, targetWidth, charCount)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#measureOswald">measureOswald(str[, size])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#measureWithTable">measureWithTable(str, size, widthTable)</a></dt>
+                <dd>
+                </dd>
+        </dl>
+</div>
+
+                    <div class="summary-column">
+        <dl class="dl-summary-callout">
+                <dt><a href="global.html#nameCase">nameCase(raw)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#normalizeGeoUnitId">normalizeGeoUnitId(id[, options])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#normalizeParty">normalizeParty(party[, customMap])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#normalizeStateFips">normalizeStateFips(state)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#parseGeoUnitId">parseGeoUnitId(id)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#parseVotes">parseVotes(input)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#partyBucket">partyBucket(party)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#partyNameNormalizer">partyNameNormalizer(partyNameString)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#raceMargin">raceMargin(tally)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#sainteLague">sainteLague(votes, seats)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#splitName">splitName(name[, options])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#stateAbbrToFips">stateAbbrToFips(stateAbbr)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#stateAbbrToIso">stateAbbrToIso(stateAbbr)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#stateAbbrToName">stateAbbrToName(stateAbbr)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#stateFipsOf">stateFipsOf(id)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#stateFipsToAbbr">stateFipsToAbbr(stateFips)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#stateFipsToIso">stateFipsToIso(stateFips)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#stateFipsToName">stateFipsToName(stateFips)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#stateNameToFips">stateNameToFips(stateName)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#surnameOf">surnameOf(raw)</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#tallyByCandidate">tallyByCandidate(rows[, options])</a></dt>
+                <dd>
+                </dd>
+                <dt><a href="global.html#tallyByUnit">tallyByUnit(rows[, options])</a></dt>
+                <dd>
+                </dd>
+        </dl>
+</div>
+
+        </div>
+    </div>
+
+
+                    <div class="summary-callout">
+            <h2 class="summary-callout-heading">Abstract types</h2>
+        <div class="summary-content">
+                    <div class="summary-column">
+        <dl class="dl-summary-callout">
+                <dt><a href="global.html#Candidate">Candidate</a></dt>
+                <dd>
+                </dd>
+        </dl>
+</div>
+
+                    <div class="summary-column">
+        <dl class="dl-summary-callout">
+                <dt><a href="global.html#WidthTable">WidthTable</a></dt>
+                <dd>
+                </dd>
+        </dl>
+</div>
+
+                    <div class="summary-column">
+</div>
+
+        </div>
+    </div>
+
+
+                
+    </section>
+
+
+
             <section>
-              <h3 id="boundariesAvailableForRaceType"><span class="symbol-name">boundariesAvailableForRaceType</span><span class="signature"><span class="signature-params">(raceType)</span>&nbsp;&rarr; <span class="signature-returns"> array</span></span></h3>
-              <section>
-                <h4>
-                  Examples
-                </h4>
+            
+
+            
+
+            
+
+                <h2>Properties</h2>
+    <section>
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="APPORTIONMENT_METHODS"><span class="symbol-name">APPORTIONMENT_METHODS</span><small class="property-type">
+            &nbsp;Array of string</small></h3>            <p>The apportionment methods this module supports.</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="COMMON_CANDIDATE_NAMES"><span class="symbol-name">COMMON_CANDIDATE_NAMES</span></h3>            <p>The names major presidential candidates went by, keyed by the name-cased forms sources ship.
+Add a name when a source ships a form readers wouldn't recognize; anyone else falls back to
+first and last names.</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="COUNTRY_PARTY_MAPPINGS"><span class="symbol-name">COUNTRY_PARTY_MAPPINGS</span></h3>            <p>Country-specific party mappings
+Maps actual party names/abbreviations to ideological categories</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="DEFAULT_CHARSET"><span class="symbol-name">DEFAULT_CHARSET</span></h3>            <p>Default charset for <a href="global.html#buildWidthTable">buildWidthTable</a>: printable ASCII + common Latin accents.</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="DEFAULT_NAME_CONFIG"><span class="symbol-name">DEFAULT_NAME_CONFIG</span></h3>            <p>Default name cleaning configuration</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="DIVISORS"><span class="symbol-name">DIVISORS</span></h3>            <p>Divisor sequences keyed by method. Each takes the number of seats a party has
+already won and returns the divisor for its next quotient.</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="EPS"><span class="symbol-name">EPS</span></h3>            <p>Seat apportionment — highest-averages (divisor) methods.</p>
+<p>One algorithm, a pluggable divisor sequence. Country-agnostic: the same math
+runs European party-list PR (D'Hondt, Sainte-Laguë) and US House
+apportionment among states (Huntington-Hill). Input/output are plain objects
+so it composes cleanly, Turf-style.</p>
+<p>Seats are handed out one at a time to whichever party has the highest
+&quot;average&quot; votes / divisor(seatsAlreadyWon); the methods differ only in that
+divisor sequence:</p>
+<ul>
+<li>D'Hondt:               1, 2, 3, 4, …      (divisor = s + 1)</li>
+<li>Sainte-Laguë:          1, 3, 5, 7, …      (divisor = 2s + 1)</li>
+<li>Modified Sainte-Laguë: 1.4, 3, 5, 7, …    (first divisor 1.4)</li>
+<li>Huntington-Hill:       √(s(s+1))          (US House; each party seeded 1)</li>
+</ul>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="GEO_UNIT_TYPE"><span class="symbol-name">GEO_UNIT_TYPE</span></h3>            <p>Canonical geo-unit type names.</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="NAME_PARTICLES"><span class="symbol-name">NAME_PARTICLES</span></h3>            <p>Common name particles (lowercase in many cultures)</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="NAME_PREFIXES"><span class="symbol-name">NAME_PREFIXES</span></h3>            <p>Common prefixes/titles</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="NAME_SUFFIXES"><span class="symbol-name">NAME_SUFFIXES</span></h3>            <p>Common suffixes</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="NON_CANDIDATE_PATTERNS"><span class="symbol-name">NON_CANDIDATE_PATTERNS</span></h3>            <p>Common non-candidate patterns (case insensitive)</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="PARTY_COLORS"><span class="symbol-name">PARTY_COLORS</span></h3>            <p>Core party color definitions using established international conventions</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="PARTY_PATTERNS"><span class="symbol-name">PARTY_PATTERNS</span></h3>            <p>Advanced party name detection patterns
+For when the mapping doesn't catch it</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="PROFANITY_PATTERNS"><span class="symbol-name">PROFANITY_PATTERNS</span></h3>            <p>Basic profanity detection for election data safety
+Helps catch obvious trolling/hacking in candidate names</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="RETIRED_COUNTY_FIPS"><span class="symbol-name">RETIRED_COUNTY_FIPS</span></h3>            <p>County FIPS codes that have been retired/renamed, mapped to their current
+equivalent. Extend as needed — these are the common ones that appear in
+historical (1990s–2010s) election data.</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="stateAbbrHash"><span class="symbol-name">stateAbbrHash</span><small class="property-type">
+            &nbsp;Readonly containing Object with string properties</small></h3>            <p>Abbreviation → state name. Derived from <a href="global.html#US_STATES">US_STATES</a> (name-ordered).</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
                 <div>
-                  <pre class="prettyprint"><code>boundariesAvailableForRaceType(&#x27;president&#x27;)
+    <pre class="prettyprint"><code>stateAbbrHash[&#x27;NY&#x27;] // &#x27;New York&#x27;</code></pre>
+</div>
+
+    </section>
+
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="stateNameHash"><span class="symbol-name">stateNameHash</span><small class="property-type">
+            &nbsp;Readonly containing Object with string properties</small></h3>            <p>FIPS → state name. Derived from <a href="global.html#US_STATES">US_STATES</a>; keys are 2-digit FIPS.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>stateNameHash[&#x27;01&#x27;] // &#x27;Alabama&#x27;</code></pre>
+</div>
+
+    </section>
+
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <div class="symbol-detail-labels"><span class="label label-constant">constant</span></div><h3 id="US_STATES"><span class="symbol-name">US_STATES</span></h3>            <p>The one canonical US table. <code>fips</code> is the 2-digit state/territory FIPS code;
+it is absent for the freely-associated states (FM, MH, PW), which have no FIPS
+but still appear in abbreviation-keyed data.</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+    </section>
+
+
+                <h2>Methods</h2>
+    <section>
+                <h3 id="allocateSeats"><span class="symbol-name">allocateSeats</span><span class="signature"><span class="signature-params">(votes, seats[, options])</span>&nbsp;&rarr; <span class="signature-returns"> Object with number properties</span></span></h3>            <p>Allocate a fixed number of seats across parties in proportion to their votes,
+using a highest-averages (divisor) method.</p>
+
+            <section>
+        <h4>
+            Examples
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>// D&#x27;Hondt (favors larger parties)
+allocateSeats({ A: 100, B: 80, C: 30, D: 20 }, 8)
+// &#x3D;&gt; { A: 4, B: 3, C: 1, D: 0 }</code></pre>
+</div>
+
+                <div>
+    <pre class="prettyprint"><code>// Sainte-Laguë (more proportional) on the same votes
+allocateSeats({ A: 100, B: 80, C: 30, D: 20 }, 8, { method: &#x27;sainte-lague&#x27; })
+// &#x3D;&gt; { A: 3, B: 3, C: 1, D: 1 }</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>votes</p>
+        </td>
+        <td>
+                <p>Object with number properties</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Map of party/entity id → vote count
+(or population, for legislative apportionment). Values must be finite and</p>
+<blockquote>
+<p>= 0.</p>
+</blockquote>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>seats</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Total seats to allocate; a non-negative integer.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>options</p>
+        </td>
+        <td>
+                <p>object</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Options.</p>
+                <p>Values in <code>options</code> have the following properties:</p>
+                    <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>method</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>One of <a href="global.html#APPORTIONMENT_METHODS">APPORTIONMENT_METHODS</a>.
+Defaults to 'dhondt'.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>Object with number properties</code> <p>Map of the same ids → whole seats won
+(sums to <code>seats</code>).</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="boundariesAvailableForRaceType"><span class="symbol-name">boundariesAvailableForRaceType</span><span class="signature"><span class="signature-params">(raceType)</span>&nbsp;&rarr; <span class="signature-returns"> Array</span></span></h3>        
+            <section>
+        <h4>
+            Examples
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>boundariesAvailableForRaceType(&#x27;president&#x27;)
 // returns [&#x27;state&#x27;, &#x27;county&#x27;]</code></pre>
-                </div>
+</div>
+
                 <div>
-                  <pre class="prettyprint"><code>boundariesAvailableForRaceType(&#x27;senate&#x27;)
-// returns [&#x27;state&#x27;]</code></pre>
-                </div>
+    <pre class="prettyprint"><code>boundariesAvailableForRaceType(&#x27;senate&#x27;)
+// returns [&#x27;county&#x27;]</code></pre>
+</div>
+
                 <div>
-                  <pre class="prettyprint"><code>boundariesAvailableForRaceType(&#x27;house&#x27;)
+    <pre class="prettyprint"><code>boundariesAvailableForRaceType(&#x27;house&#x27;)
 // returns [&#x27;district&#x27;]</code></pre>
-                </div>
+</div>
+
                 <div>
-                  <pre class="prettyprint"><code>boundariesAvailableForRaceType(2016)
+    <pre class="prettyprint"><code>boundariesAvailableForRaceType(&#x27;governor&#x27;)
+// returns [&#x27;state&#x27;, &#x27;county&#x27;]</code></pre>
+</div>
+
+                <div>
+    <pre class="prettyprint"><code>boundariesAvailableForRaceType(2016)
 // returns null</code></pre>
-                </div>
-              </section>
-              <section>
-                <h4>Parameter</h4>
-                <table class="jsdoc-details-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Optional</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <p>raceType</p>
-                      </td>
-                      <td>
-                        <p>string</p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </section>
-              <dl class="dl-compact">
-                <dt>Returns</dt>
-                <dd>
-                  <p><code>array</code> 
-                  <ul>
-                    </p>
-                    <li>An array of the available district types</li>
-                  </ul>
-                </dd>
-              </dl>
-              <h3 id="candidateVotePercentage"><span class="symbol-name">candidateVotePercentage</span><span class="signature"><span class="signature-params">(candidateVote, totalVotes)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>
-              <p>Given the absolute number of votes a candidate has received, and the total number of votes in the election, returns the percentage of votes the candidate has received.</p>
-              <section>
-                <h4>
-                  Example
-                </h4>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>raceType</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>Array</code> <ul></p>
+<li>An array of the available district types</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="buildCountyId"><span class="symbol-name">buildCountyId</span><span class="signature"><span class="signature-params">(state, county)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>            <p>Build a canonical county id (<code>SSCCC</code>) from a state and a county FIPS part.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
                 <div>
-                  <pre class="prettyprint"><code>candidateVotePercentage(100, 200)
+    <pre class="prettyprint"><code>buildCountyId(&#x27;CA&#x27;, &#x27;75&#x27;) // &#x27;06075&#x27;
+buildCountyId(6, 1)       // &#x27;06001&#x27;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>state</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>FIPS, abbreviation, or name.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>county</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>County FIPS (the 3-digit part, or a value that pads to 3).</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="buildDistrictId"><span class="symbol-name">buildDistrictId</span><span class="signature"><span class="signature-params">(state, district)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>            <p>Build a canonical congressional-district id (<code>SSDD</code>).
+At-large districts (district 0, 'AL', 'at-large', or empty) become <code>00</code>.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>buildDistrictId(&#x27;AL&#x27;, 1)   // &#x27;0101&#x27;
+buildDistrictId(&#x27;CA&#x27;, 53)  // &#x27;0653&#x27;
+buildDistrictId(&#x27;AK&#x27;, &#x27;AL&#x27;)// &#x27;0200&#x27;  (at-large)</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>state</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>FIPS, abbreviation, or name.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>district</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>District number (0 / 'AL' = at-large).</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="buildStateId"><span class="symbol-name">buildStateId</span><span class="signature"><span class="signature-params">(state)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>            <p>Build a canonical state id (<code>SS</code>).</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>buildStateId(&#x27;NY&#x27;) // &#x27;36&#x27;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>state</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>FIPS, abbreviation, or name.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="buildWidthTable"><span class="symbol-name">buildWidthTable</span><span class="signature"><span class="signature-params">(measure[, options])</span>&nbsp;&rarr; <span class="signature-returns"> <a href="global.html#WidthTable">WidthTable</a></span></span></h3>            <p>Build a width table from any measurer, using a black-box pairwise method:
+<code>adj[ab] = measure('ab') - measure('a') - measure('b')</code> captures whatever
+kerning (and 2-glyph ligatures) that measurer applies — so a table built from
+canvas.measureText matches the browser, one built from opentype matches its
+metrics. Build-time only: O(charset²) measure calls.</p>
+
+        
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>measure</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>options</p>
+        </td>
+        <td>
+                <p>object</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Options.</p>
+                <p>Values in <code>options</code> have the following properties:</p>
+                    <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>chars</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Characters to include. Defaults to
+<a href="global.html#DEFAULT_CHARSET">DEFAULT_CHARSET</a>.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>adjustments</p>
+        </td>
+        <td>
+                <p>boolean</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Compute pairwise kerning/ligature
+corrections (default true). Set false for a smaller, kerning-free table.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code><a href="global.html#WidthTable">WidthTable</a></code> <p>A table consumable by <a href="global.html#measureWithTable">measureWithTable</a>.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="candidateVotePercentage"><span class="symbol-name">candidateVotePercentage</span><span class="signature"><span class="signature-params">(candidateVote, totalVote)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>            <p>Given the absolute number of votes a candidate has received, and the total number of votes in the election, returns the percentage of votes the candidate has received.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>candidateVotePercentage(100, 200)
 // returns &#x27;50.0&#x27;</code></pre>
-                </div>
-              </section>
-              <section>
-                <h4>Parameters</h4>
-                <table class="jsdoc-details-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Optional</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <p>candidateVote</p>
-                      </td>
-                      <td>
-                        <p>number</p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                        <p>The number of votes the candidate has received.</p>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <p>totalVotes</p>
-                      </td>
-                      <td>
-                        <p>number</p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                        <p>The total number of votes in the election.</p>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </section>
-              <dl class="dl-compact">
-                <dt>Returns</dt>
-                <dd>
-                  <p><code>string</code> 
-                  <ul>
-                    </p>
-                    <li>The percentage of votes the candidate has received, formatted to one decimal place.</li>
-                  </ul>
-                </dd>
-              </dl>
-              <h3 id="getStateAbbrFromStateFips"><span class="symbol-name">getStateAbbrFromStateFips</span><span class="signature"><span class="signature-params">(stateFips)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>
-              <section>
-                <h4>
-                  Examples
-                </h4>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>candidateVote</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>The number of votes the candidate has received.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>totalVote</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>The total number of votes in the election.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>string</code> <ul></p>
+<li>The percentage of votes the candidate has received, formatted to one decimal place.</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="cleanCandidateName"><span class="symbol-name">cleanCandidateName</span><span class="signature"><span class="signature-params">(name[, config])</span>&nbsp;&rarr; <span class="signature-returns"> (string or null)</span></span></h3>            <p>Clean and standardize candidate names universally
+Handles international name formats, conflicts, and weird data</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
                 <div>
-                  <pre class="prettyprint"><code>getStateAbbrFromStateFips(&#x27;01&#x27;)
+    <pre class="prettyprint"><code>cleanCandidateName(&quot;JOHN SMITH JR.&quot;) // &quot;John Smith Jr.&quot;
+cleanCandidateName(&quot;smith, john&quot;) // &quot;John Smith&quot;
+cleanCandidateName(&quot;TOTAL VOTES&quot;) // null (non-candidate)
+cleanCandidateName(&quot;María José&quot;, { capitalize: &#x27;preserve&#x27; }) // &quot;María José&quot;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>name</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Raw candidate name</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>config</p>
+        </td>
+        <td>
+                <p>object</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Configuration options</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or null)</code> <ul></p>
+<li>Cleaned name, or null if detected as non-candidate</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="cleanCandidateNames"><span class="symbol-name">cleanCandidateNames</span><span class="signature"><span class="signature-params">(names[, config])</span>&nbsp;&rarr; <span class="signature-returns"> object</span></span></h3>            <p>Clean multiple candidate names and handle conflicts</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>cleanCandidateNames([&quot;JOHN SMITH&quot;, &quot;john smith&quot;, &quot;TOTAL VOTES&quot;])
+// {
+//   cleaned: [&quot;John Smith&quot;, &quot;John Smith (2)&quot;],
+//   conflicts: [{original: [&quot;JOHN SMITH&quot;, &quot;john smith&quot;], cleaned: &quot;John Smith&quot;}],
+//   nonCandidates: [&quot;TOTAL VOTES&quot;]
+// }</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>names</p>
+        </td>
+        <td>
+                <p>Array of string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Array of raw candidate names</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>config</p>
+        </td>
+        <td>
+                <p>object</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Configuration options</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>object</code> <ul></p>
+<li>{ cleaned: string[], conflicts: Object[], nonCandidates: string[] }</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="commonName"><span class="symbol-name">commonName</span><span class="signature"><span class="signature-params">(raw)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>            <p>The name to use in running prose: the familiar form if known, else first and last names
+(middle names dropped, suffix kept). Party labels and &quot;All other candidates…&quot; pass through.</p>
+
+            <section>
+        <h4>
+            Examples
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>commonName(&#x27;JOSEPH R JR BIDEN&#x27;) // &quot;Joe Biden&quot;</code></pre>
+</div>
+
+                <div>
+    <pre class="prettyprint"><code>commonName(&#x27;CHARLES W BABBAGE&#x27;) // &quot;Charles Babbage&quot;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>raw</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>string</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="countyEquivalentLabel"><span class="symbol-name">countyEquivalentLabel</span><span class="signature"><span class="signature-params">(countyFips, name)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>            <p>A county-equivalent's full, unambiguous name from its 5-digit FIPS and the bare name a source
+ships. Louisiana has parishes, Connecticut (since 2022) planning regions, MD/MO/NV/VA
+independent cities; Alaska's boroughs and census areas vary, so Alaska names pass through.</p>
+
+            <section>
+        <h4>
+            Examples
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>countyEquivalentLabel(&#x27;51760&#x27;, &#x27;Richmond&#x27;) // &quot;Richmond city&quot;</code></pre>
+</div>
+
+                <div>
+    <pre class="prettyprint"><code>countyEquivalentLabel(&#x27;51159&#x27;, &#x27;Richmond&#x27;) // &quot;Richmond County&quot;</code></pre>
+</div>
+
+                <div>
+    <pre class="prettyprint"><code>countyEquivalentLabel(&#x27;22071&#x27;, &#x27;Orleans&#x27;) // &quot;Orleans Parish&quot;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>countyFips</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>5-digit county FIPS</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>name</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>the bare name, e.g. &quot;Richmond&quot;</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>string</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="detectProfanity"><span class="symbol-name">detectProfanity</span><span class="signature"><span class="signature-params">(text)</span>&nbsp;&rarr; <span class="signature-returns"> object</span></span></h3>            <p>Check if text contains potential profanity/trolling</p>
+
+        
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>text</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Text to check</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>object</code> <ul></p>
+<li>{ hasProfanity: boolean, matches: string[] }</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="dHondt"><span class="symbol-name">dHondt</span><span class="signature"><span class="signature-params">(votes, seats)</span>&nbsp;&rarr; <span class="signature-returns"> Object with number properties</span></span></h3>            <p>D'Hondt / Jefferson method. Highest-averages with divisors 1, 2, 3, …
+Tends to favor larger parties. Widely used across Europe and Latin America.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>dHondt({ A: 100, B: 80, C: 30, D: 20 }, 8) // { A: 4, B: 3, C: 1, D: 0 }</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>votes</p>
+        </td>
+        <td>
+                <p>Object with number properties</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Party id → vote count.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>seats</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Seats to allocate.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>Object with number properties</code> <p>Party id → seats won.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="fitFontSize"><span class="symbol-name">fitFontSize</span><span class="signature"><span class="signature-params">(measuredWidth, targetWidth, fontSize[, options])</span>&nbsp;&rarr; <span class="signature-returns"> number</span></span></h3>            <p>Font size that makes text of <code>measuredWidth</code> (at <code>fontSize</code>) span exactly
+<code>targetWidth</code>, clamped. Scale text to fill a column, or shrink long names to
+fit.</p>
+
+        
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>measuredWidth</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Text width at the current font size.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>targetWidth</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Width to fit.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>fontSize</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>The font size <code>measuredWidth</code> was measured at.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>options</p>
+        </td>
+        <td>
+                <p>object</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Options.</p>
+                <p>Values in <code>options</code> have the following properties:</p>
+                    <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>minFontSize</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Lower clamp (default 0).</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>maxFontSize</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Upper clamp (default Infinity).</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>number</code> <p>The fitted font size.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="fitTextToWidth"><span class="symbol-name">fitTextToWidth</span><span class="signature"><span class="signature-params">(measuredWidth, targetWidth, charCount[, options])</span>&nbsp;&rarr; <span class="signature-returns"> Object</span></span></h3>            <p>Fit text to an exact width: shrink/grow font size within bounds, then justify
+any remaining slack as letter-spacing (capped) — the standard &quot;fill this
+column, no gaps&quot; recipe.</p>
+
+        
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>measuredWidth</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Text width at <code>options.fontSize</code>.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>targetWidth</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Width to fill.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>charCount</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Character count, for letter-spacing distribution.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>options</p>
+        </td>
+        <td>
+                <p>object</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Options.</p>
+                <p>Values in <code>options</code> have the following properties:</p>
+                    <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>fontSize</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Font size <code>measuredWidth</code> was measured at (default 16).</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>minFontSize</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Lower font-size clamp (default 1).</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>maxFontSize</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Upper font-size clamp (default Infinity).</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>maxLetterSpacing</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Cap on added tracking (default Infinity).</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>{fontSize: number, letterSpacing: number, width: number}</code> <p>The
+fitted font size, letter-spacing, and resulting laid-out width.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="formatElectionDate"><span class="symbol-name">formatElectionDate</span><span class="signature"><span class="signature-params">(date[, format])</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>            <p>Format election date for display</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>formatElectionDate(getGeneralElectionDate(2024), &#x27;long&#x27;)
+// &quot;Tuesday, November 5, 2024&quot;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>date</p>
+        </td>
+        <td>
+                <p>Date</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Election date</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>format</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>'long', 'short', or 'iso'</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>string</code> <ul></p>
+<li>Formatted date</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="formatNameForDisplay"><span class="symbol-name">formatNameForDisplay</span><span class="signature"><span class="signature-params">(name, format[, options])</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>            <p>Format name for display in constrained spaces (like election graphics)</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>formatNameForDisplay(&quot;John Smith&quot;, &quot;last-first-initial&quot;) // &quot;Smith, J.&quot;
+formatNameForDisplay(&quot;Mary-Jane Watson-Parker&quot;, &quot;last-only&quot;) // &quot;Watson-Parker&quot;
+formatNameForDisplay(&quot;Jean-Pierre de la Fontaine&quot;, &quot;first-last-initial&quot;) // &quot;Jean-Pierre d.&quot;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>name</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Full candidate name</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>format</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Format type: 'last-first-initial', 'first-last-initial', 'last-only', 'first-only'</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>options</p>
+        </td>
+        <td>
+                <p>object</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Configuration options</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>string</code> <ul></p>
+<li>Formatted name</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="geoUnitLabel"><span class="symbol-name">geoUnitLabel</span><span class="signature"><span class="signature-params">(id)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>            <p>Human-readable label for a canonical geo-unit id (best-effort).</p>
+
+        
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>id</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>A canonical geo-unit id.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> <p>A label like 'California District 53', or undefined.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="geoUnitType"><span class="symbol-name">geoUnitType</span><span class="signature"><span class="signature-params">(id)</span>&nbsp;&rarr; <span class="signature-returns"> ('state', 'county', 'district', or null)</span></span></h3>            <p>Infer the geo-unit type of a canonical id from its length.
+(Unifies the older <code>boundaryIdToFeatureType</code> helper.)</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>geoUnitType(&#x27;06&#x27;)    // &#x27;state&#x27;
+geoUnitType(&#x27;0653&#x27;)  // &#x27;district&#x27;
+geoUnitType(&#x27;06075&#x27;) // &#x27;county&#x27;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>id</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>('state', 'county', 'district', or null)</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="getCountryPartyColors"><span class="symbol-name">getCountryPartyColors</span><span class="signature"><span class="signature-params">([country])</span>&nbsp;&rarr; <span class="signature-returns"> object</span></span></h3>            <p>Get all available party colors for a country
+Useful for generating legends or color palettes</p>
+
+        
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>country</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>ISO country code</p>
+                <p>Defaults to <code>'US'</code>.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>object</code> <p>Map of party names to colors</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="getDaysUntilElection"><span class="symbol-name">getDaysUntilElection</span><span class="signature"><span class="signature-params">([fromDate])</span>&nbsp;&rarr; <span class="signature-returns"> number</span></span></h3>            <p>Calculate days until next election</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>getDaysUntilElection() // 127 (days until next election)</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>fromDate</p>
+        </td>
+        <td>
+                <p>(Date or string)</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Starting date (defaults to today)</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>number</code> <ul></p>
+<li>Days until next election</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="getDefaultPartyMap"><span class="symbol-name">getDefaultPartyMap</span><span class="signature"><span class="signature-params">()</span>&nbsp;&rarr; <span class="signature-returns"> object</span></span></h3>            <p>Get the default party mapping (useful for introspection)</p>
+
+        
+        
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>object</code> <ul></p>
+<li>The default party mapping</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="getElectionDatesForYear"><span class="symbol-name">getElectionDatesForYear</span><span class="signature"><span class="signature-params">(year)</span>&nbsp;&rarr; <span class="signature-returns"> object</span></span></h3>            <p>Get all known election dates for a year</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>getElectionDatesForYear(2024)
+// Returns: { general: Date, primaries: { &quot;IA&quot;: Date, &quot;NH&quot;: Date, ... } }</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>year</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Election year</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>object</code> <ul></p>
+<li>Object with election types and dates</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="getGeneralElectionDate"><span class="symbol-name">getGeneralElectionDate</span><span class="signature"><span class="signature-params">(year)</span>&nbsp;&rarr; <span class="signature-returns"> Date</span></span></h3>            <p>Calculate US general election date for a given year
+Rule: First Tuesday after the first Monday in November</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>getGeneralElectionDate(2024) // Returns Date object for Nov 5, 2024</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>year</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Election year</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>Date</code> <ul></p>
+<li>Election date</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="getNextElectionDate"><span class="symbol-name">getNextElectionDate</span><span class="signature"><span class="signature-params">([fromDate])</span>&nbsp;&rarr; <span class="signature-returns"> Date</span></span></h3>            <p>Get the next general election date from a given date</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>getNextElectionDate() // Returns next election from today</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>fromDate</p>
+        </td>
+        <td>
+                <p>(Date or string)</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Starting date (defaults to today)</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>Date</code> <ul></p>
+<li>Next election date</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="getPartyColor"><span class="symbol-name">getPartyColor</span><span class="signature"><span class="signature-params">(partyName[, country][, options])</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>            <p>Get the appropriate color for a political party</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>getPartyColor(&#x27;DEM&#x27;) // Returns &#x27;#3182CE&#x27; (blue)
+getPartyColor(&#x27;Conservative&#x27;, &#x27;UK&#x27;) // Returns &#x27;#1A365D&#x27; (dark blue)
+getPartyColor(&#x27;SPD&#x27;, &#x27;DE&#x27;) // Returns &#x27;#E53E3E&#x27; (red)</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>partyName</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>The party name or abbreviation</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>country</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>ISO country code (default: US)</p>
+                <p>Defaults to <code>'US'</code>.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>options</p>
+        </td>
+        <td>
+                <p>object</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Additional options</p>
+                <p>Defaults to <code>{}</code>.</p>
+                <p>Values in <code>options</code> have the following properties:</p>
+                    <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>normalize</p>
+        </td>
+        <td>
+                <p>boolean</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Whether to normalize party name first</p>
+                <p>Defaults to <code>true</code>.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>string</code> <p>Hex color code for the party</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="getPartyColorWithIntensity"><span class="symbol-name">getPartyColorWithIntensity</span><span class="signature"><span class="signature-params">(partyName, voteShare[, country])</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>            <p>Get color with vote share intensity
+Adjusts color saturation/brightness based on vote share for more nuanced visualization</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>getPartyColorWithIntensity(&#x27;DEM&#x27;, 0.6) // Darker blue for 60% vote share
+getPartyColorWithIntensity(&#x27;REP&#x27;, 0.4) // Lighter red for 40% vote share</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>partyName</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>The party name or abbreviation</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>voteShare</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Vote share as decimal (0.0 to 1.0)</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>country</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>ISO country code</p>
+                <p>Defaults to <code>'US'</code>.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>string</code> <p>Hex color code adjusted for vote share</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="getPrimaryDate"><span class="symbol-name">getPrimaryDate</span><span class="signature"><span class="signature-params">(stateAbbr, year[, party])</span>&nbsp;&rarr; <span class="signature-returns"> (Date or null)</span></span></h3>            <p>Get primary election date for a state (if known)</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>getPrimaryDate(&quot;IA&quot;, 2024) // Returns Iowa caucus date
+getPrimaryDate(&quot;CA&quot;, 2024) // Returns California primary date</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>stateAbbr</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Two-letter state abbreviation</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>year</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Election year</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>party</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Party primary ('D', 'R', or 'both')</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(Date or null)</code> <ul></p>
+<li>Primary date if known, null otherwise</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="getStateAbbrFromStateFips"><span class="symbol-name">getStateAbbrFromStateFips</span><span class="signature"><span class="signature-params">(stateFips)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>        
+            <section>
+        <h4>
+            Examples
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>getStateAbbrFromStateFips(&#x27;01&#x27;)
 // returns &#x27;AL&#x27;</code></pre>
-                </div>
+</div>
+
                 <div>
-                  <pre class="prettyprint"><code>getStateAbbrFromStateFips(&#x27;36&#x27;)
+    <pre class="prettyprint"><code>getStateAbbrFromStateFips(&#x27;36&#x27;)
 // returns &#x27;NY&#x27;</code></pre>
-                </div>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>stateFips</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>The state fips code.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> <ul></p>
+<li>The state abbreviation</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="getStateCodeFromCountyFips"><span class="symbol-name">getStateCodeFromCountyFips</span><span class="signature"><span class="signature-params">(countyFips)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>            <p>Get the state code from the county fips string</p>
+
+            <section>
+        <h4>
+            Examples
+        </h4>
                 <div>
-                  <pre class="prettyprint"><code>getStateAbbrFromStateFips(&#x27;XX&#x27;)
-// throws an error</code></pre>
-                </div>
-              </section>
-              <section>
-                <h4>Parameter</h4>
-                <table class="jsdoc-details-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Optional</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <p>stateFips</p>
-                      </td>
-                      <td>
-                        <p>string</p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                        <p>The state fips code.</p>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </section>
-              <dl class="dl-compact">
-                <dt>Throws</dt>
-                <dd>
-                  <p><code>Error</code> 
-                  <ul>
-                    </p>
-                    <li>If the state fips code is invalid.</li>
-                  </ul>
-                </dd>
-                <dt>Returns</dt>
-                <dd>
-                  <p><code>string</code> 
-                  <ul>
-                    </p>
-                    <li>The state abbreviation</li>
-                  </ul>
-                </dd>
-              </dl>
-              <h3 id="getStateCodeFromCountyFips"><span class="symbol-name">getStateCodeFromCountyFips</span><span class="signature"><span class="signature-params">(countyFips)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>
-              <p>Get the state code from the county fips string</p>
-              <section>
-                <h4>
-                  Examples
-                </h4>
-                <div>
-                  <pre class="prettyprint"><code>getStateCodeFromCountyFips(&#x27;01001&#x27;)
+    <pre class="prettyprint"><code>getStateCodeFromCountyFips(&#x27;01001&#x27;)
 // returns &#x27;01&#x27;</code></pre>
-                </div>
+</div>
+
                 <div>
-                  <pre class="prettyprint"><code>getStateCodeFromCountyFips(01000)
+    <pre class="prettyprint"><code>getStateCodeFromCountyFips(01000)
 // throws Error</code></pre>
-                </div>
+</div>
+
                 <div>
-                  <pre class="prettyprint"><code>getStateCodeFromCountyFips(&#x27;01&#x27;)
+    <pre class="prettyprint"><code>getStateCodeFromCountyFips(&#x27;01&#x27;)
 // throws Error</code></pre>
-                </div>
-              </section>
-              <section>
-                <h4>Parameter</h4>
-                <table class="jsdoc-details-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Optional</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <p>countyFips</p>
-                      </td>
-                      <td>
-                        <p>string</p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                        <p>The county fips code.</p>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </section>
-              <dl class="dl-compact">
-                <dt>Returns</dt>
-                <dd>
-                  <p><code>string</code> 
-                  <ul>
-                    </p>
-                    <li>The state fips code.</li>
-                  </ul>
-                </dd>
-              </dl>
-              <h3 id="getStateFipsFromStateAbbr"><span class="symbol-name">getStateFipsFromStateAbbr</span><span class="signature"><span class="signature-params">(stateAbbr)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>
-              <section>
-                <h4>
-                  Example
-                </h4>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>countyFips</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>The county fips code.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>string</code> <ul></p>
+<li>The state fips code.</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="getStateFipsFromStateAbbr"><span class="symbol-name">getStateFipsFromStateAbbr</span><span class="signature"><span class="signature-params">(stateAbbr)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>        
+            <section>
+        <h4>
+            Example
+        </h4>
                 <div>
-                  <pre class="prettyprint"><code>getStateFipsFromStateAbbr(&#x27;CA&#x27;)
+    <pre class="prettyprint"><code>getStateFipsFromStateAbbr(&#x27;CA&#x27;)
 // &#x3D;&gt; &#x27;06&#x27;
 getStateFipsFromStateAbbr(&#x27;NY&#x27;)
 // &#x3D;&gt; &#x27;36&#x27;</code></pre>
-                </div>
-              </section>
-              <section>
-                <h4>Parameter</h4>
-                <table class="jsdoc-details-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Optional</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <p>stateAbbr</p>
-                      </td>
-                      <td>
-                        <p>string</p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </section>
-              <dl class="dl-compact">
-                <dt>Returns</dt>
-                <dd>
-                  <p><code>string</code> 
-                  <ul>
-                    </p>
-                    <li>The fips code for the state</li>
-                  </ul>
-                </dd>
-              </dl>
-              <h3 id="isBoundaryAvailableForRaceType"><span class="symbol-name">isBoundaryAvailableForRaceType</span><span class="signature"><span class="signature-params">(raceType, boundaryType)</span></span></h3>
-              <section>
-                <h4>
-                  Examples
-                </h4>
-                <div>
-                  <pre class="prettyprint"><code>isBoundaryAvailableForRaceType(&#x27;president&#x27;, &#x27;county&#x27;)
-// returns true</code></pre>
-                </div>
-                <div>
-                  <pre class="prettyprint"><code>isBoundaryAvailableForRaceType(&#x27;president&#x27;, &#x27;state&#x27;)
-// returns true</code></pre>
-                </div>
-                <div>
-                  <pre class="prettyprint"><code>isBoundaryAvailableForRaceType(&#x27;president&#x27;, &#x27;district&#x27;)
-// returns false</code></pre>
-                </div>
-              </section>
-              <section>
-                <h4>Parameters</h4>
-                <table class="jsdoc-details-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Optional</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <p>raceType</p>
-                      </td>
-                      <td>
-                        <p>string</p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                        <p>The race type, like 'president', 'house', or 'senate'</p>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <p>boundaryType</p>
-                      </td>
-                      <td>
-                        <p>string</p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                        <p>The type of boundary, like 'county', 'state', or 'district'</p>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </section>
-              <dl class="dl-compact">
-              </dl>
-              <h3 id="stateAbbrToFips"><span class="symbol-name">stateAbbrToFips</span><span class="signature"><span class="signature-params">(stateAbbr)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>
-              <p>Get the state fips code from the abbreviation, like 'NY' to '36'</p>
-              <section>
-                <h4>
-                  Example
-                </h4>
-                <div>
-                  <pre class="prettyprint"><code>stateAbbrToFips(&#x27;NY&#x27;)
-// returns &#x27;36&#x27;</code></pre>
-                </div>
-              </section>
-              <section>
-                <h4>Parameter</h4>
-                <table class="jsdoc-details-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Optional</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <p>stateAbbr</p>
-                      </td>
-                      <td>
-                        <p>string</p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                        <p>The state abbreviation.</p>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </section>
-              <dl class="dl-compact">
-                <dt>Returns</dt>
-                <dd>
-                  <p><code>string</code> 
-                  <ul>
-                    </p>
-                    <li>The state fips code.</li>
-                  </ul>
-                </dd>
-              </dl>
-              <h3 id="stateAbbrToName"><span class="symbol-name">stateAbbrToName</span><span class="signature"><span class="signature-params">(stateAbbr)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>
-              <section>
-                <h4>
-                  Example
-                </h4>
-                <div>
-                  <pre class="prettyprint"><code>getStateNameFromStateAbbr(&#x27;AL&#x27;)
-// returns &#x27;Alabama&#x27;</code></pre>
-                </div>
-              </section>
-              <section>
-                <h4>Parameter</h4>
-                <table class="jsdoc-details-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Optional</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <p>stateAbbr</p>
-                      </td>
-                      <td>
-                        <p>string</p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                        <p>Two letter state abbreviation</p>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </section>
-              <dl class="dl-compact">
-                <dt>Throws</dt>
-                <dd>
-                  <p><code>Error</code> 
-                  <ul>
-                    </p>
-                    <li>If the state abbreviation is invalid.</li>
-                  </ul>
-                </dd>
-                <dt>Returns</dt>
-                <dd>
-                  <p><code>string</code> 
-                  <ul>
-                    </p>
-                    <li>The state name</li>
-                  </ul>
-                </dd>
-              </dl>
-              <h3 id="stateFipsToName"><span class="symbol-name">stateFipsToName</span><span class="signature"><span class="signature-params">(stateFips)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>
-              <section>
-                <h4>
-                  Example
-                </h4>
-                <div>
-                  <pre class="prettyprint"><code>stateFipsToName(&#x27;01&#x27;)
-// returns &#x27;Alabama&#x27;</code></pre>
-                </div>
-              </section>
-              <section>
-                <h4>Parameter</h4>
-                <table class="jsdoc-details-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Optional</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <p>stateFips</p>
-                      </td>
-                      <td>
-                        <p>string</p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </section>
-              <dl class="dl-compact">
-                <dt>Throws</dt>
-                <dd>
-                  <p><code>Error</code> 
-                  <ul>
-                    </p>
-                    <li>If the state fips code is invalid.</li>
-                  </ul>
-                </dd>
-                <dt>Returns</dt>
-                <dd>
-                  <p><code>string</code> 
-                  <ul>
-                    </p>
-                    <li>The state name</li>
-                  </ul>
-                </dd>
-              </dl>
-              <h3 id="stateNameToFips"><span class="symbol-name">stateNameToFips</span><span class="signature"><span class="signature-params">(stateName)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>
-              <section>
-                <h4>
-                  Example
-                </h4>
-                <div>
-                  <pre class="prettyprint"><code>getStateFipsFromStateName(&#x27;Alabama&#x27;)
-// returns &#x27;01&#x27;</code></pre>
-                </div>
-              </section>
-              <section>
-                <h4>Parameter</h4>
-                <table class="jsdoc-details-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Optional</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <p>stateName</p>
-                      </td>
-                      <td>
-                        <p>string</p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </section>
-              <dl class="dl-compact">
-                <dt>Throws</dt>
-                <dd>
-                  <p><code>Error</code> 
-                  <ul>
-                    </p>
-                    <li>If the state name is invalid.</li>
-                  </ul>
-                </dd>
-                <dt>Returns</dt>
-                <dd>
-                  <p><code>string</code> 
-                  <ul>
-                    </p>
-                    <li>The state fips code</li>
-                  </ul>
-                </dd>
-              </dl>
-            </section>
-            <h2>Abstract type</h2>
+</div>
+
+    </section>
+
             <section>
-              <h3 id="Candidate"><span class="symbol-name">Candidate</span><small class="property-type">
-                  &nbsp;Object</small></h3>
-              <p>Sort an array of candidate objects by vote count.</p>
-              <p>Each candidate <strong>must</strong> contain a <code>candidatevotes</code> property that can be coerced
-                to a number. Any extra properties are preserved.</p>
-              <p>By default the list is sorted descending (highest → lowest). Pass a custom
-                <code>sortFunction</code> if you need a different order – its contract is identical to
-                <code>Array.prototype.sort</code>.
-              </p>
-              <section>
-                <h4>
-                  Examples
-                </h4>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>stateAbbr</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> <ul></p>
+<li>The fips code for the state</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="huntingtonHill"><span class="symbol-name">huntingtonHill</span><span class="signature"><span class="signature-params">(populations, seats)</span>&nbsp;&rarr; <span class="signature-returns"> Object with number properties</span></span></h3>            <p>Huntington-Hill / equal-proportions method. The method the US uses to
+apportion the 435 House seats among the states each decade. Every party
+(state) is guaranteed one seat, then the rest go by priority value
+votes / √(s(s+1)).</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
                 <div>
-                  <pre class="prettyprint"><code>// Default (descending)
+    <pre class="prettyprint"><code>huntingtonHill({ A: 100, B: 100, C: 100 }, 6) // { A: 2, B: 2, C: 2 }</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>populations</p>
+        </td>
+        <td>
+                <p>Object with number properties</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>State id → population.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>seats</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Total seats (must be &gt;= number of states).</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>Object with number properties</code> <p>State id → seats won.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="isBoundaryAvailableForRaceType"><span class="symbol-name">isBoundaryAvailableForRaceType</span><span class="signature"><span class="signature-params">(raceType, boundaryType)</span></span></h3>        
+            <section>
+        <h4>
+            Examples
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>isBoundaryAvailableForRaceType(&#x27;president&#x27;, &#x27;county&#x27;)
+// returns true</code></pre>
+</div>
+
+                <div>
+    <pre class="prettyprint"><code>isBoundaryAvailableForRaceType(&#x27;president&#x27;, &#x27;state&#x27;)
+// returns true</code></pre>
+</div>
+
+                <div>
+    <pre class="prettyprint"><code>isBoundaryAvailableForRaceType(&#x27;president&#x27;, &#x27;district&#x27;)
+// returns false</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>raceType</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>The race type, like 'president', 'house', or 'senate'</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>boundaryType</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>The type of boundary, like 'county', 'state', or 'district'</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+                <h3 id="isCanonicalGeoUnitId"><span class="symbol-name">isCanonicalGeoUnitId</span><span class="signature"><span class="signature-params">(id[, options])</span>&nbsp;&rarr; <span class="signature-returns"> boolean</span></span></h3>            <p>Whether an id is already in canonical form (i.e. normalizing it is a no-op).
+For districts, pass the <code>state</code> hint used for normalization.</p>
+
+        
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>id</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>options</p>
+        </td>
+        <td>
+                <p>object</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Same options as <a href="global.html#normalizeGeoUnitId">normalizeGeoUnitId</a>.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>boolean</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="isCountyId"><span class="symbol-name">isCountyId</span><span class="signature"><span class="signature-params">(id)</span>&nbsp;&rarr; <span class="signature-returns"> boolean</span></span></h3>            <p>Whether a canonical geo-unit id is a county (<code>SSCCC</code>).</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>isCountyId(&#x27;06075&#x27;) // true</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>id</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>boolean</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="isDistrictId"><span class="symbol-name">isDistrictId</span><span class="signature"><span class="signature-params">(id)</span>&nbsp;&rarr; <span class="signature-returns"> boolean</span></span></h3>            <p>Whether a canonical geo-unit id is a congressional district (<code>SSDD</code>).</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>isDistrictId(&#x27;0653&#x27;) // true</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>id</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>boolean</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="isGeneralElectionDay"><span class="symbol-name">isGeneralElectionDay</span><span class="signature"><span class="signature-params">(date)</span>&nbsp;&rarr; <span class="signature-returns"> boolean</span></span></h3>            <p>Check if a given date is a US general election day</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>isGeneralElectionDay(&quot;2024-11-05&quot;) // true
+isGeneralElectionDay(&quot;2024-11-04&quot;) // false</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>date</p>
+        </td>
+        <td>
+                <p>(Date or string)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Date to check</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>boolean</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="isMajorParty"><span class="symbol-name">isMajorParty</span><span class="signature"><span class="signature-params">(normalizedParty)</span>&nbsp;&rarr; <span class="signature-returns"> boolean</span></span></h3>            <p>Check if a party is considered &quot;major&quot; (R, D)</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>isMajorParty(&quot;R&quot;) // true
+isMajorParty(&quot;D&quot;) // true
+isMajorParty(&quot;L&quot;) // false</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>normalizedParty</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Party code from normalizeParty()</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>boolean</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="isMidtermElectionYear"><span class="symbol-name">isMidtermElectionYear</span><span class="signature"><span class="signature-params">(year)</span>&nbsp;&rarr; <span class="signature-returns"> boolean</span></span></h3>            <p>Determine if it's a midterm election year</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>isMidtermElectionYear(2026) // true
+isMidtermElectionYear(2024) // false</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>year</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Year to check</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>boolean</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="isoToStateAbbr"><span class="symbol-name">isoToStateAbbr</span><span class="signature"><span class="signature-params">(isoCode)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>            <p>ISO 3166-2 subdivision code → state abbreviation.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>isoToStateAbbr(&#x27;US-CA&#x27;) // &#x27;CA&#x27;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>isoCode</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>e.g. 'US-CA', case-insensitive</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> <p>e.g. 'CA'</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="isoToStateFips"><span class="symbol-name">isoToStateFips</span><span class="signature"><span class="signature-params">(isoCode)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>            <p>ISO 3166-2 subdivision code → state FIPS.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>isoToStateFips(&#x27;US-CA&#x27;) // &#x27;06&#x27;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>isoCode</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>e.g. 'US-CA'</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> <p>e.g. '06'</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="isPresidentialElectionYear"><span class="symbol-name">isPresidentialElectionYear</span><span class="signature"><span class="signature-params">(year)</span>&nbsp;&rarr; <span class="signature-returns"> boolean</span></span></h3>            <p>Determine if it's a presidential election year</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>isPresidentialElectionYear(2024) // true
+isPresidentialElectionYear(2026) // false</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>year</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Year to check</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>boolean</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="isStateId"><span class="symbol-name">isStateId</span><span class="signature"><span class="signature-params">(id)</span>&nbsp;&rarr; <span class="signature-returns"> boolean</span></span></h3>            <p>Whether a canonical geo-unit id is a state (<code>SS</code>).</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>isStateId(&#x27;06&#x27;) // true</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>id</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>boolean</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="isThirdParty"><span class="symbol-name">isThirdParty</span><span class="signature"><span class="signature-params">(normalizedParty)</span>&nbsp;&rarr; <span class="signature-returns"> boolean</span></span></h3>            <p>Check if a party is considered &quot;third party&quot; (not R, D, or non-partisan)</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>isThirdParty(&quot;L&quot;) // true
+isThirdParty(&quot;G&quot;) // true
+isThirdParty(&quot;R&quot;) // false
+isThirdParty(&quot;NP&quot;) // false</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>normalizedParty</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Party code from normalizeParty()</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>boolean</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="isTotalMode"><span class="symbol-name">isTotalMode</span><span class="signature"><span class="signature-params">(mode)</span>&nbsp;&rarr; <span class="signature-returns"> boolean</span></span></h3>            <p>Is this mode label the aggregate (not a component)? TOTAL in any case, or no mode at all.</p>
+
+            <section>
+        <h4>
+            Examples
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>isTotalMode(&#x27;TOTAL&#x27;) // true</code></pre>
+</div>
+
+                <div>
+    <pre class="prettyprint"><code>isTotalMode(&#x27;ELECTION DAY&#x27;) // false</code></pre>
+</div>
+
+                <div>
+    <pre class="prettyprint"><code>isTotalMode(null) // true — a row with no mode is a total</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>mode</p>
+        </td>
+        <td>
+                <p>(string, null, or undefined)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>boolean</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="justifyLetterSpacing"><span class="symbol-name">justifyLetterSpacing</span><span class="signature"><span class="signature-params">(measuredWidth, targetWidth, charCount)</span>&nbsp;&rarr; <span class="signature-returns"> number</span></span></h3>            <p>Letter-spacing (tracking) that spreads text of <code>measuredWidth</code> across
+<code>targetWidth</code> with no gaps — the justified-name trick. Positive spreads,
+negative condenses; 0 for one glyph or less.</p>
+
+        
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>measuredWidth</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Natural text width.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>targetWidth</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Width to fill.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>charCount</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Number of characters (gaps = charCount - 1).</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>number</code> <p>Extra spacing to add between characters, in the width unit.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="measureOswald"><span class="symbol-name">measureOswald</span><span class="signature"><span class="signature-params">(str[, size])</span>&nbsp;&rarr; <span class="signature-returns"> number</span></span></h3>            <p>Convenience: measure with the prebuilt Oswald 400 table.</p>
+
+        
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>str</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>The text to measure.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>size</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Font size in px (default 16).</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>number</code> <p>Estimated advance width.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="measureWithTable"><span class="symbol-name">measureWithTable</span><span class="signature"><span class="signature-params">(str, size, widthTable)</span>&nbsp;&rarr; <span class="signature-returns"> number</span></span></h3>            <p>Measure a string's rendered width with a pre-computed table — pure local math,
+no DOM, no font library. Best-effort: always returns a number. Zero-width
+marks (combining diacritics, joiners) count as 0; unknown characters (CJK,
+emoji, symbols outside the table) use <code>table.fallback</code>, so exotic strings are
+approximate rather than exact. Build the table from the actual render font for
+best fidelity, or measure those strings with a real measurer if you need it.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>measureWithTable(&#x27;Biden&#x27;, 32, OSWALD_WIDTHS) // ~65.76</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>str</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>The text to measure.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>size</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Font size in px (or any unit; output matches).</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>widthTable</p>
+        </td>
+        <td>
+                <p><a href="global.html#WidthTable">WidthTable</a></p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>From <a href="global.html#buildWidthTable">buildWidthTable</a> or a prebuilt
+table like OSWALD_WIDTHS.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>number</code> <p>Estimated advance width in the same unit as <code>size</code>.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="nameCase"><span class="symbol-name">nameCase</span><span class="signature"><span class="signature-params">(raw)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>            <p>Set an all-caps source name in name case, with generational suffixes at the end, the way the
+name is said and printed. Initials get a point; Mc-, O'- and hyphenated names are capitalized
+inside. Names already in mixed case are returned exactly as the source spells them.</p>
+
+            <section>
+        <h4>
+            Examples
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>nameCase(&#x27;JOSEPH R JR BIDEN&#x27;) // &quot;Joseph R. Biden Jr.&quot;</code></pre>
+</div>
+
+                <div>
+    <pre class="prettyprint"><code>nameCase(&quot;BETO O&#x27;ROURKE&quot;) // &quot;Beto O&#x27;Rourke&quot;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>raw</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>string</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="normalizeGeoUnitId"><span class="symbol-name">normalizeGeoUnitId</span><span class="signature"><span class="signature-params">(id[, options])</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>            <p>Normalize any geo-unit id to its canonical form.</p>
+<p>The workhorse. Handles:</p>
+<ul>
+<li>counties: strips non-digits, pads to <code>SSCCC</code>, remaps retired FIPS.</li>
+<li>states:   pads / resolves to <code>SS</code>.</li>
+<li>districts: rewrites the ambiguous <code>leftpad(stateInt+districtInt,4)</code> scheme
+to canonical <code>SSDD</code> using the <code>state</code> hint. Idempotent on
+already-canonical ids.</li>
+</ul>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>normalizeGeoUnitId(&#x27;0011&#x27;, { state: 1,  type: &#x27;district&#x27; })  // &#x27;0101&#x27; (AL-01)
+normalizeGeoUnitId(&#x27;0100&#x27;, { state: 10, type: &#x27;district&#x27; })  // &#x27;1000&#x27; (DE at-large)
+normalizeGeoUnitId(&#x27;4830&#x27;, { state: 48, type: &#x27;district&#x27; })  // &#x27;4830&#x27; (TX-30, already canonical)
+normalizeGeoUnitId(&#x27;1001&#x27;, { type: &#x27;county&#x27; })               // &#x27;01001&#x27;
+normalizeGeoUnitId(&#x27;51515&#x27;,{ type: &#x27;county&#x27; })               // &#x27;51019&#x27; (retired → current)</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>id</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>The (possibly malformed) id.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>options</p>
+        </td>
+        <td>
+                <p>object</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Values in <code>options</code> have the following properties:</p>
+                    <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>type</p>
+        </td>
+        <td>
+                <p>('state', 'county', or 'district')</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Force a type (else inferred by length).</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>state</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Authoritative state (FIPS/abbr/name).
+REQUIRED to disambiguate district ids; also used for states/counties if given.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> <p>Canonical id, or undefined if it can't be resolved.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="normalizeParty"><span class="symbol-name">normalizeParty</span><span class="signature"><span class="signature-params">(party[, customMap])</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>            <p>Normalize party names with ridiculous comprehensiveness</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>normalizeParty(&quot;Republican&quot;) // &quot;R&quot;
+normalizeParty(&quot;democatic&quot;) // &quot;D&quot; (fixes typo)
+normalizeParty(&quot;🐘&quot;) // &quot;R&quot; (emoji support!)
+normalizeParty(&quot;Weird Local Party&quot;, {&quot;weird local party&quot;: &quot;WLP&quot;}) // &quot;WLP&quot;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>party</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Raw party name from election data</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>customMap</p>
+        </td>
+        <td>
+                <p>object</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Custom party mappings to override/extend defaults</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>string</code> <ul></p>
+<li>Normalized party code</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="normalizeStateFips"><span class="symbol-name">normalizeStateFips</span><span class="signature"><span class="signature-params">(state)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>            <p>Normalize any reasonable state reference to a 2-digit FIPS string.
+Accepts a FIPS number/string, a 2-letter abbreviation, or a full state name.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>normalizeStateFips(6)      // &#x27;06&#x27;
+normalizeStateFips(&#x27;48&#x27;)   // &#x27;48&#x27;
+normalizeStateFips(&#x27;CA&#x27;)   // &#x27;06&#x27;
+normalizeStateFips(&#x27;Texas&#x27;)// &#x27;48&#x27;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>state</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> <p>2-digit state FIPS, or undefined if unrecognized.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="parseGeoUnitId"><span class="symbol-name">parseGeoUnitId</span><span class="signature"><span class="signature-params">(id)</span></span></h3>            <p>Parse a canonical geo-unit id into its parts.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>parseGeoUnitId(&#x27;06075&#x27;) // { type:&#x27;county&#x27;, stateFips:&#x27;06&#x27;, county:&#x27;075&#x27;, countyFips:&#x27;06075&#x27; }
+parseGeoUnitId(&#x27;0200&#x27;)  // { type:&#x27;district&#x27;, stateFips:&#x27;02&#x27;, district:0, atLarge:true }</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>id</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd></dd>
+
+
+
+        </dl>
+
+                <h3 id="parseVotes"><span class="symbol-name">parseVotes</span><span class="signature"><span class="signature-params">(input)</span>&nbsp;&rarr; <span class="signature-returns"> number</span></span></h3>            <p>Parse vote numbers in any international format
+Handles every weird number format found in election data globally</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>parseVotes(&quot;1,234,567&quot;) // 1234567 (US)
+parseVotes(&quot;1.234.567&quot;) // 1234567 (Europe)
+parseVotes(&quot;1 234 567&quot;) // 1234567 (France)
+parseVotes(&quot;12,34,567&quot;) // 1234567 (India)
+parseVotes(&quot;1.2M&quot;) // 1200000 (abbreviated)
+parseVotes(&quot;N/A&quot;) // 0 (missing data)</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>input</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Raw vote count in any format</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>number</code> <ul></p>
+<li>Clean integer vote count</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="partyBucket"><span class="symbol-name">partyBucket</span><span class="signature"><span class="signature-params">(party)</span>&nbsp;&rarr; <span class="signature-returns"> ('dem', 'rep', or 'other')</span></span></h3>            <p>Collapse any party value to the 3-way bucket used by choropleths and
+two-party visualizations: <code>'dem'</code>, <code>'rep'</code>, or <code>'other'</code>. Built on
+<a href="global.html#normalizeParty">normalizeParty</a> but — unlike it — NEVER throws: anything unrecognized
+(null, undefined, non-strings, third parties, independents, junk) buckets to
+<code>'other'</code>. This is the safe entry point for map coloring where a bad row must
+degrade to a neutral fill rather than crash the render.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>partyBucket(&#x27;Republican&#x27;) // &#x27;rep&#x27;
+partyBucket(&#x27;D&#x27;)          // &#x27;dem&#x27;
+partyBucket(&#x27;🐘&#x27;)         // &#x27;rep&#x27;
+partyBucket(&#x27;Green&#x27;)      // &#x27;other&#x27;
+partyBucket(null)         // &#x27;other&#x27;
+partyBucket(42)           // &#x27;other&#x27;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>party</p>
+        </td>
+        <td>
+                <p>any type</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Raw party value from election data (any type).</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>('dem', 'rep', or 'other')</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="partyNameNormalizer"><span class="symbol-name">partyNameNormalizer</span><span class="signature"><span class="signature-params">(partyNameString)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>        
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>const partyName &#x3D; partyNameNormalizer(&#x27;R&#x27;) // returns &#x27;rep&#x27;
+const partyName &#x3D; partyNameNormalizer(&#x27;REP&#x27;) // returns &#x27;rep&#x27;
+const partyName &#x3D; partyNameNormalizer(&#x27;Republican&#x27;) // returns &#x27;rep&#x27;
+const partyName &#x3D; partyNameNormalizer(&#x27;republican&#x27;) // returns &#x27;rep&#x27;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>partyNameString</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Raw party name</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+    <dt>Deprecated</dt>
+    <dd>Use normalizeParty() instead. This function is kept for backward compatibility.
+Legacy party normalizer that returns 'rep'/'dem' format (lowercase words)</dd>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>string</code> <ul></p>
+<li>Legacy format party code ('rep', 'dem', 'ind', etc.)</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="raceMargin"><span class="symbol-name">raceMargin</span><span class="signature"><span class="signature-params">(tally)</span>&nbsp;&rarr; <span class="signature-returns"> (Object or null)</span></span></h3>            <p>Winner, runner-up and margin from a tally (as returned by tallyByCandidate).
+<code>totalVotes</code> is the sum of candidate votes in the tally.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>raceMargin(tallyByCandidate(rows)) // { winner, runnerUp, voteMargin: 3, totalVotes: 27, marginPct: 0.111 }</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>tally</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>({winner: object, runnerUp: (object or null), voteMargin: number, totalVotes: number, marginPct: number} or null)</code> <p>null for an empty tally.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="sainteLague"><span class="symbol-name">sainteLague</span><span class="signature"><span class="signature-params">(votes, seats)</span>&nbsp;&rarr; <span class="signature-returns"> Object with number properties</span></span></h3>            <p>Sainte-Laguë / Webster method. Highest-averages with divisors 1, 3, 5, …
+More proportional than D'Hondt; used in Scandinavia, NZ, Germany.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>sainteLague({ A: 100, B: 80, C: 30, D: 20 }, 8) // { A: 3, B: 3, C: 1, D: 1 }</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>votes</p>
+        </td>
+        <td>
+                <p>Object with number properties</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Party id → vote count.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>seats</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Seats to allocate.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>Object with number properties</code> <p>Party id → seats won.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="splitName"><span class="symbol-name">splitName</span><span class="signature"><span class="signature-params">(name[, options])</span>&nbsp;&rarr; <span class="signature-returns"> object</span></span></h3>            <p>Split candidate name into first and last name intelligently
+Handles international formats, particles, suffixes, and edge cases</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>splitName(&quot;John Smith&quot;) // { first: &quot;John&quot;, last: &quot;Smith&quot;, confidence: 0.9 }
+splitName(&quot;Mary-Jane Watson-Parker&quot;) // { first: &quot;Mary-Jane&quot;, last: &quot;Watson-Parker&quot;, confidence: 0.8 }
+splitName(&quot;Jean-Pierre de la Fontaine&quot;) // { first: &quot;Jean-Pierre&quot;, last: &quot;de la Fontaine&quot;, confidence: 0.85 }
+splitName(&quot;Elizabeth Mary Warren&quot;) // { first: &quot;Elizabeth Mary&quot;, last: &quot;Warren&quot;, confidence: 0.7 }</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>name</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Full candidate name</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>options</p>
+        </td>
+        <td>
+                <p>object</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Configuration options</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>object</code> <ul></p>
+<li>{ first: string, last: string, suffix?: string, confidence: number }</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="stateAbbrToFips"><span class="symbol-name">stateAbbrToFips</span><span class="signature"><span class="signature-params">(stateAbbr)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>            <p>Get the state fips code from the abbreviation, like 'NY' to '36'</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>stateAbbrToFips(&#x27;NY&#x27;)
+// returns &#x27;36&#x27;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>stateAbbr</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>The state abbreviation (case-insensitive).</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> <ul></p>
+<li>The state fips code.</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="stateAbbrToIso"><span class="symbol-name">stateAbbrToIso</span><span class="signature"><span class="signature-params">(stateAbbr)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>            <p>State abbreviation → ISO 3166-2 subdivision code.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>stateAbbrToIso(&#x27;CA&#x27;) // &#x27;US-CA&#x27;
+stateAbbrToIso(&#x27;pr&#x27;) // &#x27;US-PR&#x27;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>stateAbbr</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>USPS abbreviation, case-insensitive (e.g. 'ca')</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> <p>e.g. 'US-CA'; undefined for FM/MH/PW or unknown</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="stateAbbrToName"><span class="symbol-name">stateAbbrToName</span><span class="signature"><span class="signature-params">(stateAbbr)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>        
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>stateAbbrToName(&#x27;AL&#x27;)
+// returns &#x27;Alabama&#x27;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>stateAbbr</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Two letter state abbreviation</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> <ul></p>
+<li>The state name</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="stateFipsOf"><span class="symbol-name">stateFipsOf</span><span class="signature"><span class="signature-params">(id)</span>&nbsp;&rarr; <span class="signature-returns"> (string or null)</span></span></h3>            <p>The 2-digit state FIPS for any canonical geo-unit id — a state ('06'),
+county ('06075'), or district ('0653') all resolve to state '06'.
+Centralizes the <code>String(id).slice(0, 2)</code> that tends to get scattered across
+app code. Null-safe.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>stateFipsOf(&#x27;48&#x27;)    // &#x27;48&#x27;
+stateFipsOf(&#x27;48201&#x27;) // &#x27;48&#x27;
+stateFipsOf(&#x27;4830&#x27;)  // &#x27;48&#x27;
+stateFipsOf(null)    // null</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>id</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>A canonical geo-unit id.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or null)</code> <p>2-digit state FIPS, or null if the id isn't recognizable.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="stateFipsToAbbr"><span class="symbol-name">stateFipsToAbbr</span><span class="signature"><span class="signature-params">(stateFips)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>        
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>stateFipsToAbbr(&#x27;06&#x27;) // &#x27;CA&#x27;
+stateFipsToAbbr(6)    // &#x27;CA&#x27;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>stateFips</p>
+        </td>
+        <td>
+                <p>(string or number)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>The state fips code.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> <ul></p>
+<li>The state abbreviation, or undefined if unknown.</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="stateFipsToIso"><span class="symbol-name">stateFipsToIso</span><span class="signature"><span class="signature-params">(stateFips)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>            <p>State FIPS → ISO 3166-2 subdivision code.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>stateFipsToIso(&#x27;06&#x27;) // &#x27;US-CA&#x27;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>stateFips</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>2-digit FIPS (e.g. '06')</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> <p>e.g. 'US-CA'</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="stateFipsToName"><span class="symbol-name">stateFipsToName</span><span class="signature"><span class="signature-params">(stateFips)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>        
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>stateFipsToName(&#x27;01&#x27;)
+// returns &#x27;Alabama&#x27;
+
+NOTE: Exact-match by design (no padding/coercion) — pass a canonical 2-digit
+FIPS string. Use normalizeStateFips() first if your input might be unpadded
+or a number.</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>stateFips</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> <ul></p>
+<li>The state name</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="stateNameToFips"><span class="symbol-name">stateNameToFips</span><span class="signature"><span class="signature-params">(stateName)</span>&nbsp;&rarr; <span class="signature-returns"> (string or undefined)</span></span></h3>        
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>stateNameToFips(&#x27;Alabama&#x27;)
+// returns &#x27;01&#x27;
+
+NOTE: Exact-match by design: the name must match the canonical spelling,
+casing, and spacing exactly (e.g. &#x27;New York&#x27;, not &#x27;new york&#x27; or &#x27; New York &#x27;).
+This strictness is part of the published contract.</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>stateName</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>(string or undefined)</code> <ul></p>
+<li>The state fips code</li>
+</ul></dd>
+
+
+
+        </dl>
+
+                <h3 id="surnameOf"><span class="symbol-name">surnameOf</span><span class="signature"><span class="signature-params">(raw)</span>&nbsp;&rarr; <span class="signature-returns"> string</span></span></h3>            <p>The surname alone, for second references in prose.</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>surnameOf(&#x27;JOSEPH R JR BIDEN&#x27;) // &quot;Biden&quot;</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameter</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>raw</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>string</code> </p></dd>
+
+
+
+        </dl>
+
+                <h3 id="tallyByCandidate"><span class="symbol-name">tallyByCandidate</span><span class="signature"><span class="signature-params">(rows[, options])</span>&nbsp;&rarr; <span class="signature-returns"> Array of {candidate: string, name: any, party: any, parties: Array of any, votes: number, source: ('total' or 'modes'), modes: Object with number properties, warnings: Array of string}</span></span></h3>            <p>One tally per candidate from raw result rows for a single unit (county, state, district…).</p>
+
+            <section>
+        <h4>
+            Example
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>tallyByCandidate([
+  { candidateid: &#x27;B&#x27;, votecount: 10, mode: &#x27;ELECTION DAY&#x27; },
+  { candidateid: &#x27;B&#x27;, votecount: 5, mode: &#x27;ABSENTEE&#x27; },
+  { candidateid: &#x27;T&#x27;, votecount: 12, mode: &#x27;TOTAL&#x27; },
+]) // → [{ candidate: &#x27;B&#x27;, votes: 15, source: &#x27;modes&#x27;, … }, { candidate: &#x27;T&#x27;, votes: 12, source: &#x27;total&#x27;, … }]</code></pre>
+</div>
+
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>rows</p>
+        </td>
+        <td>
+                <p>Array of object</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>result rows for ONE unit</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>options</p>
+        </td>
+        <td>
+                <p>object</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Values in <code>options</code> have the following properties:</p>
+                    <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>candidateKey</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Defaults to <code>'candidateid'</code>.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>votesKey</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Defaults to <code>'votecount'</code>.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>modeKey</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Defaults to <code>'mode'</code>.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>partyKey</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Defaults to <code>'party'</code>.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>nameKey</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Defaults to <code>'candidatename'</code>.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>&#8212;</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd><p><code>Array of {candidate: string, name: any, party: any, parties: Array of any, votes: number, source: ('total' or 'modes'), modes: Object with number properties, warnings: Array of string}</code> <p>sorted by votes, descending (ties keep input order). <code>party</code> is the ballot
+line with the most votes; <code>parties</code> every line, most votes first.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="tallyByUnit"><span class="symbol-name">tallyByUnit</span><span class="signature"><span class="signature-params">(rows[, options])</span></span></h3>            <p>Tallies for many units at once: groups rows by <code>unitKey</code>, then tallyByCandidate each.</p>
+
+        
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>rows</p>
+        </td>
+        <td>
+                <p>Array of object</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>options</p>
+        </td>
+        <td>
+                <p>object</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>tallyByCandidate options, plus:</p>
+                <p>Values in <code>options</code> have the following properties:</p>
+                    <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>unitKey</p>
+        </td>
+        <td>
+                <p>string</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>Defaults to <code>'geounitid'</code>.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+        
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Returns</dt>
+        <dd></dd>
+
+
+
+        </dl>
+
+    </section>
+
+
+                <h2>Abstract types</h2>
+    <section>
+                <h3 id="Candidate"><span class="symbol-name">Candidate</span><small class="property-type">
+            &nbsp;object</small></h3>            <p>Sort an array of candidate objects by vote count.</p>
+<p>Each candidate <strong>must</strong> contain a <code>candidatevotes</code> property that can be coerced
+to a number. Any extra properties are preserved.</p>
+<p>By default the list is sorted descending (highest → lowest).  Pass a custom
+<code>sortFunction</code> if you need a different order – its contract is identical to
+<code>Array.prototype.sort</code>.</p>
+
+            <section>
+        <h4>
+            Examples
+        </h4>
+                <div>
+    <pre class="prettyprint"><code>// Default (descending)
 sortCandidatesByVotes(candidates)</code></pre>
-                </div>
+</div>
+
                 <div>
-                  <pre class="prettyprint"><code>// Ascending order
+    <pre class="prettyprint"><code>// Ascending order
 sortCandidatesByVotes(candidates, (a, b) &#x3D;&gt; a - b)</code></pre>
-                </div>
+</div>
+
                 <div>
-                  <pre class="prettyprint"><code>// Custom tie-breaker: descending votes then alphabetical by name
+    <pre class="prettyprint"><code>// Custom tie-breaker: descending votes then alphabetical by name
 sortCandidatesByVotes(candidates, (a, b) &#x3D;&gt; {
   const diff &#x3D; b - a
   return diff !&#x3D;&#x3D; 0 ? diff : a.name.localeCompare(b.name)
 })</code></pre>
-                </div>
-              </section>
-              <section>
-                <h4>Parameters</h4>
-                <table class="jsdoc-details-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Optional</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <p>raceCandidateArray</p>
-                      </td>
-                      <td>
-                        <p>Array of <a href="global.html#Candidate">Candidate</a></p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                        <p>– Candidates to sort (mutated in-place).</p>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <p>sortFunction</p>
-                      </td>
-                      <td>
-                        <p>function(number, number)</p>
-                      </td>
-                      <td>
-                        <p>Yes</p>
-                      </td>
-                      <td>
-                        <p>– Optional compare
-                          function. Defaults to <code>(a, b) =&gt; b - a</code> for descending order.</p>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </section>
-              <section>
-                <h4>Properties</h4>
-                <table class="jsdoc-details-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Optional</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <p>candidatevotes</p>
-                      </td>
-                      <td>
-                        <p>(number or string)</p>
-                      </td>
-                      <td>
-                        <p>&nbsp;</p>
-                      </td>
-                      <td>
-                        <p>– Vote total for the candidate.</p>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <p>*</p>
-                      </td>
-                      <td>
-                        <p>any</p>
-                      </td>
-                      <td>
-                        <p>Yes</p>
-                      </td>
-                      <td>
-                        <p>– Additional properties are allowed and untouched.</p>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </section>
-              <dl class="dl-compact">
-                <dt>Throws</dt>
-                <dd>
-                  <p><code>TypeError</code> 
-                  <p>If <code>raceCandidateArray</code> is not a valid array.</p>
-                  </p>
-                </dd>
-                <dt>Returns</dt>
-                <dd>
-                  <p><code>Array of <a href="global.html#Candidate">Candidate</a></code> 
-                  <p>The <strong>same</strong> array instance, ordered according to the
-                    compare logic.</p>
-                  </p>
-                </dd>
-              </dl>
-            </section>
-          </section>
-        </div>
-      </div>
-      <nav id="jsdoc-toc-nav" role="navigation"></nav>
-    </div>
-  </div>
-  <footer id="jsdoc-footer" class="jsdoc-footer">
-    <div id="jsdoc-footer-container">
-      <p>
-        Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc</a> 3.6.11 on May 14, 2025.
-      </p>
-    </div>
-  </footer>
-  <script src="scripts/jquery.min.js"></script>
-  <script src="scripts/tree.jquery.js"></script>
-  <script src="scripts/prettify.js"></script>
-  <script src="scripts/jsdoc-toc.js"></script>
-  <script src="scripts/linenumber.js"></script>
-  <script src="scripts/scrollanchor.js"></script>
-</body>
+</div>
 
+    </section>
+
+            <section>
+        <h4>Parameters</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>raceCandidateArray</p>
+        </td>
+        <td>
+                <p>Array of <a href="global.html#Candidate">Candidate</a></p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>– Candidates to sort (mutated in-place).</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>sortFunction</p>
+        </td>
+        <td>
+                <p>function(number, number)</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>– Optional compare
+function.  Defaults to <code>(a, b) =&gt; b - a</code> for descending order.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+            <section>
+        <h4>Properties</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>candidatevotes</p>
+        </td>
+        <td>
+                <p>(number or string)</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>– Vote total for the candidate.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>*</p>
+        </td>
+        <td>
+                <p>any</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>– Additional properties are allowed and untouched.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <dt>Throws</dt>
+        <dd><p><code>TypeError</code> <p>If <code>raceCandidateArray</code> is not a valid array.</p></p></dd>
+
+    <dt>Returns</dt>
+        <dd><p><code>Array of <a href="global.html#Candidate">Candidate</a></code> <p>The <strong>same</strong> array instance, ordered according to the
+compare logic.</p></p></dd>
+
+
+
+        </dl>
+
+                <h3 id="WidthTable"><span class="symbol-name">WidthTable</span><small class="property-type">
+            &nbsp;object</small></h3>            <p>A pre-computed width table.</p>
+
+        
+        
+            <section>
+        <h4>Properties</h4>
+            <table class="jsdoc-details-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Optional</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+        <td>
+            <p>fallback</p>
+        </td>
+        <td>
+                <p>number</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>Per-em width used for characters not in <code>table</code>.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>table</p>
+        </td>
+        <td>
+                <p>Object with number properties</p>
+        </td>
+        <td>
+                <p>&nbsp;</p>
+        </td>
+        <td>
+                <p>char → advance width per em.</p>
+        </td>
+</tr>
+
+                <tr>
+        <td>
+            <p>adj</p>
+        </td>
+        <td>
+                <p>Object with number properties</p>
+        </td>
+        <td>
+                <p>Yes</p>
+        </td>
+        <td>
+                <p>two-char pair → kerning/ligature
+correction per em.</p>
+        </td>
+</tr>
+
+        </tbody>
+</table>
+
+    </section>
+
+
+        <dl class="dl-compact">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </dl>
+
+    </section>
+
+
+            
+</section>
+
+                                        </div>
+                                </div>
+                                <nav id="jsdoc-toc-nav" role="navigation"></nav>
+                        </div>
+                </div>
+                    <footer id="jsdoc-footer" class="jsdoc-footer">
+                            <div id="jsdoc-footer-container">
+                                    <p>
+                                      Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc</a> 3.6.11 on December 18, 2026.
+                                    </p>
+                            </div>
+                    </footer>
+                <script src="scripts/jquery.min.js"></script>
+                <script src="scripts/tree.jquery.js"></script>
+                <script src="scripts/prettify.js"></script>
+                <script src="scripts/jsdoc-toc.js"></script>
+                <script src="scripts/linenumber.js"></script>
+                <script src="scripts/scrollanchor.js"></script>
+        </body>
 </html>

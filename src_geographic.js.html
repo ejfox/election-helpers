@@ -1,0 +1,393 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta name="generator" content="JSDoc 3.6.11">
+  <meta charset="utf-8">
+  <title>election-helpers 0.4.0 &raquo; Source: src/geographic.js</title>
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Karla:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Noto+Serif:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Inconsolata:500" type="text/css">
+  <link href="css/baseline.css" rel="stylesheet">
+</head>
+
+<body onload="prettyPrint()">
+  <nav id="jsdoc-navbar" role="navigation" class="jsdoc-navbar">
+    <div id="jsdoc-navbar-container">
+      <div id="jsdoc-navbar-content">
+        <a href="index.html" class="jsdoc-navbar-package-name">election-helpers 0.<wbr>4.<wbr>0</a>
+      </div>
+    </div>
+  </nav>
+  <div id="jsdoc-body-container">
+    <div id="jsdoc-content">
+      <div id="jsdoc-content-container">
+        <div id="jsdoc-banner" role="banner">
+        </div>
+        <div id="jsdoc-main" role="main">
+          <header class="page-header">
+            <h1>Source: src/geographic.js</h1>
+          </header>
+          <article>
+            <pre class="prettyprint linenums"><code>/**
+ * geographic.js — US state/territory identity + FIPS ↔ abbr ↔ name conversions.
+ *
+ * SINGLE SOURCE OF TRUTH: the &#x60;US_STATES&#x60; table below. Everything else in this
+ * module — the exported &#x60;stateNameHash&#x60; / &#x60;stateAbbrHash&#x60; and every conversion
+ * function — is DERIVED from it, so the FIPS↔abbr↔name relationships can never
+ * drift apart. (That drift was the historical root cause of the &quot;no DC entry&quot;
+ * and &quot;stateFipsToAbbr(&#x27;06&#x27;) → undefined&quot; bugs that downstream apps had to work
+ * around; deriving everything from one table makes those classes of bug
+ * impossible.) Lookups are O(1) via maps built once at module load.
+ *
+ * i18n seam: this is the *US* scheme. A future non-US jurisdiction should get a
+ * sibling table of the same shape ({ fips/code, abbr, name }) and a parallel set
+ * of conversions, rather than being wedged into US_STATES. See geo-units.js for
+ * the matching note on the US id-scheme.
+ */
+
+/**
+ * The one canonical US table. &#x60;fips&#x60; is the 2-digit state/territory FIPS code;
+ * it is absent for the freely-associated states (FM, MH, PW), which have no FIPS
+ * but still appear in abbreviation-keyed data.
+ * @type {ReadonlyArray&amp;lt;{fips?: string, abbr: string, name: string}&gt;}
+ */
+export const US_STATES &#x3D; [
+  { fips: &#x27;01&#x27;, abbr: &#x27;AL&#x27;, name: &#x27;Alabama&#x27; },
+  { fips: &#x27;02&#x27;, abbr: &#x27;AK&#x27;, name: &#x27;Alaska&#x27; },
+  { fips: &#x27;04&#x27;, abbr: &#x27;AZ&#x27;, name: &#x27;Arizona&#x27; },
+  { fips: &#x27;05&#x27;, abbr: &#x27;AR&#x27;, name: &#x27;Arkansas&#x27; },
+  { fips: &#x27;06&#x27;, abbr: &#x27;CA&#x27;, name: &#x27;California&#x27; },
+  { fips: &#x27;08&#x27;, abbr: &#x27;CO&#x27;, name: &#x27;Colorado&#x27; },
+  { fips: &#x27;09&#x27;, abbr: &#x27;CT&#x27;, name: &#x27;Connecticut&#x27; },
+  { fips: &#x27;10&#x27;, abbr: &#x27;DE&#x27;, name: &#x27;Delaware&#x27; },
+  { fips: &#x27;11&#x27;, abbr: &#x27;DC&#x27;, name: &#x27;District of Columbia&#x27; },
+  { fips: &#x27;12&#x27;, abbr: &#x27;FL&#x27;, name: &#x27;Florida&#x27; },
+  { fips: &#x27;13&#x27;, abbr: &#x27;GA&#x27;, name: &#x27;Georgia&#x27; },
+  { fips: &#x27;15&#x27;, abbr: &#x27;HI&#x27;, name: &#x27;Hawaii&#x27; },
+  { fips: &#x27;16&#x27;, abbr: &#x27;ID&#x27;, name: &#x27;Idaho&#x27; },
+  { fips: &#x27;17&#x27;, abbr: &#x27;IL&#x27;, name: &#x27;Illinois&#x27; },
+  { fips: &#x27;18&#x27;, abbr: &#x27;IN&#x27;, name: &#x27;Indiana&#x27; },
+  { fips: &#x27;19&#x27;, abbr: &#x27;IA&#x27;, name: &#x27;Iowa&#x27; },
+  { fips: &#x27;20&#x27;, abbr: &#x27;KS&#x27;, name: &#x27;Kansas&#x27; },
+  { fips: &#x27;21&#x27;, abbr: &#x27;KY&#x27;, name: &#x27;Kentucky&#x27; },
+  { fips: &#x27;22&#x27;, abbr: &#x27;LA&#x27;, name: &#x27;Louisiana&#x27; },
+  { fips: &#x27;23&#x27;, abbr: &#x27;ME&#x27;, name: &#x27;Maine&#x27; },
+  { fips: &#x27;24&#x27;, abbr: &#x27;MD&#x27;, name: &#x27;Maryland&#x27; },
+  { fips: &#x27;25&#x27;, abbr: &#x27;MA&#x27;, name: &#x27;Massachusetts&#x27; },
+  { fips: &#x27;26&#x27;, abbr: &#x27;MI&#x27;, name: &#x27;Michigan&#x27; },
+  { fips: &#x27;27&#x27;, abbr: &#x27;MN&#x27;, name: &#x27;Minnesota&#x27; },
+  { fips: &#x27;28&#x27;, abbr: &#x27;MS&#x27;, name: &#x27;Mississippi&#x27; },
+  { fips: &#x27;29&#x27;, abbr: &#x27;MO&#x27;, name: &#x27;Missouri&#x27; },
+  { fips: &#x27;30&#x27;, abbr: &#x27;MT&#x27;, name: &#x27;Montana&#x27; },
+  { fips: &#x27;31&#x27;, abbr: &#x27;NE&#x27;, name: &#x27;Nebraska&#x27; },
+  { fips: &#x27;32&#x27;, abbr: &#x27;NV&#x27;, name: &#x27;Nevada&#x27; },
+  { fips: &#x27;33&#x27;, abbr: &#x27;NH&#x27;, name: &#x27;New Hampshire&#x27; },
+  { fips: &#x27;34&#x27;, abbr: &#x27;NJ&#x27;, name: &#x27;New Jersey&#x27; },
+  { fips: &#x27;35&#x27;, abbr: &#x27;NM&#x27;, name: &#x27;New Mexico&#x27; },
+  { fips: &#x27;36&#x27;, abbr: &#x27;NY&#x27;, name: &#x27;New York&#x27; },
+  { fips: &#x27;37&#x27;, abbr: &#x27;NC&#x27;, name: &#x27;North Carolina&#x27; },
+  { fips: &#x27;38&#x27;, abbr: &#x27;ND&#x27;, name: &#x27;North Dakota&#x27; },
+  { fips: &#x27;39&#x27;, abbr: &#x27;OH&#x27;, name: &#x27;Ohio&#x27; },
+  { fips: &#x27;40&#x27;, abbr: &#x27;OK&#x27;, name: &#x27;Oklahoma&#x27; },
+  { fips: &#x27;41&#x27;, abbr: &#x27;OR&#x27;, name: &#x27;Oregon&#x27; },
+  { fips: &#x27;42&#x27;, abbr: &#x27;PA&#x27;, name: &#x27;Pennsylvania&#x27; },
+  { fips: &#x27;44&#x27;, abbr: &#x27;RI&#x27;, name: &#x27;Rhode Island&#x27; },
+  { fips: &#x27;45&#x27;, abbr: &#x27;SC&#x27;, name: &#x27;South Carolina&#x27; },
+  { fips: &#x27;46&#x27;, abbr: &#x27;SD&#x27;, name: &#x27;South Dakota&#x27; },
+  { fips: &#x27;47&#x27;, abbr: &#x27;TN&#x27;, name: &#x27;Tennessee&#x27; },
+  { fips: &#x27;48&#x27;, abbr: &#x27;TX&#x27;, name: &#x27;Texas&#x27; },
+  { fips: &#x27;49&#x27;, abbr: &#x27;UT&#x27;, name: &#x27;Utah&#x27; },
+  { fips: &#x27;50&#x27;, abbr: &#x27;VT&#x27;, name: &#x27;Vermont&#x27; },
+  { fips: &#x27;51&#x27;, abbr: &#x27;VA&#x27;, name: &#x27;Virginia&#x27; },
+  { fips: &#x27;53&#x27;, abbr: &#x27;WA&#x27;, name: &#x27;Washington&#x27; },
+  { fips: &#x27;54&#x27;, abbr: &#x27;WV&#x27;, name: &#x27;West Virginia&#x27; },
+  { fips: &#x27;55&#x27;, abbr: &#x27;WI&#x27;, name: &#x27;Wisconsin&#x27; },
+  { fips: &#x27;56&#x27;, abbr: &#x27;WY&#x27;, name: &#x27;Wyoming&#x27; },
+  // US territories (have FIPS codes)
+  { fips: &#x27;60&#x27;, abbr: &#x27;AS&#x27;, name: &#x27;American Samoa&#x27; },
+  { fips: &#x27;66&#x27;, abbr: &#x27;GU&#x27;, name: &#x27;Guam&#x27; },
+  { fips: &#x27;69&#x27;, abbr: &#x27;MP&#x27;, name: &#x27;Northern Mariana Islands&#x27; },
+  { fips: &#x27;72&#x27;, abbr: &#x27;PR&#x27;, name: &#x27;Puerto Rico&#x27; },
+  { fips: &#x27;78&#x27;, abbr: &#x27;VI&#x27;, name: &#x27;Virgin Islands&#x27; },
+  // Freely-associated states (no FIPS, but appear in abbreviation-keyed data)
+  { abbr: &#x27;FM&#x27;, name: &#x27;Federated States Of Micronesia&#x27; },
+  { abbr: &#x27;MH&#x27;, name: &#x27;Marshall Islands&#x27; },
+  { abbr: &#x27;PW&#x27;, name: &#x27;Palau&#x27; },
+];
+
+// --- Derived O(1) lookup maps (built once from US_STATES) --------------------
+const _nameByFips &#x3D; new Map();
+const _abbrByFips &#x3D; new Map();
+const _nameByAbbr &#x3D; new Map();
+const _fipsByAbbr &#x3D; new Map();
+const _fipsByName &#x3D; new Map(); // EXACT-case, exact-spacing key (see stateNameToFips)
+for (const s of US_STATES) {
+  _nameByAbbr.set(s.abbr, s.name);
+  _fipsByAbbr.set(s.abbr, s.fips); // value is undefined for FM/MH/PW
+  if (s.fips) {
+    _nameByFips.set(s.fips, s.name);
+    _abbrByFips.set(s.fips, s.abbr);
+    _fipsByName.set(s.name, s.fips);
+  }
+}
+
+/**
+ * FIPS → state name. Derived from {@link US_STATES}; keys are 2-digit FIPS.
+ * @example stateNameHash[&#x27;01&#x27;] // &#x27;Alabama&#x27;
+ * @type {Readonly&amp;lt;Record&amp;lt;string, string&gt;&gt;}
+ */
+export const stateNameHash &#x3D; Object.fromEntries(
+  US_STATES.filter((s) &#x3D;&gt; s.fips).map((s) &#x3D;&gt; [s.fips, s.name])
+);
+
+/**
+ * Abbreviation → state name. Derived from {@link US_STATES} (name-ordered).
+ * @example stateAbbrHash[&#x27;NY&#x27;] // &#x27;New York&#x27;
+ * @type {Readonly&amp;lt;Record&amp;lt;string, string&gt;&gt;}
+ */
+export const stateAbbrHash &#x3D; Object.fromEntries(
+  [...US_STATES]
+    .sort((a, b) &#x3D;&gt; a.name.localeCompare(b.name))
+    .map((s) &#x3D;&gt; [s.abbr, s.name])
+);
+
+/**
+ * @param {string} stateAbbr
+ * @returns {string|undefined} - The fips code for the state
+ * @example
+ * getStateFipsFromStateAbbr(&#x27;CA&#x27;)
+ * // &#x3D;&gt; &#x27;06&#x27;
+ * getStateFipsFromStateAbbr(&#x27;NY&#x27;)
+ * // &#x3D;&gt; &#x27;36&#x27;
+ */
+export function getStateFipsFromStateAbbr(stateAbbr) {
+  if (!stateAbbr || typeof stateAbbr !&#x3D;&#x3D; &#x27;string&#x27;) return undefined;
+  const cleanAbbr &#x3D; stateAbbr.trim().toUpperCase();
+  if (cleanAbbr.length !&#x3D;&#x3D; 2) return undefined;
+  return _fipsByAbbr.get(cleanAbbr);
+}
+
+/**
+ * @param {string} stateAbbr - Two letter state abbreviation
+ * @returns {string|undefined} - The state name
+ * @example
+ * stateAbbrToName(&#x27;AL&#x27;)
+ * // returns &#x27;Alabama&#x27;
+ */
+export function stateAbbrToName(stateAbbr) {
+  if (!stateAbbr || typeof stateAbbr !&#x3D;&#x3D; &#x27;string&#x27;) return undefined;
+  return _nameByAbbr.get(stateAbbr.trim().toUpperCase());
+}
+
+/**
+ * @param {string|number} stateFips - The state fips code.
+ * @returns {string|undefined} - The state abbreviation
+ * @example
+ * getStateAbbrFromStateFips(&#x27;01&#x27;)
+ * // returns &#x27;AL&#x27;
+ * @example
+ * getStateAbbrFromStateFips(&#x27;36&#x27;)
+ * // returns &#x27;NY&#x27;
+ */
+export function getStateAbbrFromStateFips(stateFips) {
+  if (!stateFips &amp;amp;&amp;amp; stateFips !&#x3D;&#x3D; 0) return undefined;
+  const paddedFips &#x3D; String(stateFips).padStart(2, &#x27;0&#x27;);
+  if (paddedFips.length !&#x3D;&#x3D; 2) return undefined;
+  return _abbrByFips.get(paddedFips);
+}
+
+/**
+ * @param {string|number} stateFips - The state fips code.
+ * @returns {string|undefined} - The state abbreviation, or undefined if unknown.
+ * @example
+ * stateFipsToAbbr(&#x27;06&#x27;) // &#x27;CA&#x27;
+ * stateFipsToAbbr(6)    // &#x27;CA&#x27;
+ */
+export function stateFipsToAbbr(stateFips) {
+  return _abbrByFips.get(String(stateFips).padStart(2, &#x27;0&#x27;));
+}
+
+/**
+ * @description Get the state code from the county fips string
+ * @param {string} countyFips - The county fips code.
+ * @returns {string} - The state fips code.
+ * @example
+ * getStateCodeFromCountyFips(&#x27;01001&#x27;)
+ * // returns &#x27;01&#x27;
+ * @example
+ * getStateCodeFromCountyFips(01000)
+ * // throws Error
+ * @example
+ * getStateCodeFromCountyFips(&#x27;01&#x27;)
+ * // throws Error
+ *
+ */
+export function getStateCodeFromCountyFips(countyFips) {
+  if (!countyFips || typeof countyFips !&#x3D;&#x3D; &#x27;string&#x27;) {
+    console.error(&#x27;Invalid county FIPS code:&#x27;, {
+      value: countyFips,
+      type: typeof countyFips,
+      expected: &#x27;string of 5 digits&#x27;,
+      hint: &#x27;County FIPS should be a string like &quot;36001&quot;&#x27;,
+    });
+    throw new Error(&#x27;Invalid county FIPS code&#x27;);
+  }
+
+  // Only allow digits
+  if (!/^\d+$/.test(countyFips)) {
+    console.error(&#x27;County FIPS contains non-digits:&#x27;, {
+      value: countyFips,
+      match: countyFips.match(/\D+/g),
+      expected: &#x27;only digits 0-9&#x27;,
+      hint: &#x27;Remove any special characters, letters, or spaces&#x27;,
+    });
+    throw new Error(&#x27;County FIPS code must contain only digits&#x27;);
+  }
+
+  if (countyFips.length &amp;lt; 2) {
+    console.error(&#x27;County FIPS code too short:&#x27;, {
+      value: countyFips,
+      length: countyFips.length,
+      expected: &#x27;5 digits (minimum 2)&#x27;,
+      hint: &#x27;County FIPS should be 5 digits, like &quot;36001&quot;&#x27;,
+    });
+    throw new Error(&#x27;Invalid county FIPS code length&#x27;);
+  }
+
+  return countyFips.slice(0, 2);
+}
+
+/**
+ * @param {string} stateFips
+ * @returns {string|undefined} - The state name
+ * @example
+ * stateFipsToName(&#x27;01&#x27;)
+ * // returns &#x27;Alabama&#x27;
+ *
+ * NOTE: Exact-match by design (no padding/coercion) — pass a canonical 2-digit
+ * FIPS string. Use normalizeStateFips() first if your input might be unpadded
+ * or a number.
+ */
+export function stateFipsToName(stateFips) {
+  return stateNameHash[stateFips];
+}
+
+/**
+ * @description Get the state fips code from the abbreviation, like &#x27;NY&#x27; to &#x27;36&#x27;
+ * @param {string} stateAbbr - The state abbreviation (case-insensitive).
+ * @returns {string|undefined} - The state fips code.
+ * @example
+ * stateAbbrToFips(&#x27;NY&#x27;)
+ * // returns &#x27;36&#x27;
+ */
+export function stateAbbrToFips(stateAbbr) {
+  if (!stateAbbr || typeof stateAbbr !&#x3D;&#x3D; &#x27;string&#x27;) return undefined;
+  return _fipsByAbbr.get(stateAbbr.trim().toUpperCase());
+}
+
+/**
+ * @param {string} stateName
+ * @returns {string|undefined} - The state fips code
+ * @example
+ * stateNameToFips(&#x27;Alabama&#x27;)
+ * // returns &#x27;01&#x27;
+ *
+ * NOTE: Exact-match by design: the name must match the canonical spelling,
+ * casing, and spacing exactly (e.g. &#x27;New York&#x27;, not &#x27;new york&#x27; or &#x27; New York &#x27;).
+ * This strictness is part of the published contract.
+ */
+export function stateNameToFips(stateName) {
+  return _fipsByName.get(stateName);
+}
+
+// --- ISO 3166-2 subdivision codes (&#x27;US-CA&#x27;) ----------------------------------
+// The US already conforms to ISO 3166-2: each state/territory&#x27;s subdivision code
+// is &#x60;US-&amp;lt;USPS abbr&gt;&#x60; (California &#x3D; &#x27;US-CA&#x27;, Puerto Rico &#x3D; &#x27;US-PR&#x27;). This is the
+// international standard for country subdivisions, so leaning on it — rather than
+// US-only FIPS — is a step toward helpers that also work outside the US.
+//
+// Only fips-bearing entries are real US subdivisions. FM/MH/PW (the Freely
+// Associated States) intentionally get no code here: their 2-letter codes are
+// ISO 3166-1 *country* codes (FM &#x3D; Micronesia), so &#x60;US-FM&#x60; would be wrong.
+const ISO_COUNTRY &#x3D; &#x27;US&#x27;;
+const _isoByAbbr &#x3D; new Map();
+const _abbrByIso &#x3D; new Map();
+for (const s of US_STATES) {
+  if (!s.fips) continue; // skip FM/MH/PW — sovereign nations, not US subdivisions
+  const iso &#x3D; &#x60;${ISO_COUNTRY}-${s.abbr}&#x60;;
+  _isoByAbbr.set(s.abbr, iso);
+  _abbrByIso.set(iso, s.abbr);
+}
+
+/**
+ * State abbreviation → ISO 3166-2 subdivision code.
+ * @param {string} stateAbbr - USPS abbreviation, case-insensitive (e.g. &#x27;ca&#x27;)
+ * @returns {string|undefined} e.g. &#x27;US-CA&#x27;; undefined for FM/MH/PW or unknown
+ * @example
+ * stateAbbrToIso(&#x27;CA&#x27;) // &#x27;US-CA&#x27;
+ * stateAbbrToIso(&#x27;pr&#x27;) // &#x27;US-PR&#x27;
+ */
+export function stateAbbrToIso(stateAbbr) {
+  if (!stateAbbr || typeof stateAbbr !&#x3D;&#x3D; &#x27;string&#x27;) return undefined;
+  return _isoByAbbr.get(stateAbbr.trim().toUpperCase());
+}
+
+/**
+ * ISO 3166-2 subdivision code → state abbreviation.
+ * @param {string} isoCode - e.g. &#x27;US-CA&#x27;, case-insensitive
+ * @returns {string|undefined} e.g. &#x27;CA&#x27;
+ * @example
+ * isoToStateAbbr(&#x27;US-CA&#x27;) // &#x27;CA&#x27;
+ */
+export function isoToStateAbbr(isoCode) {
+  if (!isoCode || typeof isoCode !&#x3D;&#x3D; &#x27;string&#x27;) return undefined;
+  return _abbrByIso.get(isoCode.trim().toUpperCase());
+}
+
+/**
+ * State FIPS → ISO 3166-2 subdivision code.
+ * @param {string} stateFips - 2-digit FIPS (e.g. &#x27;06&#x27;)
+ * @returns {string|undefined} e.g. &#x27;US-CA&#x27;
+ * @example
+ * stateFipsToIso(&#x27;06&#x27;) // &#x27;US-CA&#x27;
+ */
+export function stateFipsToIso(stateFips) {
+  const abbr &#x3D; getStateAbbrFromStateFips(stateFips);
+  return abbr ? stateAbbrToIso(abbr) : undefined;
+}
+
+/**
+ * ISO 3166-2 subdivision code → state FIPS.
+ * @param {string} isoCode - e.g. &#x27;US-CA&#x27;
+ * @returns {string|undefined} e.g. &#x27;06&#x27;
+ * @example
+ * isoToStateFips(&#x27;US-CA&#x27;) // &#x27;06&#x27;
+ */
+export function isoToStateFips(isoCode) {
+  const abbr &#x3D; isoToStateAbbr(isoCode);
+  return abbr ? getStateFipsFromStateAbbr(abbr) : undefined;
+}
+</code></pre>
+          </article>
+        </div>
+      </div>
+      <nav id="jsdoc-toc-nav" role="navigation"></nav>
+    </div>
+  </div>
+  <footer id="jsdoc-footer" class="jsdoc-footer">
+    <div id="jsdoc-footer-container">
+      <p>
+        Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc</a> 3.6.11 on December 18, 2026.
+      </p>
+    </div>
+  </footer>
+  <script src="scripts/jquery.min.js"></script>
+  <script src="scripts/tree.jquery.js"></script>
+  <script src="scripts/prettify.js"></script>
+  <script src="scripts/jsdoc-toc.js"></script>
+  <script src="scripts/linenumber.js"></script>
+  <script src="scripts/scrollanchor.js"></script>
+</body>
+
+</html>

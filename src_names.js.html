@@ -1,0 +1,189 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta name="generator" content="JSDoc 3.6.11">
+  <meta charset="utf-8">
+  <title>election-helpers 0.4.0 &raquo; Source: src/names.js</title>
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Karla:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Noto+Serif:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Inconsolata:500" type="text/css">
+  <link href="css/baseline.css" rel="stylesheet">
+</head>
+
+<body onload="prettyPrint()">
+  <nav id="jsdoc-navbar" role="navigation" class="jsdoc-navbar">
+    <div id="jsdoc-navbar-container">
+      <div id="jsdoc-navbar-content">
+        <a href="index.html" class="jsdoc-navbar-package-name">election-helpers 0.<wbr>4.<wbr>0</a>
+      </div>
+    </div>
+  </nav>
+  <div id="jsdoc-body-container">
+    <div id="jsdoc-content">
+      <div id="jsdoc-content-container">
+        <div id="jsdoc-banner" role="banner">
+        </div>
+        <div id="jsdoc-main" role="main">
+          <header class="page-header">
+            <h1>Source: src/names.js</h1>
+          </header>
+          <article>
+            <pre class="prettyprint linenums"><code>/**
+ * @file
+ * Display names for candidates and county-equivalents, as results sources ship them.
+ *
+ * Candidate names arrive three ways: all caps with the suffix in the middle
+ * (&quot;JOSEPH R JR BIDEN&quot;), full legal names (&quot;Hillary Diane Rodham Clinton&quot;), or the name people
+ * use (&quot;Kamala Harris&quot;). County names arrive bare (&quot;Richmond&quot;), which is ambiguous: Virginia has
+ * both Richmond city and Richmond County.
+ *
+ *   nameCase(&#x27;JOSEPH R JR BIDEN&#x27;)              // &quot;Joseph R. Biden Jr.&quot;  (tables, rows)
+ *   commonName(&#x27;Hillary Diane Rodham Clinton&#x27;) // &quot;Hillary Clinton&quot;      (prose)
+ *   surnameOf(&#x27;JOSEPH R JR BIDEN&#x27;)             // &quot;Biden&quot;                (second reference)
+ *   countyEquivalentLabel(&#x27;51760&#x27;, &#x27;Richmond&#x27;) // &quot;Richmond city&quot;
+ */
+
+const ROMAN &#x3D; /^(II|III|IV|V|VI)$/i;
+const SUFFIX &#x3D; /^(JR|SR)\.?$/i;
+const PARTY_LABEL &#x3D; /^(Democratic|Republican|Other)$/;
+
+function nameCaseWord(w) {
+  if (ROMAN.test(w)) return w.toUpperCase();
+  if (/^[A-Z]$/i.test(w)) return &#x60;${w.toUpperCase()}.&#x60;;
+  if (SUFFIX.test(w)) return &#x60;${w[0].toUpperCase()}${w[1].toLowerCase()}.&#x60;;
+  return w
+    .toLowerCase()
+    .replace(/(^|[-&#x27;’])(\p{L})/gu, (_, sep, ch) &#x3D;&gt; sep + ch.toUpperCase())
+    .replace(/^Mc(\p{L})/u, (_, ch) &#x3D;&gt; &#x60;Mc${ch.toUpperCase()}&#x60;);
+}
+
+/**
+ * Set an all-caps source name in name case, with generational suffixes at the end, the way the
+ * name is said and printed. Initials get a point; Mc-, O&#x27;- and hyphenated names are capitalized
+ * inside. Names already in mixed case are returned exactly as the source spells them.
+ *
+ * @param {string} raw
+ * @returns {string}
+ * @example nameCase(&#x27;JOSEPH R JR BIDEN&#x27;) // &quot;Joseph R. Biden Jr.&quot;
+ * @example nameCase(&quot;BETO O&#x27;ROURKE&quot;) // &quot;Beto O&#x27;Rourke&quot;
+ */
+export function nameCase(raw) {
+  const name &#x3D; String(raw ?? &#x27;&#x27;).trim();
+  if (!/\p{L}/u.test(name) || name !&#x3D;&#x3D; name.toUpperCase()) return name;
+  const words &#x3D; name.split(/\s+/);
+  const suffixes &#x3D; words.filter((w) &#x3D;&gt; SUFFIX.test(w) || ROMAN.test(w));
+  const rest &#x3D; words.filter((w) &#x3D;&gt; !suffixes.includes(w));
+  return [...rest, ...suffixes].map(nameCaseWord).join(&#x27; &#x27;);
+}
+
+/**
+ * The names major presidential candidates went by, keyed by the name-cased forms sources ship.
+ * Add a name when a source ships a form readers wouldn&#x27;t recognize; anyone else falls back to
+ * first and last names.
+ */
+export const COMMON_CANDIDATE_NAMES &#x3D; Object.freeze({
+  &#x27;Joseph R. Biden Jr.&#x27;: &#x27;Joe Biden&#x27;,
+  &#x27;Joseph Robinette Biden Jr.&#x27;: &#x27;Joe Biden&#x27;,
+  &#x27;Joseph R. Biden&#x27;: &#x27;Joe Biden&#x27;,
+  &#x27;Joseph Biden&#x27;: &#x27;Joe Biden&#x27;,
+  &#x27;Donald John Trump&#x27;: &#x27;Donald Trump&#x27;,
+  &#x27;Donald J. Trump&#x27;: &#x27;Donald Trump&#x27;,
+  &#x27;Hillary Diane Rodham Clinton&#x27;: &#x27;Hillary Clinton&#x27;,
+  &#x27;Hillary Rodham Clinton&#x27;: &#x27;Hillary Clinton&#x27;,
+  &#x27;Willard Mitt Romney&#x27;: &#x27;Mitt Romney&#x27;,
+  &#x27;Barack Hussein Obama II&#x27;: &#x27;Barack Obama&#x27;,
+  &#x27;Barack H. Obama&#x27;: &#x27;Barack Obama&#x27;,
+  &#x27;John Sidney McCain III&#x27;: &#x27;John McCain&#x27;,
+  &#x27;John McCain III&#x27;: &#x27;John McCain&#x27;,
+  &#x27;John Forbes Kerry&#x27;: &#x27;John Kerry&#x27;,
+  &#x27;John F. Kerry&#x27;: &#x27;John Kerry&#x27;,
+  &#x27;George Walker Bush&#x27;: &#x27;George W. Bush&#x27;,
+  &#x27;George W. Bush&#x27;: &#x27;George W. Bush&#x27;,
+  &#x27;Albert Arnold Gore Jr.&#x27;: &#x27;Al Gore&#x27;,
+  &#x27;Albert Gore Jr.&#x27;: &#x27;Al Gore&#x27;,
+});
+
+/**
+ * The name to use in running prose: the familiar form if known, else first and last names
+ * (middle names dropped, suffix kept). Party labels and &quot;All other candidates…&quot; pass through.
+ *
+ * @param {string} raw
+ * @returns {string}
+ * @example commonName(&#x27;JOSEPH R JR BIDEN&#x27;) // &quot;Joe Biden&quot;
+ * @example commonName(&#x27;CHARLES W BABBAGE&#x27;) // &quot;Charles Babbage&quot;
+ */
+export function commonName(raw) {
+  const cased &#x3D; nameCase(raw);
+  if (COMMON_CANDIDATE_NAMES[cased]) return COMMON_CANDIDATE_NAMES[cased];
+  if (PARTY_LABEL.test(cased) || /^all other/i.test(cased)) return cased;
+  const words &#x3D; cased.split(/\s+/);
+  const suffixes &#x3D; words.filter((w) &#x3D;&gt; /^(Jr\.|Sr\.)$/.test(w) || ROMAN.test(w));
+  const core &#x3D; words.filter((w) &#x3D;&gt; !suffixes.includes(w));
+  if (core.length &amp;lt;&#x3D; 2) return cased;
+  return [core[0], core.at(-1), ...suffixes].join(&#x27; &#x27;);
+}
+
+/**
+ * The surname alone, for second references in prose.
+ *
+ * @param {string} raw
+ * @returns {string}
+ * @example surnameOf(&#x27;JOSEPH R JR BIDEN&#x27;) // &quot;Biden&quot;
+ */
+export function surnameOf(raw) {
+  const name &#x3D; commonName(raw);
+  if (PARTY_LABEL.test(name)) return name;
+  const words &#x3D; name.split(/\s+/).filter((w) &#x3D;&gt; !/^(Jr\.|Sr\.)$/.test(w) &amp;amp;&amp;amp; !ROMAN.test(w));
+  return words.at(-1) ?? name;
+}
+
+// Independent cities have county FIPS of 500+ in these states (Virginia&#x27;s run 510–840).
+const INDEPENDENT_CITY_STATES &#x3D; new Set([&#x27;24&#x27;, &#x27;29&#x27;, &#x27;32&#x27;, &#x27;51&#x27;]);
+
+/**
+ * A county-equivalent&#x27;s full, unambiguous name from its 5-digit FIPS and the bare name a source
+ * ships. Louisiana has parishes, Connecticut (since 2022) planning regions, MD/MO/NV/VA
+ * independent cities; Alaska&#x27;s boroughs and census areas vary, so Alaska names pass through.
+ *
+ * @param {string} countyFips - 5-digit county FIPS
+ * @param {string} name - the bare name, e.g. &quot;Richmond&quot;
+ * @returns {string}
+ * @example countyEquivalentLabel(&#x27;51760&#x27;, &#x27;Richmond&#x27;) // &quot;Richmond city&quot;
+ * @example countyEquivalentLabel(&#x27;51159&#x27;, &#x27;Richmond&#x27;) // &quot;Richmond County&quot;
+ * @example countyEquivalentLabel(&#x27;22071&#x27;, &#x27;Orleans&#x27;) // &quot;Orleans Parish&quot;
+ */
+export function countyEquivalentLabel(countyFips, name) {
+  const id &#x3D; String(countyFips);
+  const state &#x3D; id.slice(0, 2);
+  const county &#x3D; Number(id.slice(2));
+  if (/\b(County|Parish|Borough|city|City|Census Area|Municipality|Planning Region)$/.test(name)) return name;
+  if (state &#x3D;&#x3D;&#x3D; &#x27;02&#x27;) return name;
+  if (state &#x3D;&#x3D;&#x3D; &#x27;22&#x27;) return &#x60;${name} Parish&#x60;;
+  if (state &#x3D;&#x3D;&#x3D; &#x27;09&#x27; &amp;amp;&amp;amp; county &gt;&#x3D; 110) return &#x60;${name} Planning Region&#x60;;
+  if (INDEPENDENT_CITY_STATES.has(state) &amp;amp;&amp;amp; county &gt;&#x3D; 500) return &#x60;${name} city&#x60;;
+  return &#x60;${name} County&#x60;;
+}
+</code></pre>
+          </article>
+        </div>
+      </div>
+      <nav id="jsdoc-toc-nav" role="navigation"></nav>
+    </div>
+  </div>
+  <footer id="jsdoc-footer" class="jsdoc-footer">
+    <div id="jsdoc-footer-container">
+      <p>
+        Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc</a> 3.6.11 on December 18, 2026.
+      </p>
+    </div>
+  </footer>
+  <script src="scripts/jquery.min.js"></script>
+  <script src="scripts/tree.jquery.js"></script>
+  <script src="scripts/prettify.js"></script>
+  <script src="scripts/jsdoc-toc.js"></script>
+  <script src="scripts/linenumber.js"></script>
+  <script src="scripts/scrollanchor.js"></script>
+</body>
+
+</html>

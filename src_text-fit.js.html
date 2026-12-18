@@ -1,0 +1,284 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta name="generator" content="JSDoc 3.6.11">
+  <meta charset="utf-8">
+  <title>election-helpers 0.4.0 &raquo; Source: src/text-fit.js</title>
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Karla:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Noto+Serif:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Inconsolata:500" type="text/css">
+  <link href="css/baseline.css" rel="stylesheet">
+</head>
+
+<body onload="prettyPrint()">
+  <nav id="jsdoc-navbar" role="navigation" class="jsdoc-navbar">
+    <div id="jsdoc-navbar-container">
+      <div id="jsdoc-navbar-content">
+        <a href="index.html" class="jsdoc-navbar-package-name">election-helpers 0.<wbr>4.<wbr>0</a>
+      </div>
+    </div>
+  </nav>
+  <div id="jsdoc-body-container">
+    <div id="jsdoc-content">
+      <div id="jsdoc-content-container">
+        <div id="jsdoc-banner" role="banner">
+        </div>
+        <div id="jsdoc-main" role="main">
+          <header class="page-header">
+            <h1>Source: src/text-fit.js</h1>
+          </header>
+          <article>
+            <pre class="prettyprint linenums"><code>/**
+ * Text-fit math for laying out candidate names in fixed horizontal space —
+ * the &quot;make BIDEN and ROBERT F. KENNEDY JR. fill the same column with no ragged
+ * gaps&quot; problem that&#x27;s everywhere in election graphics.
+ *
+ * The library does the MATH; it never touches the DOM. You measure once (with a
+ * pre-built width table below, or a &#x60;measure(text)&#x60; callback wrapping
+ * canvas.measureText / opentype.js), then these functions compute the font-size
+ * and letter-spacing to fit a target width.
+ *
+ * The fast path is a pre-computed per-character table: width &#x3D; size * Σ
+ * table[char], plus pairwise &#x60;adj&#x60; corrections that fold in kerning (and 2-glyph
+ * ligatures the measurer saw). Benchmarked ~14-230x faster than calling a font
+ * library per measure, exact vs the measurer it was built from, ~2KB (chars) to
+ * ~24KB (with pairs) per font.
+ */
+
+import { oswald } from &#x27;./tables/oswald.js&#x27;;
+
+/** Prebuilt width table for Oswald 400 (electology&#x27;s chyron face). */
+export { oswald as OSWALD_WIDTHS };
+
+/** Default charset for {@link buildWidthTable}: printable ASCII + common Latin accents. */
+export const DEFAULT_CHARSET &#x3D; (() &#x3D;&gt; {
+  let s &#x3D; &#x27;&#x27;;
+  for (let c &#x3D; 32; c &amp;lt; 127; c++) s +&#x3D; String.fromCharCode(c);
+  return s + &#x27;áàâäãéèêëíìîïóòôöõúùûüñçÁÀÂÄÃÉÈÊËÍÌÎÏÓÒÔÖÕÚÙÛÜÑÇ&#x27;;
+})();
+
+const clamp &#x3D; (n, lo, hi) &#x3D;&gt; (n &amp;lt; lo ? lo : n &gt; hi ? hi : n);
+
+// Marks / joiners that add ~no horizontal advance (combining diacritics, ZWJ…).
+function isZeroWidth(code) {
+  return (
+    (code &gt;&#x3D; 0x0300 &amp;amp;&amp;amp; code &amp;lt;&#x3D; 0x036f) ||
+    (code &gt;&#x3D; 0x1ab0 &amp;amp;&amp;amp; code &amp;lt;&#x3D; 0x1aff) ||
+    (code &gt;&#x3D; 0x1dc0 &amp;amp;&amp;amp; code &amp;lt;&#x3D; 0x1dff) ||
+    (code &gt;&#x3D; 0x20d0 &amp;amp;&amp;amp; code &amp;lt;&#x3D; 0x20ff) ||
+    (code &gt;&#x3D; 0xfe20 &amp;amp;&amp;amp; code &amp;lt;&#x3D; 0xfe2f) ||
+    code &#x3D;&#x3D;&#x3D; 0x200b ||
+    code &#x3D;&#x3D;&#x3D; 0x200c ||
+    code &#x3D;&#x3D;&#x3D; 0x200d
+  );
+}
+
+/**
+ * A pre-computed width table.
+ * @typedef {object} WidthTable
+ * @property {number} fallback - Per-em width used for characters not in &#x60;table&#x60;.
+ * @property {Record&amp;lt;string, number&gt;} table - char → advance width per em.
+ * @property {Record&amp;lt;string, number&gt;} [adj] - two-char pair → kerning/ligature
+ *   correction per em.
+ */
+
+/**
+ * Build a width table from any measurer, using a black-box pairwise method:
+ * &#x60;adj[ab] &#x3D; measure(&#x27;ab&#x27;) - measure(&#x27;a&#x27;) - measure(&#x27;b&#x27;)&#x60; captures whatever
+ * kerning (and 2-glyph ligatures) that measurer applies — so a table built from
+ * canvas.measureText matches the browser, one built from opentype matches its
+ * metrics. Build-time only: O(charset²) measure calls.
+ *
+ * @param {(text: string) &#x3D;&gt; number} measure - Returns advance width at font-size
+ *   1 (per em). e.g. &#x60;(t) &#x3D;&gt; font.getAdvanceWidth(t, 1)&#x60; (opentype) or
+ *   &#x60;(t) &#x3D;&gt; { ctx.font &#x3D; &#x27;100px F&#x27;; return ctx.measureText(t).width / 100 }&#x60;.
+ * @param {object} [options] - Options.
+ * @param {string} [options.chars] - Characters to include. Defaults to
+ *   {@link DEFAULT_CHARSET}.
+ * @param {boolean} [options.adjustments] - Compute pairwise kerning/ligature
+ *   corrections (default true). Set false for a smaller, kerning-free table.
+ * @returns {WidthTable} A table consumable by {@link measureWithTable}.
+ */
+export function buildWidthTable(measure, options &#x3D; {}) {
+  const { chars &#x3D; DEFAULT_CHARSET, adjustments &#x3D; true } &#x3D; options;
+  if (typeof measure !&#x3D;&#x3D; &#x27;function&#x27;) {
+    throw new Error(
+      &#x27;buildWidthTable(measure): measure must be a (text) &#x3D;&gt; width function&#x27;
+    );
+  }
+  const table &#x3D; {};
+  for (const c of chars) table[c] &#x3D; measure(c);
+
+  const adj &#x3D; {};
+  if (adjustments) {
+    for (const a of chars) {
+      for (const b of chars) {
+        const d &#x3D; measure(a + b) - table[a] - table[b];
+        if (Math.abs(d) &gt; 1e-4) adj[a + b] &#x3D; d;
+      }
+    }
+  }
+
+  const vals &#x3D; Object.values(table);
+  const fallback &#x3D;
+    table[&#x27;n&#x27;] ??
+    (vals.length ? vals.reduce((s, v) &#x3D;&gt; s + v, 0) / vals.length : 0.5);
+  return { fallback, table, adj };
+}
+
+/**
+ * Measure a string&#x27;s rendered width with a pre-computed table — pure local math,
+ * no DOM, no font library. Best-effort: always returns a number. Zero-width
+ * marks (combining diacritics, joiners) count as 0; unknown characters (CJK,
+ * emoji, symbols outside the table) use &#x60;table.fallback&#x60;, so exotic strings are
+ * approximate rather than exact. Build the table from the actual render font for
+ * best fidelity, or measure those strings with a real measurer if you need it.
+ *
+ * @param {string} str - The text to measure.
+ * @param {number} size - Font size in px (or any unit; output matches).
+ * @param {WidthTable} widthTable - From {@link buildWidthTable} or a prebuilt
+ *   table like {@link OSWALD_WIDTHS}.
+ * @returns {number} Estimated advance width in the same unit as &#x60;size&#x60;.
+ * @example
+ * measureWithTable(&#x27;Biden&#x27;, 32, OSWALD_WIDTHS) // ~65.76
+ */
+export function measureWithTable(str, size, widthTable) {
+  if (str &#x3D;&#x3D; null) return 0;
+  const { table, adj, fallback &#x3D; 0.5 } &#x3D; widthTable || {};
+  if (!table) throw new Error(&#x27;measureWithTable: widthTable.table is required&#x27;);
+
+  let sum &#x3D; 0;
+  let prev &#x3D; null;
+  for (const ch of String(str)) {
+    const code &#x3D; ch.codePointAt(0);
+    if (isZeroWidth(code)) continue; // don&#x27;t reset prev: mark sits &quot;on&quot; prev glyph
+    sum +&#x3D; table[ch] ?? fallback;
+    if (prev !&#x3D;&#x3D; null &amp;amp;&amp;amp; adj) {
+      const a &#x3D; adj[prev + ch];
+      if (a) sum +&#x3D; a;
+    }
+    prev &#x3D; ch;
+  }
+  return sum * size;
+}
+
+/**
+ * Convenience: measure with the prebuilt Oswald 400 table.
+ * @param {string} str - The text to measure.
+ * @param {number} [size] - Font size in px (default 16).
+ * @returns {number} Estimated advance width.
+ */
+export function measureOswald(str, size &#x3D; 16) {
+  return measureWithTable(str, size, oswald);
+}
+
+/**
+ * Font size that makes text of &#x60;measuredWidth&#x60; (at &#x60;fontSize&#x60;) span exactly
+ * &#x60;targetWidth&#x60;, clamped. Scale text to fill a column, or shrink long names to
+ * fit.
+ * @param {number} measuredWidth - Text width at the current font size.
+ * @param {number} targetWidth - Width to fit.
+ * @param {number} fontSize - The font size &#x60;measuredWidth&#x60; was measured at.
+ * @param {object} [options] - Options.
+ * @param {number} [options.minFontSize] - Lower clamp (default 0).
+ * @param {number} [options.maxFontSize] - Upper clamp (default Infinity).
+ * @returns {number} The fitted font size.
+ */
+export function fitFontSize(
+  measuredWidth,
+  targetWidth,
+  fontSize,
+  options &#x3D; {}
+) {
+  const { minFontSize &#x3D; 0, maxFontSize &#x3D; Infinity } &#x3D; options;
+  if (!(measuredWidth &gt; 0)) return clamp(fontSize, minFontSize, maxFontSize);
+  return clamp(
+    fontSize * (targetWidth / measuredWidth),
+    minFontSize,
+    maxFontSize
+  );
+}
+
+/**
+ * Letter-spacing (tracking) that spreads text of &#x60;measuredWidth&#x60; across
+ * &#x60;targetWidth&#x60; with no gaps — the justified-name trick. Positive spreads,
+ * negative condenses; 0 for one glyph or less.
+ * @param {number} measuredWidth - Natural text width.
+ * @param {number} targetWidth - Width to fill.
+ * @param {number} charCount - Number of characters (gaps &#x3D; charCount - 1).
+ * @returns {number} Extra spacing to add between characters, in the width unit.
+ */
+export function justifyLetterSpacing(measuredWidth, targetWidth, charCount) {
+  const gaps &#x3D; charCount - 1;
+  if (gaps &amp;lt;&#x3D; 0) return 0;
+  return (targetWidth - measuredWidth) / gaps;
+}
+
+/**
+ * Fit text to an exact width: shrink/grow font size within bounds, then justify
+ * any remaining slack as letter-spacing (capped) — the standard &quot;fill this
+ * column, no gaps&quot; recipe.
+ * @param {number} measuredWidth - Text width at &#x60;options.fontSize&#x60;.
+ * @param {number} targetWidth - Width to fill.
+ * @param {number} charCount - Character count, for letter-spacing distribution.
+ * @param {object} [options] - Options.
+ * @param {number} [options.fontSize] - Font size &#x60;measuredWidth&#x60; was measured at (default 16).
+ * @param {number} [options.minFontSize] - Lower font-size clamp (default 1).
+ * @param {number} [options.maxFontSize] - Upper font-size clamp (default Infinity).
+ * @param {number} [options.maxLetterSpacing] - Cap on added tracking (default Infinity).
+ * @returns {{ fontSize: number, letterSpacing: number, width: number }} The
+ *   fitted font size, letter-spacing, and resulting laid-out width.
+ */
+export function fitTextToWidth(
+  measuredWidth,
+  targetWidth,
+  charCount,
+  options &#x3D; {}
+) {
+  const {
+    fontSize &#x3D; 16,
+    minFontSize &#x3D; 1,
+    maxFontSize &#x3D; Infinity,
+    maxLetterSpacing &#x3D; Infinity,
+  } &#x3D; options;
+
+  const size &#x3D; fitFontSize(measuredWidth, targetWidth, fontSize, {
+    minFontSize,
+    maxFontSize,
+  });
+  const widthAtSize &#x3D; fontSize &gt; 0 ? measuredWidth * (size / fontSize) : 0;
+
+  let letterSpacing &#x3D; justifyLetterSpacing(widthAtSize, targetWidth, charCount);
+  if (letterSpacing &gt; maxLetterSpacing) letterSpacing &#x3D; maxLetterSpacing;
+
+  const gaps &#x3D; Math.max(0, charCount - 1);
+  return {
+    fontSize: size,
+    letterSpacing,
+    width: widthAtSize + gaps * letterSpacing,
+  };
+}
+</code></pre>
+          </article>
+        </div>
+      </div>
+      <nav id="jsdoc-toc-nav" role="navigation"></nav>
+    </div>
+  </div>
+  <footer id="jsdoc-footer" class="jsdoc-footer">
+    <div id="jsdoc-footer-container">
+      <p>
+        Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc</a> 3.6.11 on December 18, 2026.
+      </p>
+    </div>
+  </footer>
+  <script src="scripts/jquery.min.js"></script>
+  <script src="scripts/tree.jquery.js"></script>
+  <script src="scripts/prettify.js"></script>
+  <script src="scripts/jsdoc-toc.js"></script>
+  <script src="scripts/linenumber.js"></script>
+  <script src="scripts/scrollanchor.js"></script>
+</body>
+
+</html>

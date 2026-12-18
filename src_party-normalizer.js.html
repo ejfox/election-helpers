@@ -1,0 +1,458 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta name="generator" content="JSDoc 3.6.11">
+  <meta charset="utf-8">
+  <title>election-helpers 0.4.0 &raquo; Source: src/party-normalizer.js</title>
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Karla:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Noto+Serif:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Inconsolata:500" type="text/css">
+  <link href="css/baseline.css" rel="stylesheet">
+</head>
+
+<body onload="prettyPrint()">
+  <nav id="jsdoc-navbar" role="navigation" class="jsdoc-navbar">
+    <div id="jsdoc-navbar-container">
+      <div id="jsdoc-navbar-content">
+        <a href="index.html" class="jsdoc-navbar-package-name">election-helpers 0.<wbr>4.<wbr>0</a>
+      </div>
+    </div>
+  </nav>
+  <div id="jsdoc-body-container">
+    <div id="jsdoc-content">
+      <div id="jsdoc-content-container">
+        <div id="jsdoc-banner" role="banner">
+        </div>
+        <div id="jsdoc-main" role="main">
+          <header class="page-header">
+            <h1>Source: src/party-normalizer.js</h1>
+          </header>
+          <article>
+            <pre class="prettyprint linenums"><code>/**
+ * The most comprehensive party normalizer in existence
+ * Handles every weird edge case in election data
+ */
+
+// Default comprehensive party mappings
+const DEFAULT_PARTY_MAP &#x3D; {
+  // Standard cases
+  republican: &#x27;R&#x27;,
+  democrat: &#x27;D&#x27;,
+  democratic: &#x27;D&#x27;,
+  independent: &#x27;I&#x27;,
+  green: &#x27;G&#x27;,
+  libertarian: &#x27;L&#x27;,
+
+  // Common abbreviations
+  rep: &#x27;R&#x27;,
+  gop: &#x27;R&#x27;,
+  dem: &#x27;D&#x27;,
+  ind: &#x27;I&#x27;,
+  lib: &#x27;L&#x27;,
+  grn: &#x27;G&#x27;,
+
+  // Typos and variations
+  democatic: &#x27;D&#x27;, // missing &#x27;r&#x27;
+  democratc: &#x27;D&#x27;, // missing &#x27;i&#x27;
+  democract: &#x27;D&#x27;, // transposed
+  &#x27;republican &#x27;: &#x27;R&#x27;, // trailing space
+  &#x27; republican&#x27;: &#x27;R&#x27;, // leading space
+  republcan: &#x27;R&#x27;, // missing &#x27;i&#x27;
+  republicn: &#x27;R&#x27;, // missing &#x27;a&#x27;
+  repulican: &#x27;R&#x27;, // typo
+  repbulican: &#x27;R&#x27;, // typo
+
+  // International variants (for comprehensive coverage)
+  labour: &#x27;LAB&#x27;,
+  conservative: &#x27;CON&#x27;,
+  liberal: &#x27;LIB&#x27;,
+
+  // Third parties - US
+  constitution: &#x27;CONST&#x27;,
+  constitutional: &#x27;CONST&#x27;,
+  &#x27;working families&#x27;: &#x27;WF&#x27;,
+  &#x27;working family&#x27;: &#x27;WF&#x27;,
+  socialist: &#x27;SOC&#x27;,
+  communist: &#x27;COM&#x27;,
+  reform: &#x27;REF&#x27;,
+  &#x27;tea party&#x27;: &#x27;TEA&#x27;,
+  &#x27;american independent&#x27;: &#x27;AI&#x27;,
+  &#x27;peace and freedom&#x27;: &#x27;PF&#x27;,
+  &#x27;natural law&#x27;: &#x27;NL&#x27;,
+  prohibition: &#x27;PRO&#x27;,
+
+  // State-specific parties
+  &#x27;democratic-farmer-labor&#x27;: &#x27;DFL&#x27;, // Minnesota
+  &#x27;conservative party&#x27;: &#x27;CONS&#x27;, // New York
+  &#x27;working families party&#x27;: &#x27;WFP&#x27;, // New York
+  &#x27;independence party&#x27;: &#x27;IP&#x27;, // New York
+  &#x27;liberal party&#x27;: &#x27;LIB&#x27;, // New York (historical)
+
+  // Weird data artifacts
+  &#x27;non-partisan&#x27;: &#x27;NP&#x27;,
+  nonpartisan: &#x27;NP&#x27;,
+  &#x27;no party&#x27;: &#x27;NP&#x27;,
+  &#x27;no party preference&#x27;: &#x27;NPP&#x27;,
+  &#x27;decline to state&#x27;: &#x27;DTS&#x27;,
+  unaffiliated: &#x27;UA&#x27;,
+  other: &#x27;OTH&#x27;,
+  &#x27;write-in&#x27;: &#x27;WI&#x27;,
+  &#x27;write in&#x27;: &#x27;WI&#x27;,
+  writein: &#x27;WI&#x27;,
+  unknown: &#x27;UNK&#x27;,
+  &#x27;n/a&#x27;: &#x27;UNK&#x27;,
+  na: &#x27;UNK&#x27;,
+  null: &#x27;UNK&#x27;,
+  none: &#x27;NP&#x27;,
+
+  // Punctuation variations
+  &#x27;democrat.&#x27;: &#x27;D&#x27;,
+  &#x27;republican.&#x27;: &#x27;R&#x27;,
+  &#x27;(republican)&#x27;: &#x27;R&#x27;,
+  &#x27;(democrat)&#x27;: &#x27;D&#x27;,
+  &#x27;(democratic)&#x27;: &#x27;D&#x27;,
+  &#x27;[republican]&#x27;: &#x27;R&#x27;,
+  &#x27;[democrat]&#x27;: &#x27;D&#x27;,
+  &#x27;republican/conservative&#x27;: &#x27;R&#x27;, // fusion voting
+  &#x27;democratic/liberal&#x27;: &#x27;D&#x27;,
+
+  // Numbers that somehow end up in party fields
+  1: &#x27;UNK&#x27;,
+  2: &#x27;UNK&#x27;,
+  0: &#x27;UNK&#x27;,
+
+  // Encoding artifacts
+  &#x27;republicanâ€™&#x27;: &#x27;R&#x27;, // smart quote artifacts
+  &#x27;democratâ€™&#x27;: &#x27;D&#x27;,
+  &#x27;republican�&#x27;: &#x27;R&#x27;, // encoding errors
+  &#x27;democrat�&#x27;: &#x27;D&#x27;,
+
+  // Case with extra chars
+  &#x27;republican party&#x27;: &#x27;R&#x27;,
+  &#x27;democratic party&#x27;: &#x27;D&#x27;,
+  &#x27;republican party of&#x27;: &#x27;R&#x27;,
+  &#x27;democratic party of&#x27;: &#x27;D&#x27;,
+
+  // Historical parties
+  whig: &#x27;WHIG&#x27;,
+  federalist: &#x27;FED&#x27;,
+  &#x27;anti-federalist&#x27;: &#x27;ANTI-FED&#x27;,
+  &#x27;democratic-republican&#x27;: &#x27;DR&#x27;,
+  &#x27;know nothing&#x27;: &#x27;KN&#x27;,
+  &#x27;bull moose&#x27;: &#x27;BULL&#x27;,
+  progressive: &#x27;PROG&#x27;,
+  populist: &#x27;POP&#x27;,
+  dixiecrat: &#x27;DIX&#x27;,
+  &#x27;states rights&#x27;: &#x27;SR&#x27;,
+  &#x27;american labor&#x27;: &#x27;AL&#x27;,
+
+  // Emoji and unicode nonsense (because why not)
+  &#x27;🐘&#x27;: &#x27;R&#x27;, // Republican elephant
+  &#x27;🐴&#x27;: &#x27;D&#x27;, // Democratic donkey (close enough)
+  &#x27;🏛️&#x27;: &#x27;R&#x27;, // Government building (tends Republican)
+
+  // Really weird stuff that shows up in real data
+  yes: &#x27;UNK&#x27;,
+  no: &#x27;UNK&#x27;,
+  true: &#x27;UNK&#x27;,
+  false: &#x27;UNK&#x27;,
+  test: &#x27;TEST&#x27;,
+  sample: &#x27;SAMPLE&#x27;,
+  example: &#x27;EXAMPLE&#x27;,
+  tbd: &#x27;TBD&#x27;,
+  pending: &#x27;PENDING&#x27;,
+
+  // International - because election helpers go global
+  &#x27;social democratic&#x27;: &#x27;SD&#x27;,
+  &#x27;christian democratic&#x27;: &#x27;CD&#x27;,
+  &#x27;peoples party&#x27;: &#x27;PP&#x27;,
+  national: &#x27;NAT&#x27;,
+  unity: &#x27;UNITY&#x27;,
+  civic: &#x27;CIVIC&#x27;,
+  citizens: &#x27;CIT&#x27;,
+  peoples: &#x27;PEP&#x27;,
+  &#x27;democratic socialist&#x27;: &#x27;DS&#x27;,
+  &#x27;social democrat&#x27;: &#x27;SD&#x27;,
+
+  // Regional variants
+  &#x27;alaska independence&#x27;: &#x27;AIP&#x27;, // Alaska
+  &#x27;vermont progressive&#x27;: &#x27;VPP&#x27;, // Vermont
+  mountain: &#x27;MTN&#x27;, // Montana
+  prairie: &#x27;PRA&#x27;, // Various plains states
+
+  // Weird capitalization patterns
+  REPUBLICAN: &#x27;R&#x27;,
+  DEMOCRAT: &#x27;D&#x27;,
+  DEMOCRATIC: &#x27;D&#x27;,
+  RepubliCan: &#x27;R&#x27;, // Mixed case
+  DemocraT: &#x27;D&#x27;,
+  rEPUBLICAN: &#x27;R&#x27;,
+
+  // With numbers (fusion voting, ballot lines)
+  &#x27;republican 1&#x27;: &#x27;R&#x27;,
+  &#x27;republican 2&#x27;: &#x27;R&#x27;,
+  &#x27;democratic 1&#x27;: &#x27;D&#x27;,
+  &#x27;democratic 2&#x27;: &#x27;D&#x27;,
+  &#x27;conservative 3&#x27;: &#x27;CONS&#x27;,
+  &#x27;liberal 4&#x27;: &#x27;LIB&#x27;,
+  &#x27;working families 5&#x27;: &#x27;WF&#x27;,
+
+  // Descriptive additions
+  &#x27;republican nominee&#x27;: &#x27;R&#x27;,
+  &#x27;democratic nominee&#x27;: &#x27;D&#x27;,
+  &#x27;republican candidate&#x27;: &#x27;R&#x27;,
+  &#x27;democratic candidate&#x27;: &#x27;D&#x27;,
+  &#x27;incumbent republican&#x27;: &#x27;R&#x27;,
+  &#x27;incumbent democratic&#x27;: &#x27;D&#x27;,
+  &#x27;incumbent democrat&#x27;: &#x27;D&#x27;,
+
+  // Multi-word with hyphens/underscores
+  republican_party: &#x27;R&#x27;,
+  democratic_party: &#x27;D&#x27;,
+  &#x27;republican-party&#x27;: &#x27;R&#x27;,
+  &#x27;democratic-party&#x27;: &#x27;D&#x27;,
+  green_party: &#x27;G&#x27;,
+  libertarian_party: &#x27;L&#x27;,
+
+  // Foreign language (US has diverse election data)
+  republicano: &#x27;R&#x27;, // Spanish
+  democrata: &#x27;D&#x27;, // Spanish
+  democratico: &#x27;D&#x27;, // Spanish
+  independiente: &#x27;I&#x27;, // Spanish
+  républicain: &#x27;R&#x27;, // French (Louisiana, etc)
+  démocrate: &#x27;D&#x27;, // French
+};
+
+/**
+ * Advanced party name detection patterns
+ * For when the mapping doesn&#x27;t catch it
+ */
+const PARTY_PATTERNS &#x3D; [
+  // Republican patterns
+  { pattern: /^r[^a-z]*$/i, party: &#x27;R&#x27; }, // &quot;R&quot;, &quot;R.&quot;, &quot;R)&quot;, etc
+  { pattern: /rep[ub]*l*[ic]*[an]*/i, party: &#x27;R&#x27; }, // Various &quot;republican&quot; typos
+  { pattern: /^gop\b/i, party: &#x27;R&#x27; }, // GOP
+  { pattern: /elephant/i, party: &#x27;R&#x27; }, // Elephant references
+  { pattern: /red\s*(party|team)/i, party: &#x27;R&#x27; }, // &quot;Red party&quot;
+  { pattern: /right\s*wing/i, party: &#x27;R&#x27; }, // Political orientation
+  { pattern: /conservative(?!.*party)/i, party: &#x27;R&#x27; }, // Generic conservative
+
+  // Democratic patterns
+  { pattern: /^d[^a-z]*$/i, party: &#x27;D&#x27; }, // &quot;D&quot;, &quot;D.&quot;, etc
+  { pattern: /dem[oc]*[ra]*[tic]*/i, party: &#x27;D&#x27; }, // Various &quot;democratic&quot; typos
+  { pattern: /donkey/i, party: &#x27;D&#x27; }, // Donkey references
+  { pattern: /blue\s*(party|team)/i, party: &#x27;D&#x27; }, // &quot;Blue party&quot;
+  { pattern: /left\s*wing/i, party: &#x27;D&#x27; }, // Political orientation
+  { pattern: /liberal(?!.*party)/i, party: &#x27;D&#x27; }, // Generic liberal
+
+  // Independent patterns
+  { pattern: /^i[^a-z]*$/i, party: &#x27;I&#x27; }, // &quot;I&quot;, &quot;I.&quot;, etc
+  { pattern: /ind[ep]*[en]*[de]*[nt]*/i, party: &#x27;I&#x27; }, // Various &quot;independent&quot; typos
+  { pattern: /no\s*party/i, party: &#x27;NP&#x27; }, // No party affiliation
+  { pattern: /unaffiliated/i, party: &#x27;UA&#x27; }, // Unaffiliated
+
+  // Third party patterns
+  { pattern: /green/i, party: &#x27;G&#x27; }, // Green party variants
+  { pattern: /libertarian/i, party: &#x27;L&#x27; }, // Libertarian variants
+  { pattern: /constitution/i, party: &#x27;CONST&#x27; }, // Constitution party
+  { pattern: /socialist/i, party: &#x27;SOC&#x27; }, // Socialist variants
+  { pattern: /communist/i, party: &#x27;COM&#x27; }, // Communist variants
+
+  // Special cases
+  { pattern: /write.?in/i, party: &#x27;WI&#x27; }, // Write-in variants
+  { pattern: /other/i, party: &#x27;OTH&#x27; }, // Other category
+  { pattern: /^x{1,3}$/i, party: &#x27;UNK&#x27; }, // Placeholder X&#x27;s
+  { pattern: /^\?+$/, party: &#x27;UNK&#x27; }, // Question marks
+  { pattern: /^-+$/, party: &#x27;UNK&#x27; }, // Dashes
+  { pattern: /^\.+$/, party: &#x27;UNK&#x27; }, // Dots
+  { pattern: /^n\/?a$/i, party: &#x27;UNK&#x27; }, // N/A variants
+  { pattern: /^tbd$/i, party: &#x27;TBD&#x27; }, // To be determined
+  { pattern: /^pending$/i, party: &#x27;PENDING&#x27; }, // Pending
+];
+
+/**
+ * Normalize party names with ridiculous comprehensiveness
+ * @param {string} party - Raw party name from election data
+ * @param {object} [customMap] - Custom party mappings to override/extend defaults
+ * @returns {string} - Normalized party code
+ * @example
+ * normalizeParty(&quot;Republican&quot;) // &quot;R&quot;
+ * normalizeParty(&quot;democatic&quot;) // &quot;D&quot; (fixes typo)
+ * normalizeParty(&quot;🐘&quot;) // &quot;R&quot; (emoji support!)
+ * normalizeParty(&quot;Weird Local Party&quot;, {&quot;weird local party&quot;: &quot;WLP&quot;}) // &quot;WLP&quot;
+ */
+export function normalizeParty(party, customMap &#x3D; {}) {
+  // Input validation with zen-like errors
+  if (party &#x3D;&#x3D; null) {
+    throw new Error(&#x60;Party name required. Try: normalizeParty(&quot;Republican&quot;)&#x60;);
+  }
+
+  if (typeof party !&#x3D;&#x3D; &#x27;string&#x27;) {
+    throw new Error(
+      &#x60;Expected string for party, got ${typeof party}. Try: normalizeParty(&quot;Republican&quot;)&#x60;
+    );
+  }
+
+  // Validate custom map
+  if (customMap &amp;amp;&amp;amp; typeof customMap !&#x3D;&#x3D; &#x27;object&#x27;) {
+    throw new Error(
+      &#x60;Custom map must be object, got ${typeof customMap}. Try: normalizeParty(&quot;Rep&quot;, {&quot;rep&quot;: &quot;R&quot;})&#x60;
+    );
+  }
+
+  // Combine custom map with defaults (custom takes priority)
+  const fullMap &#x3D; { ...DEFAULT_PARTY_MAP, ...customMap };
+
+  // Handle emoji and special characters before cleaning
+  const originalParty &#x3D; party.toString().trim();
+
+  // Check for emoji patterns first (before cleaning removes them)
+  if (originalParty &#x3D;&#x3D;&#x3D; &#x27;🐘&#x27;) return &#x27;R&#x27;;
+  if (originalParty &#x3D;&#x3D;&#x3D; &#x27;🐴&#x27;) return &#x27;D&#x27;;
+  if (originalParty.includes(&#x27;🐘&#x27;)) return &#x27;R&#x27;;
+  if (originalParty.includes(&#x27;🐴&#x27;)) return &#x27;D&#x27;;
+
+  // Clean the input
+  const cleaned &#x3D; originalParty
+    .toLowerCase() // Normalize case
+    .replace(/[^\w\s\-&#x27;]/g, &#x27; &#x27;) // Remove weird punctuation but keep apostrophes and hyphens
+    .replace(/\s+/g, &#x27; &#x27;) // Normalize whitespace
+    .trim(); // Trim again
+
+  // Handle empty string after cleaning
+  if (!cleaned) {
+    return &#x27;UNK&#x27;;
+  }
+
+  // Try direct mapping first (most common case)
+  if (fullMap[cleaned]) {
+    return fullMap[cleaned];
+  }
+
+  // Try without extra words
+  const cleanedShort &#x3D; cleaned
+    .replace(/\b(party|nominee|candidate|incumbent)\b/g, &#x27;&#x27;)
+    .replace(/\s+/g, &#x27; &#x27;)
+    .trim();
+
+  if (cleanedShort &amp;amp;&amp;amp; fullMap[cleanedShort]) {
+    return fullMap[cleanedShort];
+  }
+
+  // Try pattern matching for more complex cases
+  for (const { pattern, party: partyCode } of PARTY_PATTERNS) {
+    if (pattern.test(cleaned)) {
+      return partyCode;
+    }
+  }
+
+  // Last resort: try to extract meaningful letters
+  // This catches cases like &quot;R-NY&quot; -&gt; &quot;R&quot;
+  const letterMatch &#x3D; cleaned.match(/^([a-z]{1,3})\b/);
+  if (letterMatch) {
+    const letters &#x3D; letterMatch[1].toUpperCase();
+    if ([&#x27;R&#x27;, &#x27;D&#x27;, &#x27;I&#x27;, &#x27;G&#x27;, &#x27;L&#x27;].includes(letters)) {
+      return letters;
+    }
+  }
+
+  // If all else fails, return the cleaned input as uppercase
+  // This preserves unknown parties while normalizing format
+  return cleaned.toUpperCase().replace(/\s+/g, &#x27;_&#x27;);
+}
+
+/**
+ * Get the default party mapping (useful for introspection)
+ * @returns {object} - The default party mapping
+ */
+export function getDefaultPartyMap() {
+  return { ...DEFAULT_PARTY_MAP };
+}
+
+/**
+ * Check if a party is considered &quot;major&quot; (R, D)
+ * @param {string} normalizedParty - Party code from normalizeParty()
+ * @returns {boolean}
+ * @example
+ * isMajorParty(&quot;R&quot;) // true
+ * isMajorParty(&quot;D&quot;) // true
+ * isMajorParty(&quot;L&quot;) // false
+ */
+export function isMajorParty(normalizedParty) {
+  return [&#x27;R&#x27;, &#x27;D&#x27;].includes(normalizedParty);
+}
+
+/**
+ * Check if a party is considered &quot;third party&quot; (not R, D, or non-partisan)
+ * @param {string} normalizedParty - Party code from normalizeParty()
+ * @returns {boolean}
+ * @example
+ * isThirdParty(&quot;L&quot;) // true
+ * isThirdParty(&quot;G&quot;) // true
+ * isThirdParty(&quot;R&quot;) // false
+ * isThirdParty(&quot;NP&quot;) // false
+ */
+export function isThirdParty(normalizedParty) {
+  const nonPartisan &#x3D; [&#x27;NP&#x27;, &#x27;NPP&#x27;, &#x27;UA&#x27;, &#x27;I&#x27;, &#x27;UNK&#x27;, &#x27;TBD&#x27;, &#x27;PENDING&#x27;];
+  const major &#x3D; [&#x27;R&#x27;, &#x27;D&#x27;];
+  return (
+    !major.includes(normalizedParty) &amp;amp;&amp;amp; !nonPartisan.includes(normalizedParty)
+  );
+}
+
+/**
+ * Collapse any party value to the 3-way bucket used by choropleths and
+ * two-party visualizations: &#x60;&#x27;dem&#x27;&#x60;, &#x60;&#x27;rep&#x27;&#x60;, or &#x60;&#x27;other&#x27;&#x60;. Built on
+ * {@link normalizeParty} but — unlike it — NEVER throws: anything unrecognized
+ * (null, undefined, non-strings, third parties, independents, junk) buckets to
+ * &#x60;&#x27;other&#x27;&#x60;. This is the safe entry point for map coloring where a bad row must
+ * degrade to a neutral fill rather than crash the render.
+ * @param {*} party - Raw party value from election data (any type).
+ * @returns {&#x27;dem&#x27;|&#x27;rep&#x27;|&#x27;other&#x27;}
+ * @example
+ * partyBucket(&#x27;Republican&#x27;) // &#x27;rep&#x27;
+ * partyBucket(&#x27;D&#x27;)          // &#x27;dem&#x27;
+ * partyBucket(&#x27;🐘&#x27;)         // &#x27;rep&#x27;
+ * partyBucket(&#x27;Green&#x27;)      // &#x27;other&#x27;
+ * partyBucket(null)         // &#x27;other&#x27;
+ * partyBucket(42)           // &#x27;other&#x27;
+ */
+export function partyBucket(party) {
+  if (party &#x3D;&#x3D; null || typeof party !&#x3D;&#x3D; &#x27;string&#x27;) return &#x27;other&#x27;;
+  let code;
+  try {
+    code &#x3D; normalizeParty(party);
+  } catch {
+    return &#x27;other&#x27;;
+  }
+  if (code &#x3D;&#x3D;&#x3D; &#x27;R&#x27;) return &#x27;rep&#x27;;
+  // DFL &#x3D; Minnesota&#x27;s Democratic-Farmer-Labor party; DNL &#x3D; North Dakota&#x27;s
+  // Democratic-Nonpartisan League. Both ARE the state Democratic Party (their
+  // members caucus as Democrats), so they bucket &#x27;dem&#x27; for two-party views.
+  if (code &#x3D;&#x3D;&#x3D; &#x27;D&#x27; || code &#x3D;&#x3D;&#x3D; &#x27;DFL&#x27; || code &#x3D;&#x3D;&#x3D; &#x27;DNL&#x27;) return &#x27;dem&#x27;;
+  return &#x27;other&#x27;;
+}
+</code></pre>
+          </article>
+        </div>
+      </div>
+      <nav id="jsdoc-toc-nav" role="navigation"></nav>
+    </div>
+  </div>
+  <footer id="jsdoc-footer" class="jsdoc-footer">
+    <div id="jsdoc-footer-container">
+      <p>
+        Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc</a> 3.6.11 on December 18, 2026.
+      </p>
+    </div>
+  </footer>
+  <script src="scripts/jquery.min.js"></script>
+  <script src="scripts/tree.jquery.js"></script>
+  <script src="scripts/prettify.js"></script>
+  <script src="scripts/jsdoc-toc.js"></script>
+  <script src="scripts/linenumber.js"></script>
+  <script src="scripts/scrollanchor.js"></script>
+</body>
+
+</html>

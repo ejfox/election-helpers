@@ -1,0 +1,908 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta name="generator" content="JSDoc 3.6.11">
+  <meta charset="utf-8">
+  <title>election-helpers 0.4.0 &raquo; Source: src/universal-helpers.js</title>
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Karla:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Noto+Serif:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Inconsolata:500" type="text/css">
+  <link href="css/baseline.css" rel="stylesheet">
+</head>
+
+<body onload="prettyPrint()">
+  <nav id="jsdoc-navbar" role="navigation" class="jsdoc-navbar">
+    <div id="jsdoc-navbar-container">
+      <div id="jsdoc-navbar-content">
+        <a href="index.html" class="jsdoc-navbar-package-name">election-helpers 0.<wbr>4.<wbr>0</a>
+      </div>
+    </div>
+  </nav>
+  <div id="jsdoc-body-container">
+    <div id="jsdoc-content">
+      <div id="jsdoc-content-container">
+        <div id="jsdoc-banner" role="banner">
+        </div>
+        <div id="jsdoc-main" role="main">
+          <header class="page-header">
+            <h1>Source: src/universal-helpers.js</h1>
+          </header>
+          <article>
+            <pre class="prettyprint linenums"><code>/**
+ * Universal election data cleaning helpers
+ * Works for elections anywhere in the world
+ */
+
+/**
+ * Basic profanity detection for election data safety
+ * Helps catch obvious trolling/hacking in candidate names
+ */
+const PROFANITY_PATTERNS &#x3D; [
+  // Basic English profanity — match at word start, allow compounds like &quot;Fuckface&quot;
+  /\b(fuck|shit|damn|hell|ass|bitch|bastard|crap)/i,
+  // Common variations
+  /\b(f+u+c+k+|s+h+i+t+|d+a+m+n+)/i,
+  // Leetspeak variations
+  /\b(fvck|sh1t|d4mn|h3ll)\b/i,
+  // Obvious trolling patterns
+  /\b(hitler|nazi|satan|666)\b/i,
+  // Common internet trolling
+  /\b(ligma|sugma|deez|nuts)\b/i,
+];
+
+/**
+ * Check if text contains potential profanity/trolling
+ * @param {string} text - Text to check
+ * @returns {object} - { hasProfanity: boolean, matches: string[] }
+ */
+function detectProfanity(text) {
+  if (!text || typeof text !&#x3D;&#x3D; &#x27;string&#x27;) {
+    return { hasProfanity: false, matches: [] };
+  }
+
+  const matches &#x3D; [];
+  for (const pattern of PROFANITY_PATTERNS) {
+    const found &#x3D; text.match(pattern);
+    if (found) {
+      // Find the full word containing the match for better censoring
+      const matchIndex &#x3D; found.index;
+      const fullWord &#x3D; text.slice(matchIndex).match(/^\S+/);
+      if (fullWord) {
+        matches.push(fullWord[0].toLowerCase());
+      } else {
+        matches.push(found[0].toLowerCase());
+      }
+    }
+  }
+
+  return {
+    hasProfanity: matches.length &gt; 0,
+    matches: [...new Set(matches)],
+  };
+}
+
+/**
+ * Parse vote numbers in any international format
+ * Handles every weird number format found in election data globally
+ * @param {string|number} input - Raw vote count in any format
+ * @returns {number} - Clean integer vote count
+ * @example
+ * parseVotes(&quot;1,234,567&quot;) // 1234567 (US)
+ * parseVotes(&quot;1.234.567&quot;) // 1234567 (Europe)
+ * parseVotes(&quot;1 234 567&quot;) // 1234567 (France)
+ * parseVotes(&quot;12,34,567&quot;) // 1234567 (India)
+ * parseVotes(&quot;1.2M&quot;) // 1200000 (abbreviated)
+ * parseVotes(&quot;N/A&quot;) // 0 (missing data)
+ */
+export function parseVotes(input) {
+  // Input validation with zen errors
+  if (input &#x3D;&#x3D; null) {
+    return 0; // Treat null/undefined as zero votes
+  }
+
+  // Already a clean number
+  if (typeof input &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
+    if (isNaN(input) || !isFinite(input)) {
+      return 0;
+    }
+    return Math.floor(Math.abs(input)); // Floor to integer, no negative votes
+  }
+
+  // Convert to string for processing
+  let str &#x3D; input.toString().trim();
+
+  // Handle empty or obviously non-numeric
+  if (!str || str.length &#x3D;&#x3D;&#x3D; 0) {
+    return 0;
+  }
+
+  // Convert Arabic-Indic and other international digits to Western digits
+  str &#x3D; str.replace(/[٠-٩]/g, (d) &#x3D;&gt; &#x27;٠١٢٣٤٥٦٧٨٩&#x27;.indexOf(d).toString()); // Arabic-Indic
+  str &#x3D; str.replace(/[۰-۹]/g, (d) &#x3D;&gt; &#x27;۰۱۲۳۴۵۶۷۸۹&#x27;.indexOf(d).toString()); // Persian
+  str &#x3D; str.replace(/[०-९]/g, (d) &#x3D;&gt; &#x27;०१२३४५६७८९&#x27;.indexOf(d).toString()); // Devanagari
+
+  // Handle common &quot;no data&quot; indicators
+  const noDataPatterns &#x3D; /^(n\/a|na|null|none|--|-|tbd|pending|\?+|\.+)$/i;
+  if (noDataPatterns.test(str)) {
+    return 0;
+  }
+
+  // Handle abbreviated formats (K, M, B, etc.) and Indian lakh/crore
+  const abbreviatedMatch &#x3D; str.match(
+    /^([0-9.,\s]+)\s*(k|m|b|t|lakh|crore)\s*$/i
+  );
+  if (abbreviatedMatch) {
+    const [, numberPart, suffix] &#x3D; abbreviatedMatch;
+    const baseNumber &#x3D; parseFloat(numberPart.replace(/[,\s]/g, &#x27;&#x27;));
+    if (isNaN(baseNumber)) return 0;
+
+    const multipliers &#x3D; {
+      k: 1000,
+      m: 1000000,
+      b: 1000000000,
+      t: 1000000000000,
+      lakh: 100000,
+      crore: 10000000,
+    };
+
+    return Math.floor(baseNumber * multipliers[suffix.toLowerCase()]);
+  }
+
+  // Handle percentage accidentally in vote field
+  if (str.includes(&#x27;%&#x27;)) {
+    return 0; // Percentages aren&#x27;t vote counts
+  }
+
+  // Extract just the numeric parts, handling different separators
+  const cleaned &#x3D; str
+    .replace(/[^0-9.,\s-]/g, &#x27;&#x27;) // Remove non-numeric except separators
+    .trim();
+
+  if (!cleaned) return 0;
+
+  // Detect format based on patterns
+
+  // Indian format: 12,34,567 (lakhs/crores)
+  if (/^\d{1,2}(,\d{2})*,\d{3}$/.test(cleaned)) {
+    return parseInt(cleaned.replace(/,/g, &#x27;&#x27;), 10) || 0;
+  }
+
+  // European format: 1.234.567 or 1 234 567 (dots/spaces as thousands)
+  if (/^\d{1,3}([.\s]\d{3})+$/.test(cleaned)) {
+    return parseInt(cleaned.replace(/[.\s]/g, &#x27;&#x27;), 10) || 0;
+  }
+
+  // US format: 1,234,567 (commas as thousands)
+  if (/^\d{1,3}(,\d{3})+$/.test(cleaned)) {
+    return parseInt(cleaned.replace(/,/g, &#x27;&#x27;), 10) || 0;
+  }
+
+  // Mixed separators or unclear - try to parse intelligently
+  // If last separator is followed by 3 digits, it&#x27;s probably thousands
+  const lastSepMatch &#x3D; cleaned.match(/.*[.,\s](\d{3})$/);
+  if (lastSepMatch) {
+    // Remove all separators and parse
+    const withoutSeps &#x3D; cleaned.replace(/[.,\s]/g, &#x27;&#x27;);
+    return parseInt(withoutSeps, 10) || 0;
+  }
+
+  // European decimal: 1.234,56 or 1 234,56 (comma as decimal)
+  if (/^\d{1,3}([.\s]\d{3})*,\d{1,2}$/.test(cleaned)) {
+    // This is a decimal number, floor it
+    const withoutThousands &#x3D; cleaned.replace(/[.\s]/g, &#x27;&#x27;).replace(&#x27;,&#x27;, &#x27;.&#x27;);
+    return Math.floor(parseFloat(withoutThousands)) || 0;
+  }
+
+  // US decimal: 1,234.56 (dot as decimal)
+  if (/^\d{1,3}(,\d{3})*\.\d{1,2}$/.test(cleaned)) {
+    // This is a decimal number, floor it
+    const withoutThousands &#x3D; cleaned.replace(/,/g, &#x27;&#x27;);
+    return Math.floor(parseFloat(withoutThousands)) || 0;
+  }
+
+  // Plain number - remove all separators and hope for the best
+  const finalNumber &#x3D; parseInt(cleaned.replace(/[.,\s]/g, &#x27;&#x27;), 10);
+  return isNaN(finalNumber) ? 0 : Math.abs(finalNumber);
+}
+
+/**
+ * Default name cleaning configuration
+ */
+const DEFAULT_NAME_CONFIG &#x3D; {
+  // Capitalization
+  capitalize: &#x27;title&#x27;, // &#x27;title&#x27;, &#x27;upper&#x27;, &#x27;lower&#x27;, &#x27;preserve&#x27;
+
+  // Spacing
+  normalizeSpaces: true, // Collapse multiple spaces
+  trimSpaces: true, // Remove leading/trailing spaces
+
+  // Separators and formatting
+  separators: {
+    hyphenatedNames: true, // Keep &quot;Mary-Jane&quot;
+    apostrophes: true, // Keep &quot;O&#x27;Connor&quot;
+    periods: &#x27;smart&#x27;, // &#x27;keep&#x27;, &#x27;remove&#x27;, &#x27;smart&#x27; (remove from abbreviations)
+    commas: &#x27;reorder&#x27;, // &#x27;keep&#x27;, &#x27;remove&#x27;, &#x27;reorder&#x27; (&quot;Smith, John&quot; → &quot;John Smith&quot;)
+  },
+
+  // Detection and filtering
+  detectNonCandidates: true, // Filter out &quot;TOTAL VOTES&quot;, etc.
+  handlePrefixSuffix: true, // Normalize &quot;Jr.&quot;, &quot;Dr.&quot;, etc.
+
+  // Conflict resolution
+  generateIds: false, // Add unique IDs for conflicts
+  conflictStrategy: &#x27;preserve&#x27;, // &#x27;preserve&#x27;, &#x27;merge&#x27;, &#x27;number&#x27;
+};
+
+/**
+ * Common non-candidate patterns (case insensitive)
+ */
+const NON_CANDIDATE_PATTERNS &#x3D; [
+  /^total\s*(votes?|ballots?)?$/i,
+  /^sum\s*(of\s*)?(votes?|ballots?)?$/i,
+  /^invalid\s*(votes?|ballots?)?$/i,
+  /^blank\s*(votes?|ballots?)?$/i,
+  /^spoiled\s*(votes?|ballots?)?$/i,
+  /^rejected\s*(votes?|ballots?)?$/i,
+  /^abstentions?$/i,
+  /^no\s*vote$/i,
+  /^undervotes?$/i,
+  /^overvotes?$/i,
+  /^write.?ins?$/i,
+  /^others?$/i,
+  /^candidates?\s*total$/i,
+  /^all\s*candidates$/i,
+  /^remaining\s*candidates$/i,
+  /^\d+$/,
+  /^n\/a$/i,
+  /^tbd$/i,
+  /^pending$/i,
+  /^unknown$/i,
+  /^-+$/,
+  /^\.+$/,
+  /^\?+$/,
+];
+
+/**
+ * Clean and standardize candidate names universally
+ * Handles international name formats, conflicts, and weird data
+ * @param {string} name - Raw candidate name
+ * @param {object} [config] - Configuration options
+ * @returns {string|null} - Cleaned name, or null if detected as non-candidate
+ * @example
+ * cleanCandidateName(&quot;JOHN SMITH JR.&quot;) // &quot;John Smith Jr.&quot;
+ * cleanCandidateName(&quot;smith, john&quot;) // &quot;John Smith&quot;
+ * cleanCandidateName(&quot;TOTAL VOTES&quot;) // null (non-candidate)
+ * cleanCandidateName(&quot;María José&quot;, { capitalize: &#x27;preserve&#x27; }) // &quot;María José&quot;
+ */
+export function cleanCandidateName(name, config &#x3D; {}) {
+  // Input validation
+  if (name &#x3D;&#x3D; null) {
+    return null;
+  }
+
+  if (typeof name !&#x3D;&#x3D; &#x27;string&#x27;) {
+    throw new Error(
+      &#x60;Expected string for name, got ${typeof name}. Try: cleanCandidateName(&quot;John Smith&quot;)&#x60;
+    );
+  }
+
+  // Merge config with defaults
+  const opts &#x3D; {
+    ...DEFAULT_NAME_CONFIG,
+    ...config,
+    security: {
+      detectProfanity: true,
+      censorProfanity: false,
+      ...config.security,
+    },
+  };
+
+  // Initial cleaning
+  let cleaned &#x3D; name.toString().trim();
+
+  if (!cleaned) {
+    return null;
+  }
+
+  // Security check for potential trolling/hacking
+  if (opts.security.detectProfanity) {
+    const profanityCheck &#x3D; detectProfanity(cleaned);
+    if (profanityCheck.hasProfanity) {
+      console.warn(
+        &#x60;⚠️  ELECTION DATA WARNING: Potential profanity/trolling detected in candidate name: &quot;${cleaned}&quot;&#x60;,
+        &#x60;Matched: ${profanityCheck.matches.join(&#x27;, &#x27;)}&#x60;
+      );
+
+      // Optionally censor (opt-in only!)
+      if (opts.security.censorProfanity) {
+        for (const match of profanityCheck.matches) {
+          const asterisks &#x3D; &#x27;*&#x27;.repeat(match.length);
+          cleaned &#x3D; cleaned.replace(new RegExp(match, &#x27;gi&#x27;), asterisks);
+        }
+      }
+    }
+  }
+
+  // Detect non-candidates first (before any other processing)
+  if (opts.detectNonCandidates) {
+    for (const pattern of NON_CANDIDATE_PATTERNS) {
+      if (pattern.test(cleaned)) {
+        return null;
+      }
+    }
+  }
+
+  // Handle comma reordering: &quot;Smith, John&quot; → &quot;John Smith&quot;
+  if (opts.separators.commas &#x3D;&#x3D;&#x3D; &#x27;reorder&#x27;) {
+    const commaMatch &#x3D; cleaned.match(/^([^,]+),\s*([^,]+)$/);
+    if (commaMatch) {
+      const [, lastName, firstName] &#x3D; commaMatch;
+      cleaned &#x3D; &#x60;${firstName.trim()} ${lastName.trim()}&#x60;;
+    }
+  } else if (opts.separators.commas &#x3D;&#x3D;&#x3D; &#x27;remove&#x27;) {
+    cleaned &#x3D; cleaned.replace(/,/g, &#x27;&#x27;);
+  }
+
+  // Handle periods smartly
+  if (opts.separators.periods &#x3D;&#x3D;&#x3D; &#x27;smart&#x27;) {
+    // Keep periods in known abbreviations, remove elsewhere
+    const abbreviations &#x3D; /\b(Jr|Sr|Dr|Mr|Mrs|Ms|Prof|Rev|Hon|St)\./gi;
+    const withPlaceholders &#x3D; cleaned.replace(abbreviations, (match) &#x3D;&gt;
+      match.replace(&#x27;.&#x27;, &#x27;###PERIOD###&#x27;)
+    );
+    const withoutOtherPeriods &#x3D; withPlaceholders.replace(/\./g, &#x27;&#x27;);
+    cleaned &#x3D; withoutOtherPeriods.replace(/###PERIOD###/g, &#x27;.&#x27;);
+  } else if (opts.separators.periods &#x3D;&#x3D;&#x3D; &#x27;remove&#x27;) {
+    cleaned &#x3D; cleaned.replace(/\./g, &#x27;&#x27;);
+  }
+
+  // Normalize spacing
+  if (opts.normalizeSpaces) {
+    cleaned &#x3D; cleaned.replace(/\s+/g, &#x27; &#x27;);
+  }
+
+  if (opts.trimSpaces) {
+    cleaned &#x3D; cleaned.trim();
+  }
+
+  // Handle capitalization
+  switch (opts.capitalize) {
+    case &#x27;title&#x27;:
+      cleaned &#x3D; cleaned
+        .toLowerCase()
+        .replace(/\b\w/g, (letter) &#x3D;&gt; letter.toUpperCase());
+      // Handle special cases for particles
+      cleaned &#x3D; cleaned.replace(
+        /\b(De|La|Le|Van|Von|Du|Da|Das|Der|El|Al)\b/g,
+        (match) &#x3D;&gt; match.toLowerCase()
+      );
+      // Handle hyphenated names
+      if (opts.separators.hyphenatedNames) {
+        cleaned &#x3D; cleaned.replace(
+          /-(\w)/g,
+          (match, letter) &#x3D;&gt; &#x60;-${letter.toUpperCase()}&#x60;
+        );
+      }
+      // Handle apostrophes
+      if (opts.separators.apostrophes) {
+        cleaned &#x3D; cleaned.replace(
+          /&#x27;(\w)/g,
+          (match, letter) &#x3D;&gt; &#x60;&#x27;${letter.toUpperCase()}&#x60;
+        );
+      }
+      break;
+
+    case &#x27;upper&#x27;:
+      cleaned &#x3D; cleaned.toUpperCase();
+      break;
+
+    case &#x27;lower&#x27;:
+      cleaned &#x3D; cleaned.toLowerCase();
+      break;
+
+    case &#x27;preserve&#x27;:
+      // Keep original capitalization
+      break;
+  }
+
+  // Final validation
+  if (!cleaned || cleaned.length &#x3D;&#x3D;&#x3D; 0) {
+    return null;
+  }
+
+  return cleaned;
+}
+
+/**
+ * Clean multiple candidate names and handle conflicts
+ * @param {string[]} names - Array of raw candidate names
+ * @param {object} [config] - Configuration options
+ * @returns {object} - { cleaned: string[], conflicts: Object[], nonCandidates: string[] }
+ * @example
+ * cleanCandidateNames([&quot;JOHN SMITH&quot;, &quot;john smith&quot;, &quot;TOTAL VOTES&quot;])
+ * // {
+ * //   cleaned: [&quot;John Smith&quot;, &quot;John Smith (2)&quot;],
+ * //   conflicts: [{original: [&quot;JOHN SMITH&quot;, &quot;john smith&quot;], cleaned: &quot;John Smith&quot;}],
+ * //   nonCandidates: [&quot;TOTAL VOTES&quot;]
+ * // }
+ */
+export function cleanCandidateNames(names, config &#x3D; {}) {
+  if (!Array.isArray(names)) {
+    throw new Error(
+      &#x60;Expected array of names, got ${typeof names}. Try: cleanCandidateNames([&quot;John Smith&quot;])&#x60;
+    );
+  }
+
+  const opts &#x3D; { ...DEFAULT_NAME_CONFIG, ...config };
+  const cleaned &#x3D; [];
+  const conflicts &#x3D; [];
+  const nonCandidates &#x3D; [];
+  const seenNames &#x3D; new Map(); // Track conflicts
+
+  for (const name of names) {
+    const cleanedName &#x3D; cleanCandidateName(name, opts);
+
+    if (cleanedName &#x3D;&#x3D;&#x3D; null) {
+      nonCandidates.push(name);
+      continue;
+    }
+
+    // Handle conflicts
+    if (seenNames.has(cleanedName)) {
+      const existing &#x3D; seenNames.get(cleanedName);
+
+      switch (opts.conflictStrategy) {
+        case &#x27;preserve&#x27;:
+          // Keep first occurrence, ignore duplicates
+          existing.originals.push(name);
+          break;
+
+        case &#x27;number&#x27;: {
+          // Add numbers: &quot;John Smith&quot;, &quot;John Smith (2)&quot;, etc.
+          const count &#x3D; existing.count + 1;
+          const numberedName &#x3D; &#x60;${cleanedName} (${count})&#x60;;
+          cleaned.push(numberedName);
+          existing.count &#x3D; count;
+          existing.originals.push(name);
+          break;
+        }
+
+        case &#x27;merge&#x27;:
+          // Just track conflict but don&#x27;t duplicate
+          existing.originals.push(name);
+          break;
+      }
+
+      // Track conflict
+      if (!existing.isConflict) {
+        conflicts.push({
+          cleaned: cleanedName,
+          originals: existing.originals,
+        });
+        existing.isConflict &#x3D; true;
+      }
+    } else {
+      // First time seeing this cleaned name
+      cleaned.push(cleanedName);
+      seenNames.set(cleanedName, {
+        count: 1,
+        originals: [name],
+        isConflict: false,
+      });
+    }
+  }
+
+  return {
+    cleaned,
+    conflicts,
+    nonCandidates,
+  };
+}
+
+/**
+ * Common name particles (lowercase in many cultures)
+ */
+const NAME_PARTICLES &#x3D; [
+  // European
+  &#x27;de&#x27;,
+  &#x27;da&#x27;,
+  &#x27;du&#x27;,
+  &#x27;del&#x27;,
+  &#x27;della&#x27;,
+  &#x27;delle&#x27;,
+  &#x27;degli&#x27;,
+  &#x27;dei&#x27;,
+  &#x27;la&#x27;,
+  &#x27;le&#x27;,
+  &#x27;les&#x27;,
+  &#x27;el&#x27;,
+  &#x27;al&#x27;,
+  &#x27;van&#x27;,
+  &#x27;von&#x27;,
+  &#x27;vander&#x27;,
+  &#x27;van der&#x27;,
+  &#x27;van den&#x27;,
+  &#x27;mac&#x27;,
+  &#x27;mc&#x27;,
+  // Spanish/Portuguese
+  &#x27;y&#x27;,
+  &#x27;i&#x27;,
+  &#x27;e&#x27;,
+  // French
+  &quot;d&#x27;&quot;,
+  &#x27;de la&#x27;,
+  &#x27;de le&#x27;,
+  &#x27;du&#x27;,
+  // Other
+  &#x27;bin&#x27;,
+  &#x27;ibn&#x27;,
+  &#x27;abu&#x27;,
+];
+
+/**
+ * Common suffixes
+ */
+const NAME_SUFFIXES &#x3D; [
+  &#x27;jr&#x27;,
+  &#x27;jr.&#x27;,
+  &#x27;junior&#x27;,
+  &#x27;sr&#x27;,
+  &#x27;sr.&#x27;,
+  &#x27;senior&#x27;,
+  &#x27;i&#x27;,
+  &#x27;ii&#x27;,
+  &#x27;iii&#x27;,
+  &#x27;iv&#x27;,
+  &#x27;v&#x27;,
+  &#x27;1st&#x27;,
+  &#x27;2nd&#x27;,
+  &#x27;3rd&#x27;,
+  &#x27;4th&#x27;,
+  &#x27;5th&#x27;,
+  &#x27;phd&#x27;,
+  &#x27;md&#x27;,
+  &#x27;esq&#x27;,
+  &#x27;cpa&#x27;,
+];
+
+/**
+ * Common prefixes/titles
+ */
+const NAME_PREFIXES &#x3D; [
+  &#x27;dr&#x27;,
+  &#x27;dr.&#x27;,
+  &#x27;doctor&#x27;,
+  &#x27;mr&#x27;,
+  &#x27;mr.&#x27;,
+  &#x27;mister&#x27;,
+  &#x27;mrs&#x27;,
+  &#x27;mrs.&#x27;,
+  &#x27;miss&#x27;,
+  &#x27;ms&#x27;,
+  &#x27;ms.&#x27;,
+  &#x27;prof&#x27;,
+  &#x27;prof.&#x27;,
+  &#x27;professor&#x27;,
+  &#x27;rev&#x27;,
+  &#x27;rev.&#x27;,
+  &#x27;reverend&#x27;,
+  &#x27;hon&#x27;,
+  &#x27;hon.&#x27;,
+  &#x27;honorable&#x27;,
+  &#x27;sen&#x27;,
+  &#x27;senator&#x27;,
+  &#x27;rep&#x27;,
+  &#x27;representative&#x27;,
+  &#x27;gov&#x27;,
+  &#x27;governor&#x27;,
+  &#x27;mayor&#x27;,
+  &#x27;capt&#x27;,
+  &#x27;captain&#x27;,
+  &#x27;col&#x27;,
+  &#x27;colonel&#x27;,
+  &#x27;gen&#x27;,
+  &#x27;general&#x27;,
+  &#x27;lt&#x27;,
+  &#x27;lieutenant&#x27;,
+];
+
+/**
+ * Split candidate name into first and last name intelligently
+ * Handles international formats, particles, suffixes, and edge cases
+ * @param {string} name - Full candidate name
+ * @param {object} [options] - Configuration options
+ * @returns {object} - { first: string, last: string, suffix?: string, confidence: number }
+ * @example
+ * splitName(&quot;John Smith&quot;) // { first: &quot;John&quot;, last: &quot;Smith&quot;, confidence: 0.9 }
+ * splitName(&quot;Mary-Jane Watson-Parker&quot;) // { first: &quot;Mary-Jane&quot;, last: &quot;Watson-Parker&quot;, confidence: 0.8 }
+ * splitName(&quot;Jean-Pierre de la Fontaine&quot;) // { first: &quot;Jean-Pierre&quot;, last: &quot;de la Fontaine&quot;, confidence: 0.85 }
+ * splitName(&quot;Elizabeth Mary Warren&quot;) // { first: &quot;Elizabeth Mary&quot;, last: &quot;Warren&quot;, confidence: 0.7 }
+ */
+export function splitName(name, options &#x3D; {}) {
+  const opts &#x3D; {
+    assumeLastNameLast: true, // Assume western name order
+    keepParticles: true, // Keep &quot;de&quot;, &quot;van&quot;, etc with last name
+    handleSuffixes: true, // Separate Jr., Sr., etc.
+    maxFirstNames: 2, // Max words to include in first name
+    hyphenStrategy: &#x27;preserve&#x27;, // &#x27;preserve&#x27;, &#x27;split&#x27;, &#x27;first&#x27;, &#x27;last&#x27;
+    confidenceThreshold: 0.5, // Minimum confidence to return split
+    ...options,
+  };
+
+  // Input validation
+  if (!name || typeof name !&#x3D;&#x3D; &#x27;string&#x27;) {
+    throw new Error(
+      &#x60;Expected non-empty string for name, got ${typeof name}. Try: splitName(&quot;John Smith&quot;)&#x60;
+    );
+  }
+
+  const cleaned &#x3D; name.trim();
+  if (!cleaned) {
+    throw new Error(&#x60;Name cannot be empty. Try: splitName(&quot;John Smith&quot;)&#x60;);
+  }
+
+  // Handle comma-separated format first: &quot;Smith, John&quot; → already correct order
+  const commaMatch &#x3D; cleaned.match(/^([^,]+),\s*([^,]+)$/);
+  if (commaMatch) {
+    const [, lastPart, firstPart] &#x3D; commaMatch;
+    return {
+      first: firstPart.trim(),
+      last: lastPart.trim(),
+      confidence: 0.9,
+    };
+  }
+
+  // Split into words
+  const words &#x3D; cleaned.split(/\s+/);
+  let confidence &#x3D; 0.9; // Start optimistic
+
+  // Remove and track prefixes
+  const prefixes &#x3D; [];
+  while (
+    words.length &gt; 0 &amp;amp;&amp;amp;
+    NAME_PREFIXES.includes(words[0].toLowerCase().replace(/\./g, &#x27;&#x27;))
+  ) {
+    prefixes.push(words.shift());
+  }
+
+  // Remove and track suffixes
+  const suffixes &#x3D; [];
+  if (opts.handleSuffixes) {
+    while (words.length &gt; 0) {
+      const lastWord &#x3D; words[words.length - 1].toLowerCase().replace(/\./g, &#x27;&#x27;);
+      if (NAME_SUFFIXES.includes(lastWord)) {
+        suffixes.unshift(words.pop());
+      } else {
+        break;
+      }
+    }
+  }
+
+  // Handle edge cases
+  if (words.length &#x3D;&#x3D;&#x3D; 0) {
+    return {
+      first: prefixes.join(&#x27; &#x27;),
+      last: suffixes.join(&#x27; &#x27;),
+      confidence: 0.2,
+      error: &#x27;No main name parts found&#x27;,
+    };
+  }
+
+  if (words.length &#x3D;&#x3D;&#x3D; 1) {
+    // Single name - could be first name only, or culturally single name
+    confidence &#x3D; 0.3;
+    return {
+      first: words[0],
+      last: &#x27;&#x27;,
+      suffix: suffixes.length &gt; 0 ? suffixes.join(&#x27; &#x27;) : undefined,
+      confidence,
+      note: &#x27;Single name detected&#x27;,
+    };
+  }
+
+  // Two words - easiest case
+  if (words.length &#x3D;&#x3D;&#x3D; 2) {
+    confidence &#x3D; 0.9;
+
+    // Check for particles
+    if (opts.keepParticles &amp;amp;&amp;amp; NAME_PARTICLES.includes(words[0].toLowerCase())) {
+      // &quot;de Silva&quot; → first: &quot;&quot;, last: &quot;de Silva&quot;
+      return {
+        first: &#x27;&#x27;,
+        last: words.join(&#x27; &#x27;),
+        suffix: suffixes.length &gt; 0 ? suffixes.join(&#x27; &#x27;) : undefined,
+        confidence: 0.8,
+        note: &#x27;Particle detected&#x27;,
+      };
+    }
+
+    return {
+      first: words[0],
+      last: words[1],
+      suffix: suffixes.length &gt; 0 ? suffixes.join(&#x27; &#x27;) : undefined,
+      confidence,
+    };
+  }
+
+  // Three or more words - complex case
+  confidence &#x3D; 0.7; // Lower confidence for complex names
+
+  // Find particles and group them with following words
+  const particles &#x3D; [];
+  const mainWords &#x3D; [];
+
+  for (let i &#x3D; 0; i &amp;lt; words.length; i++) {
+    const word &#x3D; words[i];
+    const isParticle &#x3D; NAME_PARTICLES.includes(word.toLowerCase());
+
+    if (isParticle &amp;amp;&amp;amp; opts.keepParticles) {
+      // Collect this particle and following words as potential last name
+      particles.push(word);
+    } else if (particles.length &gt; 0) {
+      // We&#x27;re building a particle-based last name
+      particles.push(word);
+    } else {
+      // Regular word
+      mainWords.push(word);
+    }
+  }
+
+  // If we found particles, use them as last name base
+  if (particles.length &gt; 0) {
+    const firstName &#x3D; mainWords
+      .slice(0, Math.max(1, mainWords.length))
+      .join(&#x27; &#x27;);
+    const lastName &#x3D; particles.join(&#x27; &#x27;);
+
+    return {
+      first: firstName,
+      last: lastName,
+      suffix: suffixes.length &gt; 0 ? suffixes.join(&#x27; &#x27;) : undefined,
+      confidence: 0.85,
+      note: &#x60;Particle-based splitting: ${particles.length} particle words&#x60;,
+    };
+  }
+
+  // No particles - use position-based splitting
+  // Assume last 1-2 words are last name, rest are first name
+  const wordsForLastName &#x3D; Math.min(2, Math.floor(words.length / 2));
+  const lastNameWords &#x3D; words.slice(-wordsForLastName);
+  const firstNameWords &#x3D; words.slice(0, -wordsForLastName);
+
+  // Adjust confidence based on split
+  if (firstNameWords.length &gt; opts.maxFirstNames) {
+    confidence *&#x3D; 0.8; // Lots of first names &#x3D; less confident
+  }
+
+  if (words.length &gt; 4) {
+    confidence *&#x3D; 0.7; // Very long names &#x3D; less confident
+  }
+
+  return {
+    first: firstNameWords.join(&#x27; &#x27;),
+    last: lastNameWords.join(&#x27; &#x27;),
+    suffix: suffixes.length &gt; 0 ? suffixes.join(&#x27; &#x27;) : undefined,
+    confidence,
+    note: &#x60;Position-based split: ${firstNameWords.length} first, ${lastNameWords.length} last&#x60;,
+  };
+}
+
+/**
+ * Format name for display in constrained spaces (like election graphics)
+ * @param {string} name - Full candidate name
+ * @param {string} format - Format type: &#x27;last-first-initial&#x27;, &#x27;first-last-initial&#x27;, &#x27;last-only&#x27;, &#x27;first-only&#x27;
+ * @param {object} [options] - Configuration options
+ * @returns {string} - Formatted name
+ * @example
+ * formatNameForDisplay(&quot;John Smith&quot;, &quot;last-first-initial&quot;) // &quot;Smith, J.&quot;
+ * formatNameForDisplay(&quot;Mary-Jane Watson-Parker&quot;, &quot;last-only&quot;) // &quot;Watson-Parker&quot;
+ * formatNameForDisplay(&quot;Jean-Pierre de la Fontaine&quot;, &quot;first-last-initial&quot;) // &quot;Jean-Pierre d.&quot;
+ */
+export function formatNameForDisplay(name, format, options &#x3D; {}) {
+  const opts &#x3D; {
+    includeMiddleInitial: false, // Include middle initials
+    includeSuffix: false, // Include Jr., Sr., etc.
+    maxLength: null, // Maximum character length
+    fallbackToFull: true, // If split fails, use full name
+    ...options,
+  };
+
+  // Try to split the name
+  const split &#x3D; splitName(name, options);
+
+  // If split failed and we have a fallback strategy
+  if (split.confidence &amp;lt; 0.5 &amp;amp;&amp;amp; opts.fallbackToFull) {
+    if (format &#x3D;&#x3D;&#x3D; &#x27;last-only&#x27; || format &#x3D;&#x3D;&#x3D; &#x27;first-only&#x27;) {
+      return name; // Can&#x27;t split, return full name
+    }
+  }
+
+  const { first, last, suffix } &#x3D; split;
+
+  // Generate formatted name based on format
+  let formatted;
+
+  switch (format) {
+    case &#x27;last-first-initial&#x27;:
+      if (!last) {
+        formatted &#x3D; first; // Fallback if no last name
+      } else {
+        const firstInitial &#x3D; first ? first.charAt(0).toUpperCase() + &#x27;.&#x27; : &#x27;&#x27;;
+        formatted &#x3D; last + (firstInitial ? &#x27;, &#x27; + firstInitial : &#x27;&#x27;);
+      }
+      break;
+
+    case &#x27;first-last-initial&#x27;:
+      if (!first) {
+        formatted &#x3D; last; // Fallback if no first name
+      } else {
+        const lastInitial &#x3D; last ? last.charAt(0).toLowerCase() + &#x27;.&#x27; : &#x27;&#x27;;
+        formatted &#x3D; first + (lastInitial ? &#x27; &#x27; + lastInitial : &#x27;&#x27;);
+      }
+      break;
+
+    case &#x27;last-only&#x27;:
+      formatted &#x3D; last || first || name; // Fallback chain
+      break;
+
+    case &#x27;first-only&#x27;:
+      formatted &#x3D; first || last || name; // Fallback chain
+      break;
+
+    default:
+      throw new Error(
+        &#x60;Unknown format &quot;${format}&quot;. Use: &quot;last-first-initial&quot;, &quot;first-last-initial&quot;, &quot;last-only&quot;, &quot;first-only&quot;&#x60;
+      );
+  }
+
+  // Add suffix if requested
+  if (opts.includeSuffix &amp;amp;&amp;amp; suffix) {
+    formatted +&#x3D; &#x27; &#x27; + suffix;
+  }
+
+  // Apply length limit if specified
+  if (opts.maxLength &amp;amp;&amp;amp; formatted.length &gt; opts.maxLength) {
+    // Truncate intelligently
+    if (formatted.includes(&#x27;,&#x27;)) {
+      // &quot;Smith, J.&quot; format - truncate last name if needed
+      const [lastPart, firstPart] &#x3D; formatted.split(&#x27;, &#x27;);
+      if (
+        firstPart &amp;amp;&amp;amp;
+        lastPart.length &gt; opts.maxLength - firstPart.length - 2
+      ) {
+        const truncatedLast &#x3D;
+          lastPart.substring(0, opts.maxLength - firstPart.length - 5) + &#x27;...&#x27;;
+        formatted &#x3D; truncatedLast + &#x27;, &#x27; + firstPart;
+      }
+    } else {
+      // Simple truncation
+      formatted &#x3D; formatted.substring(0, opts.maxLength - 3) + &#x27;...&#x27;;
+    }
+  }
+
+  return formatted;
+}
+</code></pre>
+          </article>
+        </div>
+      </div>
+      <nav id="jsdoc-toc-nav" role="navigation"></nav>
+    </div>
+  </div>
+  <footer id="jsdoc-footer" class="jsdoc-footer">
+    <div id="jsdoc-footer-container">
+      <p>
+        Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc</a> 3.6.11 on December 18, 2026.
+      </p>
+    </div>
+  </footer>
+  <script src="scripts/jquery.min.js"></script>
+  <script src="scripts/tree.jquery.js"></script>
+  <script src="scripts/prettify.js"></script>
+  <script src="scripts/jsdoc-toc.js"></script>
+  <script src="scripts/linenumber.js"></script>
+  <script src="scripts/scrollanchor.js"></script>
+</body>
+
+</html>

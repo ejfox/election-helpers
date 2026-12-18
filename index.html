@@ -4,7 +4,7 @@
 <head>
   <meta name="generator" content="JSDoc 3.6.11">
   <meta charset="utf-8">
-  <title>election-helpers 0.0.8 &raquo; Home</title>
+  <title>election-helpers 0.4.0 &raquo; Home</title>
   <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Karla:400,400i,700,700i" type="text/css">
   <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Noto+Serif:400,400i,700,700i" type="text/css">
   <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Inconsolata:500" type="text/css">
@@ -15,7 +15,7 @@
   <nav id="jsdoc-navbar" role="navigation" class="jsdoc-navbar">
     <div id="jsdoc-navbar-container">
       <div id="jsdoc-navbar-content">
-        <a href="index.html" class="jsdoc-navbar-package-name">election-helpers 0.<wbr>0.<wbr>8</a>
+        <a href="index.html" class="jsdoc-navbar-package-name">election-helpers 0.<wbr>4.<wbr>0</a>
       </div>
     </div>
   </nav>
@@ -27,7 +27,7 @@
         <div id="jsdoc-main" role="main">
           <header class="page-header">
             <h1>
-              election-helpers 0.0.8
+              election-helpers 0.4.0
             </h1>
           </header>
           <article>
@@ -37,7 +37,27 @@
             </p>
             <p><a href="https://www.npmjs.com/package/election-helpers">View on NPM</a></p>
             <h2>Overview</h2>
-            <p><code>election-helpers</code> is a lightweight JavaScript utility library that makes it easier to work with U.S. election data—FIPS codes, vote tallies, boundary checks, and more. Each helper is fully unit-tested and documented. If you need to turn messy election spreadsheets into clean insights, this package has your back.</p>
+            <p><code>election-helpers</code> is a lightweight, dependency-free JavaScript utility library for working with U.S. election data — state/FIPS lookups, canonical geo-unit IDs (state / county / district), party normalization and colors, election dates, vote math, and candidate-name cleaning. Every helper is unit-tested and ships with TypeScript definitions.</p>
+            <hr>
+            <h2>What's new in 0.3.0</h2>
+            <ul>
+              <li><strong>International standards — ISO 3166-2.</strong> Convert between state abbreviations / FIPS and ISO 3166-2 subdivision codes (<code>US-CA</code>, <code>US-NY</code>, …) — the first step toward using the library outside a US-only context.</li>
+              <li><strong>Seat apportionment.</strong> One highest-averages (divisor) engine, <code>allocateSeats(votes, seats, { method })</code>, plus named shortcuts <code>dHondt</code>, <code>sainteLague</code>, and <code>huntingtonHill</code>. Country-agnostic: the same math runs European party-list PR and US House apportionment.</li>
+              <li><strong>Name-fitting math (<code>text-fit</code>).</strong> The &quot;make BIDEN and ROBERT F. KENNEDY JR. fill the same column with no ragged gaps&quot; problem, solved as pure math (never touches the DOM): compute font-size and letter-spacing to fit a target width, backed by a fast pre-computed per-character width table (with a prebuilt table for Oswald).</li>
+            </ul>
+            <hr>
+            <h2>What's new in 0.2.0</h2>
+            <ul>
+              <li><strong>Single-source <code>US_STATES</code>.</strong> Every state / abbreviation / FIPS / name lookup derives from one canonical table covering the 50 states, DC, and territories — no more drifting copies.</li>
+              <li><strong>Canonical geo-unit IDs.</strong> A consistent ID scheme — state <code>SS</code>, county <code>SSCCC</code>, district <code>SSDD</code> (at-large <code>00</code>) — with helpers to detect, parse, build, validate, and <strong>normalize</strong> IDs (including remapping retired county FIPS and repairing messy legacy district IDs).</li>
+              <li><strong>Party normalization &amp; colors.</strong> <code>normalizeParty</code> / <code>partyBucket</code> (a crash-proof three-way <code>dem</code> / <code>rep</code> / <code>other</code> classifier) plus <code>getPartyColor</code> and <code>getPartyColorWithIntensity</code>.</li>
+              <li><strong>Election-date helpers.</strong> General &amp; primary dates, presidential/midterm-year checks, countdowns, and formatting.</li>
+              <li><strong>Name utilities.</strong> <code>cleanCandidateName(s)</code>, <code>splitName</code>, and <code>formatNameForDisplay</code>.</li>
+              <li><strong>Full TypeScript definitions</strong> (<code>index.d.ts</code>) across the whole surface.</li>
+            </ul>
+            <blockquote>
+              <p><strong>Deprecation:</strong> <code>partyNameNormalizer</code> is kept for backward compatibility but is deprecated — use <code>normalizeParty</code> (or <code>partyBucket</code> for <code>dem</code>/<code>rep</code>/<code>other</code> bucketing).</p>
+            </blockquote>
             <hr>
             <h2>Installation</h2>
             <pre class="prettyprint source lang-bash"><code>npm install election-helpers --save
@@ -47,13 +67,117 @@
             <pre class="prettyprint source lang-js"><code>import {
   getStateAbbrFromStateFips,
   candidateVotePercentage,
+  parseGeoUnitId,
+  normalizeGeoUnitId,
+  partyBucket,
 } from 'election-helpers';
 
-getStateAbbrFromStateFips('36'); // => 'NY'
+getStateAbbrFromStateFips('36');     // => 'NY'
+candidateVotePercentage(3490, 9876); // => 35.3
 
-candidateVotePercentage(3490, 9876); // => 35.34 (rounded)
+// Canonical geo-unit IDs (state &quot;SS&quot; / county &quot;SSCCC&quot; / district &quot;SSDD&quot;)
+parseGeoUnitId('48201');
+// => { type: 'county', stateFips: '48', county: '201', countyFips: '48201' }
+
+// Repair a messy legacy district ID → canonical &quot;SSDD&quot; (AL-01)
+normalizeGeoUnitId('0011', { type: 'district', state: 1 }); // => '0101'
+
+partyBucket('Republican'); // => 'rep'
 </code></pre>
             <p>For full examples, check the <a href="https://ejfox.github.io/election-helpers/global.html">documentation site</a>.</p>
+            <hr>
+            <h2>API Reference</h2>
+            <h3>Geography &amp; state lookups</h3>
+            <ul>
+              <li><code>US_STATES</code> → readonly array of <code>{ fips?, abbr, name }</code> (states, DC, territories; <code>fips</code> is absent for freely-associated states like FM/MH/PW)</li>
+              <li><code>getStateFipsFromStateAbbr(abbr)</code> → string</li>
+              <li><code>getStateAbbrFromStateFips(fips)</code> → string</li>
+              <li><code>stateFipsToAbbr(fips)</code> → string</li>
+              <li><code>stateAbbrToName(abbr)</code> → string</li>
+              <li><code>stateFipsToName(fips)</code> → string</li>
+              <li><code>stateNameToFips(name)</code> → string</li>
+              <li><code>stateAbbrToFips(abbr)</code> → string</li>
+              <li><code>getStateCodeFromCountyFips(countyFips)</code> → state FIPS</li>
+              <li><code>stateNameHash</code>, <code>stateAbbrHash</code> → lookup maps</li>
+            </ul>
+            <h3>ISO 3166-2 subdivision codes <em>(new in 0.3.0)</em></h3>
+            <p>Convert between US state identifiers and ISO 3166-2 codes (e.g. <code>US-CA</code>). All return <code>undefined</code> for unknown input.</p>
+            <ul>
+              <li><code>stateAbbrToIso(abbr)</code> → ISO code (<code>'CA'</code> → <code>'US-CA'</code>)</li>
+              <li><code>isoToStateAbbr(isoCode)</code> → abbr (<code>'US-CA'</code> → <code>'CA'</code>)</li>
+              <li><code>stateFipsToIso(fips)</code> → ISO code (<code>'06'</code> → <code>'US-CA'</code>)</li>
+              <li><code>isoToStateFips(isoCode)</code> → FIPS (<code>'US-CA'</code> → <code>'06'</code>)</li>
+            </ul>
+            <h3>Canonical geo-unit IDs <em>(new in 0.2.0)</em></h3>
+            <p>IDs are zero-padded FIPS strings: state <code>SS</code>, county <code>SSCCC</code>, district <code>SSDD</code> (at-large district <code>00</code>).</p>
+            <ul>
+              <li><code>geoUnitType(id)</code> → <code>'state' | 'county' | 'district' | null</code></li>
+              <li><code>stateFipsOf(id)</code> → the 2-char state FIPS for any ID</li>
+              <li><code>isStateId(id)</code> / <code>isCountyId(id)</code> / <code>isDistrictId(id)</code> → boolean</li>
+              <li><code>buildStateId(state)</code> / <code>buildCountyId(state, county)</code> / <code>buildDistrictId(state, district)</code> → canonical ID</li>
+              <li><code>parseGeoUnitId(id)</code> → <code>{ type, stateFips, county?, countyFips?, district?, atLarge? }</code></li>
+              <li><code>normalizeGeoUnitId(id, { type?, state? })</code> → rewrites messy/legacy IDs to canonical form</li>
+              <li><code>isCanonicalGeoUnitId(id, options?)</code> → boolean</li>
+              <li><code>geoUnitLabel(id)</code> → human-readable label (e.g. <code>'Texas county 201'</code>)</li>
+              <li><code>normalizeStateFips(state)</code> → zero-padded 2-char FIPS from an abbr, name, or number</li>
+              <li><code>GEO_UNIT_TYPE</code> → <code>{ STATE, COUNTY, DISTRICT }</code> constant</li>
+              <li><code>RETIRED_COUNTY_FIPS</code> → map of retired → current county FIPS</li>
+            </ul>
+            <h3>Party normalization &amp; colors <em>(new in 0.2.0)</em></h3>
+            <ul>
+              <li><code>normalizeParty(name, customMap?)</code> → canonical party code</li>
+              <li><code>partyBucket(party)</code> → <code>'dem' | 'rep' | 'other'</code> (never throws — junk in → <code>'other'</code>)</li>
+              <li><code>getDefaultPartyMap()</code> → the default name→code map</li>
+              <li><code>isMajorParty(code)</code> / <code>isThirdParty(code)</code> → boolean</li>
+              <li><code>getPartyColor(partyName, country?, options?)</code> → hex color (e.g. <code>getPartyColor('DEM')</code> → <code>'#3182CE'</code>)</li>
+              <li><code>getPartyColorWithIntensity(partyName, voteShare)</code> → hex color scaled by vote share</li>
+              <li><code>getCountryPartyColors(country?)</code> → <code>{ party: color }</code> map (handy for legends)</li>
+              <li><code>partyNameNormalizer(name)</code> → <strong>deprecated</strong>, use <code>normalizeParty</code></li>
+            </ul>
+            <h3>Election dates <em>(new in 0.2.0)</em></h3>
+            <ul>
+              <li><code>getGeneralElectionDate(year)</code> → Date</li>
+              <li><code>isGeneralElectionDay(date)</code> → boolean</li>
+              <li><code>getNextElectionDate(fromDate?)</code> → Date</li>
+              <li><code>isPresidentialElectionYear(year)</code> / <code>isMidtermElectionYear(year)</code> → boolean</li>
+              <li><code>getPrimaryDate(state, year)</code> → Date | null</li>
+              <li><code>getElectionDatesForYear(year)</code> → <code>ElectionDate[]</code></li>
+              <li><code>getDaysUntilElection(targetDate?, fromDate?)</code> → number</li>
+              <li><code>formatElectionDate(date, format?)</code> → string</li>
+            </ul>
+            <h3>Votes, candidates &amp; races</h3>
+            <ul>
+              <li><code>candidateVotePercentage(candidateVote, totalVotes)</code> → number</li>
+              <li><code>sortCandidatesByVotes(candidates, sortFn?)</code> → array</li>
+              <li><code>parseVotes(input)</code> → number (coerces a string/number vote value)</li>
+              <li><code>boundariesAvailableForRaceType(raceType)</code> → string[] | null</li>
+              <li><code>isBoundaryAvailableForRaceType(raceType, boundaryType)</code> → boolean</li>
+              <li><code>cleanCandidateName(name, options?)</code> → string | null</li>
+              <li><code>cleanCandidateNames(names, config?)</code> → <code>{ cleaned, conflicts, nonCandidates }</code></li>
+              <li><code>splitName(fullName)</code> → <code>{ first, last, middle?, suffix? }</code></li>
+              <li><code>formatNameForDisplay(firstName, lastName, format?)</code> → string</li>
+            </ul>
+            <h3>Seat apportionment <em>(new in 0.3.0)</em></h3>
+            <p>Allocate a fixed number of seats across parties/entities in proportion to votes (or population), using a highest-averages divisor method. Input/output are plain <code>{ id: number }</code> maps.</p>
+            <ul>
+              <li><code>allocateSeats(votes, seats, { method? })</code> → <code>{ id: seats }</code> (sums to <code>seats</code>; <code>method</code> defaults to <code>'dhondt'</code>)</li>
+              <li><code>dHondt(votes, seats)</code> / <code>sainteLague(votes, seats)</code> → named shortcuts</li>
+              <li><code>huntingtonHill(populations, seats)</code> → US-House method (each entity seeded 1 seat)</li>
+              <li><code>APPORTIONMENT_METHODS</code> → the supported method names (<code>'dhondt'</code>, <code>'sainte-lague'</code>, <code>'modified-sainte-lague'</code>, <code>'huntington-hill'</code>)</li>
+            </ul>
+            <pre class="prettyprint source lang-js"><code>allocateSeats({ A: 100, B: 80, C: 30, D: 20 }, 8);                          // => { A: 4, B: 3, C: 1, D: 0 }  (D'Hondt)
+allocateSeats({ A: 100, B: 80, C: 30, D: 20 }, 8, { method: 'sainte-lague' }); // => { A: 3, B: 3, C: 1, D: 1 }
+</code></pre>
+            <h3>Text-fit / name-fitting math <em>(new in 0.3.0)</em></h3>
+            <p>Pure math for laying out candidate names in fixed horizontal space — computes font-size and letter-spacing, never touches the DOM. Measure once (with the prebuilt Oswald table or your own <code>measure(text)</code> callback wrapping <code>canvas.measureText</code> / opentype.js), then fit.</p>
+            <ul>
+              <li><code>fitTextToWidth(measuredWidth, targetWidth, charCount, options?)</code> → <code>{ fontSize, letterSpacing, width }</code> (fill a column, no gaps)</li>
+              <li><code>fitFontSize(measuredWidth, targetWidth, fontSize, options?)</code> → font size that spans <code>targetWidth</code></li>
+              <li><code>justifyLetterSpacing(measuredWidth, targetWidth, charCount)</code> → tracking to spread text across <code>targetWidth</code></li>
+              <li><code>measureOswald(str, size?)</code> / <code>measureWithTable(str, size, table)</code> → estimated advance width from a width table</li>
+              <li><code>buildWidthTable(measure, options?)</code> → build a reusable width table from any measurer</li>
+              <li><code>OSWALD_WIDTHS</code> → prebuilt width table for Oswald 400; <code>DEFAULT_CHARSET</code> → printable ASCII + common Latin accents</li>
+            </ul>
             <hr>
             <h2>Testing</h2>
             <p>The project uses <a href="https://vitest.dev/">Vitest</a> for fast, browser-like unit tests.</p>
@@ -68,30 +192,41 @@ npm run test:coverage
 </code></pre>
             <p>Coverage is automatically published to Codecov on every push.</p>
             <hr>
-            <h2>API Reference</h2>
-            <p>Below is a quick look at the available helpers. Each link jumps to the generated JSDoc on the docs site.</p>
+            <h2>Development</h2>
+            <h3>Quality Checks</h3>
+            <p>This project uses modern tooling to ensure code quality:</p>
+            <pre class="prettyprint source lang-bash"><code># Run all quality checks (format, lint, test)
+npm run check
+
+# Individual checks
+npm run format:check  # Check code formatting
+npm run lint          # Run ESLint
+npm run lint:fix      # Auto-fix linting issues
+npm run format        # Format all code
+npm test              # Run tests
+</code></pre>
+            <h3>Source layout</h3>
+            <p>The library is split into focused modules under <code>src/</code>, re-exported from <code>index.js</code>:</p>
             <ul>
-              <li><a href="https://ejfox.github.io/election-helpers/global.html#getStateFipsFromStateAbbr"><code>getStateFipsFromStateAbbr(stateAbbr)</code></a> → string</li>
-              <li><a href="https://ejfox.github.io/election-helpers/global.html#stateAbbrToName"><code>stateAbbrToName(stateAbbr)</code></a> → string</li>
-              <li><a href="https://ejfox.github.io/election-helpers/global.html#getStateAbbrFromStateFips"><code>getStateAbbrFromStateFips(stateFips)</code></a> → string</li>
-              <li><a href="https://ejfox.github.io/election-helpers/global.html#getStateCodeFromCountyFips"><code>getStateCodeFromCountyFips(countyFips)</code></a> → string</li>
-              <li><a href="https://ejfox.github.io/election-helpers/global.html#candidateVotePercentage"><code>candidateVotePercentage(candidateVote, totalVotes)</code></a> → number</li>
-              <li><a href="https://ejfox.github.io/election-helpers/global.html#sortCandidatesByVotes"><code>sortCandidatesByVotes(candidates, sortFn?)</code></a> → array</li>
-              <li><a href="https://ejfox.github.io/election-helpers/global.html#stateFipsToName"><code>stateFipsToName(stateFips)</code></a> → string</li>
-              <li><a href="https://ejfox.github.io/election-helpers/global.html#stateAbbrToFips"><code>stateAbbrToFips(stateAbbreviation)</code></a> → string</li>
-              <li><a href="https://ejfox.github.io/election-helpers/global.html#stateNameToFips"><code>stateNameToFips(stateName)</code></a> → string</li>
-              <li><a href="https://ejfox.github.io/election-helpers/global.html#boundariesAvailableForRaceType"><code>boundariesAvailableForRaceType(raceType)</code></a> → array</li>
-              <li><a href="https://ejfox.github.io/election-helpers/global.html#isBoundaryAvailableForRaceType"><code>isBoundaryAvailableForRaceType(raceType, boundaryType)</code></a></li>
+              <li><code>geographic.js</code> — state/FIPS/abbr/name lookups and <code>US_STATES</code></li>
+              <li><code>geo-units.js</code> — canonical geo-unit ID system</li>
+              <li><code>party-normalizer.js</code> — party normalization</li>
+              <li><code>election-dates.js</code> — election-date helpers</li>
+              <li><code>universal-helpers.js</code> — vote math, candidate names, race-type boundaries</li>
             </ul>
+            <h3>TypeScript Support</h3>
+            <p>TypeScript type definitions are included for better IDE support and autocomplete, even though the library is written in JavaScript.</p>
             <hr>
             <h2>Contributing</h2>
+            <p>We welcome contributions! Please see <a href="CONTRIBUTING.md">CONTRIBUTING.md</a> for detailed guidelines.</p>
+            <p><strong>Quick start:</strong></p>
             <ol>
-              <li>Fork &amp; clone the repo.</li>
-              <li><code>npm install</code> to grab dev deps.</li>
-              <li>Create a branch, write code <strong>and matching tests</strong>.</li>
-              <li><code>npm test</code> should pass and coverage should stay 💯.</li>
-              <li>Commit using Conventional Commits (<code>npm run cz</code>).</li>
-              <li>Open a PR—CI will handle the rest.</li>
+              <li>Fork &amp; clone the repo</li>
+              <li><code>npm install</code> to grab dev deps</li>
+              <li>Create a branch, write code <strong>and matching tests</strong></li>
+              <li><code>npm run check</code> to ensure quality standards</li>
+              <li>Commit using Conventional Commits (<code>npm run cz</code>)</li>
+              <li>Open a PR—CI will handle the rest</li>
             </ol>
             <blockquote>
               <p><strong>Note:</strong> In true Room 302 fashion, we jokingly skip &quot;security features.&quot; Feel free to prove us wrong with a well-crafted PR.</p>
@@ -110,7 +245,7 @@ npm run test:coverage
   <footer id="jsdoc-footer" class="jsdoc-footer">
     <div id="jsdoc-footer-container">
       <p>
-        Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc</a> 3.6.11 on May 14, 2025.
+        Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc</a> 3.6.11 on December 18, 2026.
       </p>
     </div>
   </footer>

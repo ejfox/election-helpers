@@ -1,0 +1,589 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta name="generator" content="JSDoc 3.6.11">
+  <meta charset="utf-8">
+  <title>election-helpers 0.4.0 &raquo; Source: src/election-dates.js</title>
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Karla:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Noto+Serif:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Inconsolata:500" type="text/css">
+  <link href="css/baseline.css" rel="stylesheet">
+</head>
+
+<body onload="prettyPrint()">
+  <nav id="jsdoc-navbar" role="navigation" class="jsdoc-navbar">
+    <div id="jsdoc-navbar-container">
+      <div id="jsdoc-navbar-content">
+        <a href="index.html" class="jsdoc-navbar-package-name">election-helpers 0.<wbr>4.<wbr>0</a>
+      </div>
+    </div>
+  </nav>
+  <div id="jsdoc-body-container">
+    <div id="jsdoc-content">
+      <div id="jsdoc-content-container">
+        <div id="jsdoc-banner" role="banner">
+        </div>
+        <div id="jsdoc-main" role="main">
+          <header class="page-header">
+            <h1>Source: src/election-dates.js</h1>
+          </header>
+          <article>
+            <pre class="prettyprint linenums"><code>/**
+ * Election date utilities for US elections
+ * Handles the complex rules around election timing
+ */
+
+// Hard-coded known primary dates that don&#x27;t follow patterns
+// TODO: Keep this updated as states announce primary dates
+const KNOWN_PRIMARY_DATES &#x3D; {
+  2024: {
+    IA: &#x27;2024-01-15&#x27;, // Iowa caucuses
+    NH: &#x27;2024-01-23&#x27;, // New Hampshire primary
+    SC: &#x27;2024-02-03&#x27;, // South Carolina primary
+    NV: &#x27;2024-02-06&#x27;, // Nevada primary
+    // Add more as they&#x27;re announced...
+  },
+  2026: {
+    // Will need to update as dates are announced
+  },
+};
+
+/**
+ * Calculate US general election date for a given year
+ * Rule: First Tuesday after the first Monday in November
+ * @param {number} year - Election year
+ * @returns {Date} - Election date
+ * @example
+ * getGeneralElectionDate(2024) // Returns Date object for Nov 5, 2024
+ */
+export function getGeneralElectionDate(year) {
+  // Type validation
+  if (typeof year !&#x3D;&#x3D; &#x27;number&#x27;) {
+    throw new Error(
+      &#x60;Expected number, got ${typeof year}. Try: getGeneralElectionDate(2024)&#x60;
+    );
+  }
+
+  // Value validation
+  if (isNaN(year)) {
+    throw new Error(&#x60;Year cannot be NaN. Try: getGeneralElectionDate(2024)&#x60;);
+  }
+
+  if (!isFinite(year)) {
+    throw new Error(
+      &#x60;Year must be finite, got ${year}. Try: getGeneralElectionDate(2024)&#x60;
+    );
+  }
+
+  if (!Number.isInteger(year)) {
+    throw new Error(
+      &#x60;Year must be whole number, got ${year}. Try: getGeneralElectionDate(2024)&#x60;
+    );
+  }
+
+  // Range validation
+  if (year &amp;lt; 1845) {
+    throw new Error(
+      &#x60;Year ${year} too early. US elections standardized in 1845. Try: getGeneralElectionDate(1845)&#x60;
+    );
+  }
+
+  if (year &gt; 9999) {
+    throw new Error(
+      &#x60;Year ${year} too far ahead. Maximum year: 9999. Try: getGeneralElectionDate(2024)&#x60;
+    );
+  }
+
+  // Core algorithm - unchanged, proven correct
+  const november1 &#x3D; new Date(year, 10, 1);
+  const dayOfWeek &#x3D; november1.getDay();
+  const firstMonday &#x3D; dayOfWeek &#x3D;&#x3D;&#x3D; 1 ? 1 : ((8 - dayOfWeek) % 7) + 1;
+  const electionDay &#x3D; firstMonday + 1;
+
+  return new Date(year, 10, electionDay);
+}
+
+/**
+ * Check if a given date is a US general election day
+ * @param {Date|string} date - Date to check
+ * @returns {boolean}
+ * @example
+ * isGeneralElectionDay(&quot;2024-11-05&quot;) // true
+ * isGeneralElectionDay(&quot;2024-11-04&quot;) // false
+ */
+export function isGeneralElectionDay(date) {
+  let checkDate;
+
+  // Input validation with zen-like clarity
+  if (date &#x3D;&#x3D; null) {
+    throw new Error(&#x60;Date required. Try: isGeneralElectionDay(&quot;2024-11-05&quot;)&#x60;);
+  }
+
+  if (typeof date &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) {
+    // Handle timezone consistently - extract just the date part
+    const dateMatch &#x3D; date.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (dateMatch) {
+      // Extract year, month, day and create date in local timezone
+      const [, year, month, day] &#x3D; dateMatch;
+      const parsedYear &#x3D; parseInt(year);
+      const parsedMonth &#x3D; parseInt(month);
+      const parsedDay &#x3D; parseInt(day);
+
+      // Validate ranges
+      if (parsedMonth &amp;lt; 1 || parsedMonth &gt; 12) {
+        throw new Error(
+          &#x60;Invalid month ${parsedMonth} in &quot;${date}&quot;. Try: isGeneralElectionDay(&quot;2024-11-05&quot;)&#x60;
+        );
+      }
+      if (parsedDay &amp;lt; 1 || parsedDay &gt; 31) {
+        throw new Error(
+          &#x60;Invalid day ${parsedDay} in &quot;${date}&quot;. Try: isGeneralElectionDay(&quot;2024-11-05&quot;)&#x60;
+        );
+      }
+
+      checkDate &#x3D; new Date(parsedYear, parsedMonth - 1, parsedDay);
+    } else {
+      checkDate &#x3D; new Date(date);
+    }
+
+    if (isNaN(checkDate.getTime())) {
+      throw new Error(
+        &#x60;Invalid date &quot;${date}&quot;. Try: isGeneralElectionDay(&quot;2024-11-05&quot;)&#x60;
+      );
+    }
+  } else if (date instanceof Date) {
+    if (isNaN(date.getTime())) {
+      throw new Error(
+        &#x60;Invalid Date object. Try: isGeneralElectionDay(&quot;2024-11-05&quot;)&#x60;
+      );
+    }
+    checkDate &#x3D; date;
+  } else {
+    throw new Error(
+      &#x60;Expected string or Date, got ${typeof date}. Try: isGeneralElectionDay(&quot;2024-11-05&quot;)&#x60;
+    );
+  }
+
+  const year &#x3D; checkDate.getFullYear();
+
+  // Only even years have federal elections
+  if (year % 2 !&#x3D;&#x3D; 0) return false;
+
+  const electionDate &#x3D; getGeneralElectionDate(year);
+
+  // Compare just the date parts (year, month, day)
+  return (
+    checkDate.getFullYear() &#x3D;&#x3D;&#x3D; electionDate.getFullYear() &amp;amp;&amp;amp;
+    checkDate.getMonth() &#x3D;&#x3D;&#x3D; electionDate.getMonth() &amp;amp;&amp;amp;
+    checkDate.getDate() &#x3D;&#x3D;&#x3D; electionDate.getDate()
+  );
+}
+
+/**
+ * Get the next general election date from a given date
+ * @param {Date|string} [fromDate] - Starting date (defaults to today)
+ * @returns {Date} - Next election date
+ * @example
+ * getNextElectionDate() // Returns next election from today
+ */
+export function getNextElectionDate(fromDate &#x3D; new Date()) {
+  let startDate;
+
+  // Input validation
+  if (fromDate &#x3D;&#x3D; null) {
+    throw new Error(&#x60;Date required. Try: getNextElectionDate(&quot;2024-01-01&quot;)&#x60;);
+  }
+
+  if (typeof fromDate &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) {
+    startDate &#x3D; new Date(fromDate);
+    if (isNaN(startDate.getTime())) {
+      throw new Error(
+        &#x60;Invalid date &quot;${fromDate}&quot;. Try: getNextElectionDate(&quot;2024-01-01&quot;)&#x60;
+      );
+    }
+  } else if (fromDate instanceof Date) {
+    if (isNaN(fromDate.getTime())) {
+      throw new Error(
+        &#x60;Invalid Date object. Try: getNextElectionDate(&quot;2024-01-01&quot;)&#x60;
+      );
+    }
+    startDate &#x3D; fromDate;
+  } else {
+    throw new Error(
+      &#x60;Expected string or Date, got ${typeof fromDate}. Try: getNextElectionDate(&quot;2024-01-01&quot;)&#x60;
+    );
+  }
+
+  let year &#x3D; startDate.getFullYear();
+
+  // Ensure we&#x27;re looking at an even year
+  if (year % 2 !&#x3D;&#x3D; 0) year++;
+
+  let electionDate &#x3D; getGeneralElectionDate(year);
+
+  // If this year&#x27;s election has passed, get next even year
+  if (electionDate &amp;lt; startDate) {
+    year +&#x3D; 2;
+    electionDate &#x3D; getGeneralElectionDate(year);
+  }
+
+  return electionDate;
+}
+
+/**
+ * Determine if it&#x27;s a presidential election year
+ * @param {number} year - Year to check
+ * @returns {boolean}
+ * @example
+ * isPresidentialElectionYear(2024) // true
+ * isPresidentialElectionYear(2026) // false
+ */
+export function isPresidentialElectionYear(year) {
+  // Type validation
+  if (typeof year !&#x3D;&#x3D; &#x27;number&#x27;) {
+    throw new Error(
+      &#x60;Expected number, got ${typeof year}. Try: isPresidentialElectionYear(2024)&#x60;
+    );
+  }
+
+  // Value validation
+  if (isNaN(year)) {
+    throw new Error(
+      &#x60;Year cannot be NaN. Try: isPresidentialElectionYear(2024)&#x60;
+    );
+  }
+
+  if (!isFinite(year)) {
+    throw new Error(
+      &#x60;Year must be finite, got ${year}. Try: isPresidentialElectionYear(2024)&#x60;
+    );
+  }
+
+  if (!Number.isInteger(year)) {
+    throw new Error(
+      &#x60;Year must be whole number, got ${year}. Try: isPresidentialElectionYear(2024)&#x60;
+    );
+  }
+
+  // Range validation
+  if (year &amp;lt; 1792) {
+    throw new Error(
+      &#x60;Presidential elections started in 1792, got ${year}. Try: isPresidentialElectionYear(1792)&#x60;
+    );
+  }
+
+  if (year &gt; 9999) {
+    throw new Error(
+      &#x60;Year ${year} too far ahead. Maximum year: 9999. Try: isPresidentialElectionYear(2024)&#x60;
+    );
+  }
+
+  return year % 4 &#x3D;&#x3D;&#x3D; 0 &amp;amp;&amp;amp; year &gt;&#x3D; 1792; // First presidential election was 1792
+}
+
+/**
+ * Determine if it&#x27;s a midterm election year
+ * @param {number} year - Year to check
+ * @returns {boolean}
+ * @example
+ * isMidtermElectionYear(2026) // true
+ * isMidtermElectionYear(2024) // false
+ */
+export function isMidtermElectionYear(year) {
+  // Type validation
+  if (typeof year !&#x3D;&#x3D; &#x27;number&#x27;) {
+    throw new Error(
+      &#x60;Expected number, got ${typeof year}. Try: isMidtermElectionYear(2026)&#x60;
+    );
+  }
+
+  // Value validation
+  if (isNaN(year)) {
+    throw new Error(&#x60;Year cannot be NaN. Try: isMidtermElectionYear(2026)&#x60;);
+  }
+
+  if (!isFinite(year)) {
+    throw new Error(
+      &#x60;Year must be finite, got ${year}. Try: isMidtermElectionYear(2026)&#x60;
+    );
+  }
+
+  if (!Number.isInteger(year)) {
+    throw new Error(
+      &#x60;Year must be whole number, got ${year}. Try: isMidtermElectionYear(2026)&#x60;
+    );
+  }
+
+  // Range validation
+  if (year &amp;lt; 1794) {
+    throw new Error(
+      &#x60;Midterm elections started in 1794, got ${year}. Try: isMidtermElectionYear(1794)&#x60;
+    );
+  }
+
+  if (year &gt; 9999) {
+    throw new Error(
+      &#x60;Year ${year} too far ahead. Maximum year: 9999. Try: isMidtermElectionYear(2026)&#x60;
+    );
+  }
+
+  return year % 4 &#x3D;&#x3D;&#x3D; 2 &amp;amp;&amp;amp; year &gt;&#x3D; 1794;
+}
+
+/**
+ * Get primary election date for a state (if known)
+ * @param {string} stateAbbr - Two-letter state abbreviation
+ * @param {number} year - Election year
+ * @param {string} [party] - Party primary (&#x27;D&#x27;, &#x27;R&#x27;, or &#x27;both&#x27;)
+ * @returns {Date|null} - Primary date if known, null otherwise
+ * @example
+ * getPrimaryDate(&quot;IA&quot;, 2024) // Returns Iowa caucus date
+ * getPrimaryDate(&quot;CA&quot;, 2024) // Returns California primary date
+ */
+export function getPrimaryDate(stateAbbr, year, party &#x3D; &#x27;both&#x27;) {
+  // State abbreviation validation
+  if (typeof stateAbbr !&#x3D;&#x3D; &#x27;string&#x27;) {
+    throw new Error(
+      &#x60;Expected string for state, got ${typeof stateAbbr}. Try: getPrimaryDate(&quot;IA&quot;, 2024)&#x60;
+    );
+  }
+
+  if (!stateAbbr || stateAbbr.trim().length &#x3D;&#x3D;&#x3D; 0) {
+    throw new Error(
+      &#x60;State abbreviation required. Try: getPrimaryDate(&quot;IA&quot;, 2024)&#x60;
+    );
+  }
+
+  const cleanAbbr &#x3D; stateAbbr.trim().toUpperCase();
+
+  if (cleanAbbr.length !&#x3D;&#x3D; 2) {
+    throw new Error(
+      &#x60;State abbreviation must be 2 letters, got &quot;${stateAbbr}&quot;. Try: getPrimaryDate(&quot;IA&quot;, 2024)&#x60;
+    );
+  }
+
+  // Year validation
+  if (typeof year !&#x3D;&#x3D; &#x27;number&#x27;) {
+    throw new Error(
+      &#x60;Expected number for year, got ${typeof year}. Try: getPrimaryDate(&quot;IA&quot;, 2024)&#x60;
+    );
+  }
+
+  if (isNaN(year) || !isFinite(year) || !Number.isInteger(year)) {
+    throw new Error(
+      &#x60;Year must be valid integer, got ${year}. Try: getPrimaryDate(&quot;IA&quot;, 2024)&#x60;
+    );
+  }
+
+  if (year &amp;lt; 1845 || year &gt; 9999) {
+    throw new Error(
+      &#x60;Year ${year} out of range (1845-9999). Try: getPrimaryDate(&quot;IA&quot;, 2024)&#x60;
+    );
+  }
+
+  // Party validation
+  if (typeof party !&#x3D;&#x3D; &#x27;string&#x27;) {
+    throw new Error(
+      &#x60;Expected string for party, got ${typeof party}. Try: getPrimaryDate(&quot;IA&quot;, 2024, &quot;D&quot;)&#x60;
+    );
+  }
+
+  const validParties &#x3D; [&#x27;D&#x27;, &#x27;R&#x27;, &#x27;both&#x27;];
+  if (!validParties.includes(party)) {
+    throw new Error(
+      &#x60;Party must be &quot;D&quot;, &quot;R&quot;, or &quot;both&quot;, got &quot;${party}&quot;. Try: getPrimaryDate(&quot;IA&quot;, 2024, &quot;D&quot;)&#x60;
+    );
+  }
+
+  // Check known hard-coded dates first
+  if (KNOWN_PRIMARY_DATES[year]?.[cleanAbbr]) {
+    return new Date(KNOWN_PRIMARY_DATES[year][cleanAbbr]);
+  }
+
+  // For states that follow patterns, we could add logic here
+  // For now, return null for unknown dates
+  return null;
+}
+
+/**
+ * Get all known election dates for a year
+ * @param {number} year - Election year
+ * @returns {object} - Object with election types and dates
+ * @example
+ * getElectionDatesForYear(2024)
+ * // Returns: { general: Date, primaries: { &quot;IA&quot;: Date, &quot;NH&quot;: Date, ... } }
+ */
+export function getElectionDatesForYear(year) {
+  // Type validation
+  if (typeof year !&#x3D;&#x3D; &#x27;number&#x27;) {
+    throw new Error(
+      &#x60;Expected number, got ${typeof year}. Try: getElectionDatesForYear(2024)&#x60;
+    );
+  }
+
+  // Value validation
+  if (isNaN(year)) {
+    throw new Error(&#x60;Year cannot be NaN. Try: getElectionDatesForYear(2024)&#x60;);
+  }
+
+  if (!isFinite(year)) {
+    throw new Error(
+      &#x60;Year must be finite, got ${year}. Try: getElectionDatesForYear(2024)&#x60;
+    );
+  }
+
+  if (!Number.isInteger(year)) {
+    throw new Error(
+      &#x60;Year must be whole number, got ${year}. Try: getElectionDatesForYear(2024)&#x60;
+    );
+  }
+
+  // Range validation
+  if (year &amp;lt; 1845) {
+    throw new Error(
+      &#x60;Year ${year} too early. US elections standardized in 1845. Try: getElectionDatesForYear(1845)&#x60;
+    );
+  }
+
+  if (year &gt; 9999) {
+    throw new Error(
+      &#x60;Year ${year} too far ahead. Maximum year: 9999. Try: getElectionDatesForYear(2024)&#x60;
+    );
+  }
+
+  const result &#x3D; {
+    general: getGeneralElectionDate(year),
+    primaries: {},
+    isPresidential: isPresidentialElectionYear(year),
+    isMidterm: isMidtermElectionYear(year),
+  };
+
+  // Add known primaries
+  if (KNOWN_PRIMARY_DATES[year]) {
+    for (const [state, dateStr] of Object.entries(KNOWN_PRIMARY_DATES[year])) {
+      result.primaries[state] &#x3D; new Date(dateStr);
+    }
+  }
+
+  return result;
+}
+
+/**
+ * Calculate days until next election
+ * @param {Date|string} [fromDate] - Starting date (defaults to today)
+ * @returns {number} - Days until next election
+ * @example
+ * getDaysUntilElection() // 127 (days until next election)
+ */
+export function getDaysUntilElection(fromDate &#x3D; new Date()) {
+  let startDate;
+
+  // Input validation
+  if (fromDate &#x3D;&#x3D; null) {
+    throw new Error(&#x60;Date required. Try: getDaysUntilElection(&quot;2024-01-01&quot;)&#x60;);
+  }
+
+  if (typeof fromDate &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) {
+    startDate &#x3D; new Date(fromDate);
+    if (isNaN(startDate.getTime())) {
+      throw new Error(
+        &#x60;Invalid date &quot;${fromDate}&quot;. Try: getDaysUntilElection(&quot;2024-01-01&quot;)&#x60;
+      );
+    }
+  } else if (fromDate instanceof Date) {
+    if (isNaN(fromDate.getTime())) {
+      throw new Error(
+        &#x60;Invalid Date object. Try: getDaysUntilElection(&quot;2024-01-01&quot;)&#x60;
+      );
+    }
+    startDate &#x3D; fromDate;
+  } else {
+    throw new Error(
+      &#x60;Expected string or Date, got ${typeof fromDate}. Try: getDaysUntilElection(&quot;2024-01-01&quot;)&#x60;
+    );
+  }
+
+  const nextElection &#x3D; getNextElectionDate(startDate);
+
+  const diffTime &#x3D; nextElection.getTime() - startDate.getTime();
+  return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+}
+
+/**
+ * Format election date for display
+ * @param {Date} date - Election date
+ * @param {string} [format] - &#x27;long&#x27;, &#x27;short&#x27;, or &#x27;iso&#x27;
+ * @returns {string} - Formatted date
+ * @example
+ * formatElectionDate(getGeneralElectionDate(2024), &#x27;long&#x27;)
+ * // &quot;Tuesday, November 5, 2024&quot;
+ */
+export function formatElectionDate(date, format &#x3D; &#x27;long&#x27;) {
+  // Date validation
+  if (date &#x3D;&#x3D; null) {
+    throw new Error(&#x60;Date required. Try: formatElectionDate(new Date())&#x60;);
+  }
+
+  if (!(date instanceof Date)) {
+    throw new Error(
+      &#x60;Expected Date object, got ${typeof date}. Try: formatElectionDate(new Date())&#x60;
+    );
+  }
+
+  if (isNaN(date.getTime())) {
+    throw new Error(&#x60;Invalid Date object. Try: formatElectionDate(new Date())&#x60;);
+  }
+
+  // Format validation
+  if (typeof format !&#x3D;&#x3D; &#x27;string&#x27;) {
+    throw new Error(
+      &#x60;Expected string for format, got ${typeof format}. Try: formatElectionDate(date, &quot;long&quot;)&#x60;
+    );
+  }
+
+  const validFormats &#x3D; [&#x27;long&#x27;, &#x27;short&#x27;, &#x27;iso&#x27;];
+  if (!validFormats.includes(format)) {
+    throw new Error(
+      &#x60;Format must be &quot;long&quot;, &quot;short&quot;, or &quot;iso&quot;, got &quot;${format}&quot;. Try: formatElectionDate(date, &quot;long&quot;)&#x60;
+    );
+  }
+
+  switch (format) {
+    case &#x27;short&#x27;:
+      return date.toLocaleDateString(&#x27;en-US&#x27;);
+    case &#x27;iso&#x27;:
+      return date.toISOString().split(&#x27;T&#x27;)[0];
+    case &#x27;long&#x27;:
+    default:
+      return date.toLocaleDateString(&#x27;en-US&#x27;, {
+        weekday: &#x27;long&#x27;,
+        year: &#x27;numeric&#x27;,
+        month: &#x27;long&#x27;,
+        day: &#x27;numeric&#x27;,
+      });
+  }
+}
+</code></pre>
+          </article>
+        </div>
+      </div>
+      <nav id="jsdoc-toc-nav" role="navigation"></nav>
+    </div>
+  </div>
+  <footer id="jsdoc-footer" class="jsdoc-footer">
+    <div id="jsdoc-footer-container">
+      <p>
+        Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc</a> 3.6.11 on December 18, 2026.
+      </p>
+    </div>
+  </footer>
+  <script src="scripts/jquery.min.js"></script>
+  <script src="scripts/tree.jquery.js"></script>
+  <script src="scripts/prettify.js"></script>
+  <script src="scripts/jsdoc-toc.js"></script>
+  <script src="scripts/linenumber.js"></script>
+  <script src="scripts/scrollanchor.js"></script>
+</body>
+
+</html>

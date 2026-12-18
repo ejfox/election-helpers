@@ -1,0 +1,394 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta name="generator" content="JSDoc 3.6.11">
+  <meta charset="utf-8">
+  <title>election-helpers 0.4.0 &raquo; Source: src/geo-units.js</title>
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Karla:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Noto+Serif:400,400i,700,700i" type="text/css">
+  <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Inconsolata:500" type="text/css">
+  <link href="css/baseline.css" rel="stylesheet">
+</head>
+
+<body onload="prettyPrint()">
+  <nav id="jsdoc-navbar" role="navigation" class="jsdoc-navbar">
+    <div id="jsdoc-navbar-container">
+      <div id="jsdoc-navbar-content">
+        <a href="index.html" class="jsdoc-navbar-package-name">election-helpers 0.<wbr>4.<wbr>0</a>
+      </div>
+    </div>
+  </nav>
+  <div id="jsdoc-body-container">
+    <div id="jsdoc-content">
+      <div id="jsdoc-content-container">
+        <div id="jsdoc-banner" role="banner">
+        </div>
+        <div id="jsdoc-main" role="main">
+          <header class="page-header">
+            <h1>Source: src/geo-units.js</h1>
+          </header>
+          <article>
+            <pre class="prettyprint linenums"><code>/**
+ * geo-units.js — Canonical political geo-unit ID system.
+ *
+ * ONE source of truth for how a US political geography is identified as a string,
+ * so results, boundaries, and app code all agree. Canonical formats:
+ *
+ *   - state    : &#x60;SS&#x60;      2-digit state FIPS                       e.g. &#x27;06&#x27;    (California)
+ *   - county   : &#x60;SSCCC&#x60;   state FIPS + 3-digit county FIPS         e.g. &#x27;06075&#x27; (San Francisco)
+ *   - district : &#x60;SSDD&#x60;    state FIPS + 2-digit congressional dist. e.g. &#x27;0653&#x27;  (CA-53)
+ *                          at-large districts use &#x60;00&#x60;              e.g. &#x27;0200&#x27;  (Alaska), &#x27;1000&#x27; (Delaware)
+ *
+ * The tricky part this module exists to solve: some ingested data encodes a
+ * congressional district as &#x60;leftpad(str(stateFipsInt) + str(districtInt), 4)&#x60;
+ * with NEITHER part zero-padded — so Alabama-01 becomes &#x60;0011&#x60;, Delaware
+ * at-large becomes &#x60;0100&#x60;, Texas-30 becomes &#x60;4830&#x60;. That form is ambiguous to
+ * parse on its own (&#x60;0101&#x60; could be AL-01 or DE-01), so &#x60;normalizeGeoUnitId&#x60;
+ * takes an authoritative &#x60;state&#x60; hint (in this data, recoverable from the
+ * candidate ID prefix) and rewrites it to the canonical &#x60;SSDD&#x60; form. The
+ * transform is idempotent: feeding it an already-canonical id returns it
+ * unchanged.
+ *
+ * i18n seam: this is the *US* id scheme (state/county/district keyed on FIPS).
+ * Non-US jurisdictions should get a parallel scheme + module rather than
+ * overloading these length-based rules — see geographic.js for the matching note.
+ */
+
+import {
+  stateAbbrToFips,
+  stateNameToFips,
+  stateNameHash,
+} from &#x27;./geographic.js&#x27;;
+
+/** Canonical geo-unit type names. */
+export const GEO_UNIT_TYPE &#x3D; {
+  STATE: &#x27;state&#x27;,
+  COUNTY: &#x27;county&#x27;,
+  DISTRICT: &#x27;district&#x27;,
+};
+
+/**
+ * County FIPS codes that have been retired/renamed, mapped to their current
+ * equivalent. Extend as needed — these are the common ones that appear in
+ * historical (1990s–2010s) election data.
+ */
+export const RETIRED_COUNTY_FIPS &#x3D; {
+  &#x27;02270&#x27;: &#x27;02158&#x27;, // Wade Hampton Census Area, AK → Kusilvak Census Area (2015)
+  46113: &#x27;46102&#x27;, // Shannon County, SD → Oglala Lakota County (2015)
+  51515: &#x27;51019&#x27;, // Bedford (independent city), VA → merged into Bedford County (2013)
+  51560: &#x27;51005&#x27;, // Clifton Forge (independent city), VA → merged into Alleghany County (2001)
+  51780: &#x27;51083&#x27;, // South Boston (independent city), VA → merged into Halifax County (1995)
+};
+
+/**
+ * Normalize any reasonable state reference to a 2-digit FIPS string.
+ * Accepts a FIPS number/string, a 2-letter abbreviation, or a full state name.
+ * @param {string|number} state
+ * @returns {string|undefined} 2-digit state FIPS, or undefined if unrecognized.
+ * @example
+ * normalizeStateFips(6)      // &#x27;06&#x27;
+ * normalizeStateFips(&#x27;48&#x27;)   // &#x27;48&#x27;
+ * normalizeStateFips(&#x27;CA&#x27;)   // &#x27;06&#x27;
+ * normalizeStateFips(&#x27;Texas&#x27;)// &#x27;48&#x27;
+ */
+export function normalizeStateFips(state) {
+  if (state &#x3D;&#x3D; null) return undefined;
+  if (typeof state &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
+    if (!Number.isFinite(state) || state &amp;lt; 0) return undefined;
+    return String(state).padStart(2, &#x27;0&#x27;);
+  }
+  const s &#x3D; String(state).trim();
+  if (s &#x3D;&#x3D;&#x3D; &#x27;&#x27;) return undefined;
+  if (/^\d+$/.test(s)) {
+    const padded &#x3D; s.padStart(2, &#x27;0&#x27;);
+    return padded.length &#x3D;&#x3D;&#x3D; 2 ? padded : undefined;
+  }
+  if (s.length &#x3D;&#x3D;&#x3D; 2) {
+    const fromAbbr &#x3D; stateAbbrToFips(s.toUpperCase());
+    if (fromAbbr) return fromAbbr;
+  }
+  const fromName &#x3D; stateNameToFips(s);
+  if (fromName) return fromName;
+  return undefined;
+}
+
+/**
+ * Infer the geo-unit type of a canonical id from its length.
+ * (Unifies the older &#x60;boundaryIdToFeatureType&#x60; helper.)
+ * @param {string|number} id
+ * @returns {&#x27;state&#x27;|&#x27;county&#x27;|&#x27;district&#x27;|null}
+ * @example
+ * geoUnitType(&#x27;06&#x27;)    // &#x27;state&#x27;
+ * geoUnitType(&#x27;0653&#x27;)  // &#x27;district&#x27;
+ * geoUnitType(&#x27;06075&#x27;) // &#x27;county&#x27;
+ */
+export function geoUnitType(id) {
+  if (id &#x3D;&#x3D; null) return null;
+  const s &#x3D; String(id).trim();
+  if (s.length &#x3D;&#x3D;&#x3D; 2) return GEO_UNIT_TYPE.STATE;
+  if (s.length &#x3D;&#x3D;&#x3D; 4) return GEO_UNIT_TYPE.DISTRICT;
+  if (s.length &#x3D;&#x3D;&#x3D; 5) return GEO_UNIT_TYPE.COUNTY;
+  return null;
+}
+
+/**
+ * The 2-digit state FIPS for any canonical geo-unit id — a state (&#x27;06&#x27;),
+ * county (&#x27;06075&#x27;), or district (&#x27;0653&#x27;) all resolve to state &#x27;06&#x27;.
+ * Centralizes the &#x60;String(id).slice(0, 2)&#x60; that tends to get scattered across
+ * app code. Null-safe.
+ * @param {string|number} id - A canonical geo-unit id.
+ * @returns {string|null} 2-digit state FIPS, or null if the id isn&#x27;t recognizable.
+ * @example
+ * stateFipsOf(&#x27;48&#x27;)    // &#x27;48&#x27;
+ * stateFipsOf(&#x27;48201&#x27;) // &#x27;48&#x27;
+ * stateFipsOf(&#x27;4830&#x27;)  // &#x27;48&#x27;
+ * stateFipsOf(null)    // null
+ */
+export function stateFipsOf(id) {
+  const parsed &#x3D; parseGeoUnitId(id);
+  return parsed ? parsed.stateFips : null;
+}
+
+/**
+ * Whether a canonical geo-unit id is a state (&#x60;SS&#x60;).
+ * @param {string|number} id
+ * @returns {boolean}
+ * @example isStateId(&#x27;06&#x27;) // true
+ */
+export function isStateId(id) {
+  return geoUnitType(id) &#x3D;&#x3D;&#x3D; GEO_UNIT_TYPE.STATE;
+}
+
+/**
+ * Whether a canonical geo-unit id is a county (&#x60;SSCCC&#x60;).
+ * @param {string|number} id
+ * @returns {boolean}
+ * @example isCountyId(&#x27;06075&#x27;) // true
+ */
+export function isCountyId(id) {
+  return geoUnitType(id) &#x3D;&#x3D;&#x3D; GEO_UNIT_TYPE.COUNTY;
+}
+
+/**
+ * Whether a canonical geo-unit id is a congressional district (&#x60;SSDD&#x60;).
+ * @param {string|number} id
+ * @returns {boolean}
+ * @example isDistrictId(&#x27;0653&#x27;) // true
+ */
+export function isDistrictId(id) {
+  return geoUnitType(id) &#x3D;&#x3D;&#x3D; GEO_UNIT_TYPE.DISTRICT;
+}
+
+/**
+ * Build a canonical state id (&#x60;SS&#x60;).
+ * @param {string|number} state - FIPS, abbreviation, or name.
+ * @returns {string|undefined}
+ * @example buildStateId(&#x27;NY&#x27;) // &#x27;36&#x27;
+ */
+export function buildStateId(state) {
+  return normalizeStateFips(state);
+}
+
+/**
+ * Build a canonical county id (&#x60;SSCCC&#x60;) from a state and a county FIPS part.
+ * @param {string|number} state - FIPS, abbreviation, or name.
+ * @param {string|number} county - County FIPS (the 3-digit part, or a value that pads to 3).
+ * @returns {string|undefined}
+ * @example
+ * buildCountyId(&#x27;CA&#x27;, &#x27;75&#x27;) // &#x27;06075&#x27;
+ * buildCountyId(6, 1)       // &#x27;06001&#x27;
+ */
+export function buildCountyId(state, county) {
+  const sf &#x3D; normalizeStateFips(state);
+  if (!sf || county &#x3D;&#x3D; null) return undefined;
+  const c &#x3D; String(county).trim();
+  if (!/^\d+$/.test(c)) return undefined;
+  const cc &#x3D; c.padStart(3, &#x27;0&#x27;);
+  if (cc.length !&#x3D;&#x3D; 3) return undefined;
+  return sf + cc;
+}
+
+/**
+ * Build a canonical congressional-district id (&#x60;SSDD&#x60;).
+ * At-large districts (district 0, &#x27;AL&#x27;, &#x27;at-large&#x27;, or empty) become &#x60;00&#x60;.
+ * @param {string|number} state - FIPS, abbreviation, or name.
+ * @param {string|number} district - District number (0 / &#x27;AL&#x27; &#x3D; at-large).
+ * @returns {string|undefined}
+ * @example
+ * buildDistrictId(&#x27;AL&#x27;, 1)   // &#x27;0101&#x27;
+ * buildDistrictId(&#x27;CA&#x27;, 53)  // &#x27;0653&#x27;
+ * buildDistrictId(&#x27;AK&#x27;, &#x27;AL&#x27;)// &#x27;0200&#x27;  (at-large)
+ */
+export function buildDistrictId(state, district) {
+  const sf &#x3D; normalizeStateFips(state);
+  if (!sf) return undefined;
+  let d &#x3D; district;
+  if (typeof d &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) d &#x3D; d.trim();
+  if (d &#x3D;&#x3D; null || d &#x3D;&#x3D;&#x3D; &#x27;&#x27; || /^(al|at-large|atlarge)$/i.test(String(d)))
+    d &#x3D; 0;
+  const dn &#x3D; Number(d);
+  if (!Number.isFinite(dn) || dn &amp;lt; 0 || dn &gt; 99) return undefined;
+  return sf + String(dn).padStart(2, &#x27;0&#x27;);
+}
+
+/**
+ * Parse a canonical geo-unit id into its parts.
+ * @param {string|number} id
+ * @returns {{type:string, stateFips:string, county?:string, countyFips?:string, district?:number, atLarge?:boolean}|null}
+ * @example
+ * parseGeoUnitId(&#x27;06075&#x27;) // { type:&#x27;county&#x27;, stateFips:&#x27;06&#x27;, county:&#x27;075&#x27;, countyFips:&#x27;06075&#x27; }
+ * parseGeoUnitId(&#x27;0200&#x27;)  // { type:&#x27;district&#x27;, stateFips:&#x27;02&#x27;, district:0, atLarge:true }
+ */
+export function parseGeoUnitId(id) {
+  const type &#x3D; geoUnitType(id);
+  if (!type) return null;
+  const s &#x3D; String(id).trim();
+  if (type &#x3D;&#x3D;&#x3D; GEO_UNIT_TYPE.STATE) {
+    return { type, stateFips: s };
+  }
+  if (type &#x3D;&#x3D;&#x3D; GEO_UNIT_TYPE.COUNTY) {
+    return {
+      type,
+      stateFips: s.slice(0, 2),
+      county: s.slice(2),
+      countyFips: s,
+    };
+  }
+  // district
+  const district &#x3D; parseInt(s.slice(2), 10);
+  return {
+    type,
+    stateFips: s.slice(0, 2),
+    district: Number.isFinite(district) ? district : null,
+    atLarge: district &#x3D;&#x3D;&#x3D; 0,
+  };
+}
+
+/**
+ * Normalize any geo-unit id to its canonical form.
+ *
+ * The workhorse. Handles:
+ *   - counties: strips non-digits, pads to &#x60;SSCCC&#x60;, remaps retired FIPS.
+ *   - states:   pads / resolves to &#x60;SS&#x60;.
+ *   - districts: rewrites the ambiguous &#x60;leftpad(stateInt+districtInt,4)&#x60; scheme
+ *                to canonical &#x60;SSDD&#x60; using the &#x60;state&#x60; hint. Idempotent on
+ *                already-canonical ids.
+ *
+ * @param {string|number} id - The (possibly malformed) id.
+ * @param {object} [options]
+ * @param {&#x27;state&#x27;|&#x27;county&#x27;|&#x27;district&#x27;} [options.type] - Force a type (else inferred by length).
+ * @param {string|number} [options.state] - Authoritative state (FIPS/abbr/name).
+ *        REQUIRED to disambiguate district ids; also used for states/counties if given.
+ * @returns {string|undefined} Canonical id, or undefined if it can&#x27;t be resolved.
+ * @example
+ * normalizeGeoUnitId(&#x27;0011&#x27;, { state: 1,  type: &#x27;district&#x27; })  // &#x27;0101&#x27; (AL-01)
+ * normalizeGeoUnitId(&#x27;0100&#x27;, { state: 10, type: &#x27;district&#x27; })  // &#x27;1000&#x27; (DE at-large)
+ * normalizeGeoUnitId(&#x27;4830&#x27;, { state: 48, type: &#x27;district&#x27; })  // &#x27;4830&#x27; (TX-30, already canonical)
+ * normalizeGeoUnitId(&#x27;1001&#x27;, { type: &#x27;county&#x27; })               // &#x27;01001&#x27;
+ * normalizeGeoUnitId(&#x27;51515&#x27;,{ type: &#x27;county&#x27; })               // &#x27;51019&#x27; (retired → current)
+ */
+export function normalizeGeoUnitId(id, options &#x3D; {}) {
+  if (id &#x3D;&#x3D; null) return undefined;
+  const s &#x3D; String(id).trim();
+  if (s &#x3D;&#x3D;&#x3D; &#x27;&#x27;) return undefined;
+  const { state } &#x3D; options;
+  const type &#x3D; options.type || geoUnitType(s);
+
+  if (type &#x3D;&#x3D;&#x3D; GEO_UNIT_TYPE.COUNTY) {
+    const digits &#x3D; s.replace(/\D/g, &#x27;&#x27;);
+    if (!digits) return undefined;
+    const padded &#x3D; digits.padStart(5, &#x27;0&#x27;);
+    if (padded.length !&#x3D;&#x3D; 5) return undefined;
+    return RETIRED_COUNTY_FIPS[padded] || padded;
+  }
+
+  if (type &#x3D;&#x3D;&#x3D; GEO_UNIT_TYPE.STATE) {
+    return state !&#x3D; null ? normalizeStateFips(state) : normalizeStateFips(s);
+  }
+
+  if (type &#x3D;&#x3D;&#x3D; GEO_UNIT_TYPE.DISTRICT) {
+    // Resolve the authoritative state. Without a hint we can only trust an
+    // already-canonical 4-digit id&#x27;s leading 2 chars.
+    const sf &#x3D;
+      state !&#x3D; null
+        ? normalizeStateFips(state)
+        : /^\d{4}$/.test(s)
+          ? s.slice(0, 2)
+          : undefined;
+    if (!sf) return undefined;
+    const stateInt &#x3D; String(parseInt(sf, 10));
+
+    // Strip non-digits + leading zeros, then peel off the state prefix to
+    // recover the district number. This is idempotent for canonical ids.
+    const raw &#x3D; s.replace(/\D/g, &#x27;&#x27;).replace(/^0+/, &#x27;&#x27;) || &#x27;0&#x27;;
+    let districtStr;
+    if (raw.startsWith(stateInt)) {
+      districtStr &#x3D; raw.slice(stateInt.length);
+    } else if (/^\d{4}$/.test(s)) {
+      // Fallback: treat as already-canonical SSDD.
+      districtStr &#x3D; s.slice(2);
+    } else {
+      districtStr &#x3D; raw;
+    }
+    const dn &#x3D; parseInt(districtStr, 10);
+    return sf + String(Number.isFinite(dn) ? dn : 0).padStart(2, &#x27;0&#x27;);
+  }
+
+  return undefined;
+}
+
+/**
+ * Whether an id is already in canonical form (i.e. normalizing it is a no-op).
+ * For districts, pass the &#x60;state&#x60; hint used for normalization.
+ * @param {string|number} id
+ * @param {object} [options] - Same options as {@link normalizeGeoUnitId}.
+ * @returns {boolean}
+ */
+export function isCanonicalGeoUnitId(id, options &#x3D; {}) {
+  if (id &#x3D;&#x3D; null) return false;
+  const s &#x3D; String(id).trim();
+  return normalizeGeoUnitId(s, options) &#x3D;&#x3D;&#x3D; s;
+}
+
+/**
+ * Human-readable label for a canonical geo-unit id (best-effort).
+ * @param {string|number} id - A canonical geo-unit id.
+ * @returns {string|undefined} A label like &#x27;California District 53&#x27;, or undefined.
+ */
+export function geoUnitLabel(id) {
+  const parsed &#x3D; parseGeoUnitId(id);
+  if (!parsed) return undefined;
+  const stateName &#x3D; stateNameHash[parsed.stateFips];
+  if (parsed.type &#x3D;&#x3D;&#x3D; GEO_UNIT_TYPE.STATE)
+    return stateName || &#x60;State ${parsed.stateFips}&#x60;;
+  if (parsed.type &#x3D;&#x3D;&#x3D; GEO_UNIT_TYPE.COUNTY) {
+    return &#x60;${stateName || parsed.stateFips} county ${parsed.county}&#x60;;
+  }
+  // district
+  const label &#x3D; parsed.atLarge ? &#x27;At-Large&#x27; : &#x60;District ${parsed.district}&#x60;;
+  return &#x60;${stateName || parsed.stateFips} ${label}&#x60;;
+}
+</code></pre>
+          </article>
+        </div>
+      </div>
+      <nav id="jsdoc-toc-nav" role="navigation"></nav>
+    </div>
+  </div>
+  <footer id="jsdoc-footer" class="jsdoc-footer">
+    <div id="jsdoc-footer-container">
+      <p>
+        Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc</a> 3.6.11 on December 18, 2026.
+      </p>
+    </div>
+  </footer>
+  <script src="scripts/jquery.min.js"></script>
+  <script src="scripts/tree.jquery.js"></script>
+  <script src="scripts/prettify.js"></script>
+  <script src="scripts/jsdoc-toc.js"></script>
+  <script src="scripts/linenumber.js"></script>
+  <script src="scripts/scrollanchor.js"></script>
+</body>
+
+</html>
