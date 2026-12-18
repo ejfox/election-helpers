@@ -22,7 +22,7 @@
     "format": "prettier --write \"**/*.{js,json,md}\"",
     "format:check": "prettier --check \"**/*.{js,json,md}\"",
     "check": "npm run format:check && npm run lint && npm test",
-    "docs": "npx jsdoc index.js -c ./jsdoc.config.json -d ./docs --verbose;npm run markdown",
+    "docs": "npx jsdoc index.js src -c ./jsdoc.config.json -d ./docs --lenient;npm run markdown",
     "serve": "npx http-serve docs",
     "watch": "watch 'npm run docs' .",
     "markdown": "npx jsdoc-to-markdown index.js > docs.md",

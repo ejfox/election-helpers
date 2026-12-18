@@ -1,6 +1,5 @@
 /**
- * @module names
- *
+ * @file
  * Display names for candidates and county-equivalents, as results sources ship them.
  *
  * Candidate names arrive three ways: all caps with the suffix in the middle

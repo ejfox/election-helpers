@@ -4,7 +4,7 @@
 <head>
   <meta name="generator" content="JSDoc 3.6.11">
   <meta charset="utf-8">
-  <title>election-helpers 0.0.8 &raquo; Source: index.js</title>
+  <title>election-helpers 0.4.0 &raquo; Source: index.js</title>
   <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Karla:400,400i,700,700i" type="text/css">
   <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Noto+Serif:400,400i,700,700i" type="text/css">
   <link rel="stylesheet" href="https://brick.a.ssl.fastly.net/Inconsolata:500" type="text/css">
@@ -15,7 +15,7 @@
   <nav id="jsdoc-navbar" role="navigation" class="jsdoc-navbar">
     <div id="jsdoc-navbar-container">
       <div id="jsdoc-navbar-content">
-        <a href="index.html" class="jsdoc-navbar-package-name">election-helpers 0.<wbr>0.<wbr>8</a>
+        <a href="index.html" class="jsdoc-navbar-package-name">election-helpers 0.<wbr>4.<wbr>0</a>
       </div>
     </div>
   </nav>
@@ -29,362 +29,145 @@
             <h1>Source: index.js</h1>
           </header>
           <article>
-            <pre class="prettyprint linenums"><code>/**
- * @param {string} stateAbbr
- * @returns {string} - The fips code for the state
- * @example
- * getStateFipsFromStateAbbr(&#x27;CA&#x27;)
- * // &#x3D;&gt; &#x27;06&#x27;
- * getStateFipsFromStateAbbr(&#x27;NY&#x27;)
- * // &#x3D;&gt; &#x27;36&#x27;
- */
-export function getStateFipsFromStateAbbr(stateAbbr) {
-  if (!stateAbbr || typeof stateAbbr !&#x3D;&#x3D; &quot;string&quot;) {
-    console.error(&quot;Invalid state abbreviation provided:&quot;, {
-      value: stateAbbr,
-      type: typeof stateAbbr,
-      expected: &#x27;two-letter state code string (e.g., &quot;NY&quot;)&#x27;,
-      hint: &quot;Make sure you&#x27;re passing a valid state abbreviation string&quot;,
-    });
-    return undefined;
-  }
-  const cleanAbbr &#x3D; stateAbbr.trim().toUpperCase();
-  if (cleanAbbr.length !&#x3D;&#x3D; 2) {
-    console.error(&quot;State abbreviation must be exactly 2 characters:&quot;, {
-      value: stateAbbr,
-      cleanedValue: cleanAbbr,
-      length: cleanAbbr.length,
-      expected: 2,
-      hint: &#x27;State codes should be exactly two letters, like &quot;NY&quot; or &quot;CA&quot;&#x27;,
-    });
-    return undefined;
-  }
-  const focusStateName &#x3D; stateAbbrHash[cleanAbbr];
-  const focusStateFips &#x3D; stateNameToFips(focusStateName);
-  if (!focusStateFips) {
-    console.error(&quot;Could not convert state abbreviation to FIPS:&quot;, {
-      input: stateAbbr,
-      cleaned: cleanAbbr,
-      stateName: focusStateName,
-      validCodes: Object.keys(stateAbbrHash).join(&quot;, &quot;),
-      hint: &quot;Check if the state abbreviation is valid&quot;,
-    });
-  }
-  return focusStateFips;
-}
+            <pre class="prettyprint linenums"><code>// Re-export geographic functions
+export {
+  US_STATES,
+  getStateFipsFromStateAbbr,
+  stateNameHash,
+  stateAbbrHash,
+  stateAbbrToName,
+  getStateAbbrFromStateFips,
+  stateFipsToAbbr,
+  getStateCodeFromCountyFips,
+  stateFipsToName,
+  stateAbbrToFips,
+  stateNameToFips,
+  stateAbbrToIso,
+  isoToStateAbbr,
+  stateFipsToIso,
+  isoToStateFips,
+} from &#x27;./src/geographic.js&#x27;;
+
+// Re-export canonical geo-unit ID functions
+export {
+  GEO_UNIT_TYPE,
+  RETIRED_COUNTY_FIPS,
+  normalizeStateFips,
+  geoUnitType,
+  stateFipsOf,
+  isStateId,
+  isCountyId,
+  isDistrictId,
+  buildStateId,
+  buildCountyId,
+  buildDistrictId,
+  parseGeoUnitId,
+  normalizeGeoUnitId,
+  isCanonicalGeoUnitId,
+  geoUnitLabel,
+} from &#x27;./src/geo-units.js&#x27;;
+
+// Re-export election date functions
+export {
+  getGeneralElectionDate,
+  isGeneralElectionDay,
+  getNextElectionDate,
+  isPresidentialElectionYear,
+  isMidtermElectionYear,
+  getPrimaryDate,
+  getElectionDatesForYear,
+  getDaysUntilElection,
+  formatElectionDate,
+} from &#x27;./src/election-dates.js&#x27;;
+
+// Re-export party normalization functions
+export {
+  normalizeParty,
+  partyBucket,
+  getDefaultPartyMap,
+  isMajorParty,
+  isThirdParty,
+} from &#x27;./src/party-normalizer.js&#x27;;
+
+// Re-export seat apportionment functions
+export {
+  APPORTIONMENT_METHODS,
+  allocateSeats,
+  dHondt,
+  sainteLague,
+  huntingtonHill,
+} from &#x27;./src/apportionment.js&#x27;;
+
+// Re-export text-fit (name-width) functions
+export {
+  OSWALD_WIDTHS,
+  DEFAULT_CHARSET,
+  buildWidthTable,
+  measureWithTable,
+  measureOswald,
+  fitFontSize,
+  justifyLetterSpacing,
+  fitTextToWidth,
+} from &#x27;./src/text-fit.js&#x27;;
+
+// Re-export tallying (vote-mode aware candidate totals + margins)
+export {
+  isTotalMode,
+  tallyByCandidate,
+  tallyByUnit,
+  raceMargin,
+} from &#x27;./src/tally.js&#x27;;
+
+// Import normalize function for backward compatibility
+import { normalizeParty as _normalizeParty } from &#x27;./src/party-normalizer.js&#x27;;
 
 /**
- * @param {string} stateFips - The state fips code.
- * @returns {string} - The state name
- * @throws {Error} - If the state fips code is invalid.
+ * @deprecated Use normalizeParty() instead. This function is kept for backward compatibility.
+ * Legacy party normalizer that returns &#x27;rep&#x27;/&#x27;dem&#x27; format (lowercase words)
+ * @param {string} partyNameString - Raw party name
+ * @returns {string} - Legacy format party code (&#x27;rep&#x27;, &#x27;dem&#x27;, &#x27;ind&#x27;, etc.)
  * @example
- * stateNameHash[&#x27;01&#x27;]
- * // returns &#x27;Alabama&#x27;
- *
+ * const partyName &#x3D; partyNameNormalizer(&#x27;R&#x27;) // returns &#x27;rep&#x27;
+ * const partyName &#x3D; partyNameNormalizer(&#x27;REP&#x27;) // returns &#x27;rep&#x27;
+ * const partyName &#x3D; partyNameNormalizer(&#x27;Republican&#x27;) // returns &#x27;rep&#x27;
+ * const partyName &#x3D; partyNameNormalizer(&#x27;republican&#x27;) // returns &#x27;rep&#x27;
  */
-export const stateNameHash &#x3D; {
-  &quot;01&quot;: &quot;Alabama&quot;,
-  &quot;02&quot;: &quot;Alaska&quot;,
-  &quot;04&quot;: &quot;Arizona&quot;,
-  &quot;05&quot;: &quot;Arkansas&quot;,
-  &quot;06&quot;: &quot;California&quot;,
-  &quot;08&quot;: &quot;Colorado&quot;,
-  &quot;09&quot;: &quot;Connecticut&quot;,
-  10: &quot;Delaware&quot;,
-  11: &quot;District of Columbia&quot;,
-  12: &quot;Florida&quot;,
-  13: &quot;Georgia&quot;,
-  15: &quot;Hawaii&quot;,
-  16: &quot;Idaho&quot;,
-  17: &quot;Illinois&quot;,
-  18: &quot;Indiana&quot;,
-  19: &quot;Iowa&quot;,
-  20: &quot;Kansas&quot;,
-  21: &quot;Kentucky&quot;,
-  22: &quot;Louisiana&quot;,
-  23: &quot;Maine&quot;,
-  24: &quot;Maryland&quot;,
-  25: &quot;Massachusetts&quot;,
-  26: &quot;Michigan&quot;,
-  27: &quot;Minnesota&quot;,
-  28: &quot;Mississippi&quot;,
-  29: &quot;Missouri&quot;,
-  30: &quot;Montana&quot;,
-  31: &quot;Nebraska&quot;,
-  32: &quot;Nevada&quot;,
-  33: &quot;New Hampshire&quot;,
-  34: &quot;New Jersey&quot;,
-  35: &quot;New Mexico&quot;,
-  36: &quot;New York&quot;,
-  37: &quot;North Carolina&quot;,
-  38: &quot;North Dakota&quot;,
-  39: &quot;Ohio&quot;,
-  40: &quot;Oklahoma&quot;,
-  41: &quot;Oregon&quot;,
-  42: &quot;Pennsylvania&quot;,
-  44: &quot;Rhode Island&quot;,
-  45: &quot;South Carolina&quot;,
-  46: &quot;South Dakota&quot;,
-  47: &quot;Tennessee&quot;,
-  48: &quot;Texas&quot;,
-  49: &quot;Utah&quot;,
-  50: &quot;Vermont&quot;,
-  51: &quot;Virginia&quot;,
-  53: &quot;Washington&quot;,
-  54: &quot;West Virginia&quot;,
-  55: &quot;Wisconsin&quot;,
-  56: &quot;Wyoming&quot;,
-};
+export function partyNameNormalizer(partyNameString) {
+  if (!partyNameString) return &#x27;other&#x27;;
 
-// Move stateAbbrHash to module scope
-export const stateAbbrHash &#x3D; {
-  AL: &quot;Alabama&quot;,
-  AK: &quot;Alaska&quot;,
-  AS: &quot;American Samoa&quot;,
-  AZ: &quot;Arizona&quot;,
-  AR: &quot;Arkansas&quot;,
-  CA: &quot;California&quot;,
-  CO: &quot;Colorado&quot;,
-  CT: &quot;Connecticut&quot;,
-  DE: &quot;Delaware&quot;,
-  DC: &quot;District Of Columbia&quot;,
-  FM: &quot;Federated States Of Micronesia&quot;,
-  FL: &quot;Florida&quot;,
-  GA: &quot;Georgia&quot;,
-  GU: &quot;Guam&quot;,
-  HI: &quot;Hawaii&quot;,
-  ID: &quot;Idaho&quot;,
-  IL: &quot;Illinois&quot;,
-  IN: &quot;Indiana&quot;,
-  IA: &quot;Iowa&quot;,
-  KS: &quot;Kansas&quot;,
-  KY: &quot;Kentucky&quot;,
-  LA: &quot;Louisiana&quot;,
-  ME: &quot;Maine&quot;,
-  MH: &quot;Marshall Islands&quot;,
-  MD: &quot;Maryland&quot;,
-  MA: &quot;Massachusetts&quot;,
-  MI: &quot;Michigan&quot;,
-  MN: &quot;Minnesota&quot;,
-  MS: &quot;Mississippi&quot;,
-  MO: &quot;Missouri&quot;,
-  MT: &quot;Montana&quot;,
-  NE: &quot;Nebraska&quot;,
-  NV: &quot;Nevada&quot;,
-  NH: &quot;New Hampshire&quot;,
-  NJ: &quot;New Jersey&quot;,
-  NM: &quot;New Mexico&quot;,
-  NY: &quot;New York&quot;,
-  NC: &quot;North Carolina&quot;,
-  ND: &quot;North Dakota&quot;,
-  MP: &quot;Northern Mariana Islands&quot;,
-  OH: &quot;Ohio&quot;,
-  OK: &quot;Oklahoma&quot;,
-  OR: &quot;Oregon&quot;,
-  PW: &quot;Palau&quot;,
-  PA: &quot;Pennsylvania&quot;,
-  PR: &quot;Puerto Rico&quot;,
-  RI: &quot;Rhode Island&quot;,
-  SC: &quot;South Carolina&quot;,
-  SD: &quot;South Dakota&quot;,
-  TN: &quot;Tennessee&quot;,
-  TX: &quot;Texas&quot;,
-  UT: &quot;Utah&quot;,
-  VT: &quot;Vermont&quot;,
-  VI: &quot;Virgin Islands&quot;,
-  VA: &quot;Virginia&quot;,
-  WA: &quot;Washington&quot;,
-  WV: &quot;West Virginia&quot;,
-  WI: &quot;Wisconsin&quot;,
-  WY: &quot;Wyoming&quot;,
-};
+  const normalized &#x3D; _normalizeParty(partyNameString);
 
-/**
- *
- * @param {string} stateAbbr - Two letter state abbreviation
- * @returns {string} - The state name
- * @throws {Error} - If the state abbreviation is invalid.
- * @example
- * getStateNameFromStateAbbr(&#x27;AL&#x27;)
- * // returns &#x27;Alabama&#x27;
- *
- */
-export function stateAbbrToName(stateAbbr) {
-  if (!stateAbbr || typeof stateAbbr !&#x3D;&#x3D; &quot;string&quot;) return undefined;
-  const cleanAbbr &#x3D; stateAbbr.trim().toUpperCase();
-  return stateAbbrHash[cleanAbbr];
-}
-
-/**
- *
- * @param {string} stateFips - The state fips code.
- * @returns {string} - The state abbreviation
- * @throws {Error} - If the state fips code is invalid.
- * @example
- * getStateAbbrFromStateFips(&#x27;01&#x27;)
- * // returns &#x27;AL&#x27;
- *
- * @example
- * getStateAbbrFromStateFips(&#x27;36&#x27;)
- * // returns &#x27;NY&#x27;
- *
- * @example
- * getStateAbbrFromStateFips(&#x27;XX&#x27;)
- * // throws an error
- */
-
-export function getStateAbbrFromStateFips(stateFips) {
-  if (!stateFips) {
-    console.error(&quot;Missing FIPS code:&quot;, {
-      value: stateFips,
-      type: typeof stateFips,
-      expected: &quot;string or number FIPS code&quot;,
-      hint: &quot;FIPS code is required and cannot be null/undefined&quot;,
-    });
-    throw new Error(&quot;stateFips is required&quot;);
-  }
-
-  // Convert number to string if needed
-  const fipsStr &#x3D; String(stateFips);
-  // Pad single digit with leading zero
-  const paddedFips &#x3D; fipsStr.padStart(2, &quot;0&quot;);
-
-  if (paddedFips.length !&#x3D;&#x3D; 2) {
-    console.error(&quot;Invalid FIPS code length:&quot;, {
-      input: stateFips,
-      asString: fipsStr,
-      padded: paddedFips,
-      length: paddedFips.length,
-      expected: 2,
-      hint: &#x27;FIPS codes should be exactly 2 digits, like &quot;06&quot; for California&#x27;,
-    });
-    throw new Error(&quot;stateFips must be two characters&quot;);
-  }
-
-  if (!stateNameHash[paddedFips]) {
-    console.error(&quot;Invalid FIPS code:&quot;, {
-      input: stateFips,
-      processed: paddedFips,
-      validCodes: Object.keys(stateNameHash).join(&quot;, &quot;),
-      hint: &quot;Check if the FIPS code exists in the state database&quot;,
-    });
-    throw new Error(&quot;stateFips is invalid&quot;);
-  }
-
-  return stateFipsToAbbr(+paddedFips);
-}
-
-export function stateFipsToAbbr(stateFips) {
-  const stateFipsHash &#x3D; {
-    1: &quot;AL&quot;,
-    2: &quot;AK&quot;,
-    4: &quot;AZ&quot;,
-    5: &quot;AR&quot;,
-    6: &quot;CA&quot;,
-    8: &quot;CO&quot;,
-    9: &quot;CT&quot;,
-    10: &quot;DE&quot;,
-    11: &quot;DC&quot;,
-    12: &quot;FL&quot;,
-    13: &quot;GA&quot;,
-    15: &quot;HI&quot;,
-    16: &quot;ID&quot;,
-    17: &quot;IL&quot;,
-    18: &quot;IN&quot;,
-    19: &quot;IA&quot;,
-    20: &quot;KS&quot;,
-    21: &quot;KY&quot;,
-    22: &quot;LA&quot;,
-    23: &quot;ME&quot;,
-    24: &quot;MD&quot;,
-    25: &quot;MA&quot;,
-    26: &quot;MI&quot;,
-    27: &quot;MN&quot;,
-    28: &quot;MS&quot;,
-    29: &quot;MO&quot;,
-    30: &quot;MT&quot;,
-    31: &quot;NE&quot;,
-    32: &quot;NV&quot;,
-    33: &quot;NH&quot;,
-    34: &quot;NJ&quot;,
-    35: &quot;NM&quot;,
-    36: &quot;NY&quot;,
-    37: &quot;NC&quot;,
-    38: &quot;ND&quot;,
-    39: &quot;OH&quot;,
-    40: &quot;OK&quot;,
-    41: &quot;OR&quot;,
-    42: &quot;PA&quot;,
-    44: &quot;RI&quot;,
-    45: &quot;SC&quot;,
-    46: &quot;SD&quot;,
-    47: &quot;TN&quot;,
-    48: &quot;TX&quot;,
-    49: &quot;UT&quot;,
-    50: &quot;VT&quot;,
-    51: &quot;VA&quot;,
-    53: &quot;WA&quot;,
-    54: &quot;WV&quot;,
-    55: &quot;WI&quot;,
-    56: &quot;WY&quot;,
+  // Convert new format to legacy format
+  const legacyMap &#x3D; {
+    R: &#x27;rep&#x27;,
+    D: &#x27;dem&#x27;,
+    I: &#x27;ind&#x27;,
+    G: &#x27;green&#x27;,
+    L: &#x27;lib&#x27;,
+    CONST: &#x27;const&#x27;,
+    SOC: &#x27;soc&#x27;,
+    WF: &#x27;working&#x27;,
+    NP: &#x27;nonpartisan&#x27;,
+    UA: &#x27;unaffiliated&#x27;,
+    UNK: &#x27;other&#x27;,
   };
-  return stateFipsHash[stateFips];
+
+  return legacyMap[normalized] || &#x27;other&#x27;;
 }
 
-/**
- * @description Get the state code from the county fips string
- * @param {string} countyFips - The county fips code.
- * @returns {string} - The state fips code.
- * @example
- * getStateCodeFromCountyFips(&#x27;01001&#x27;)
- * // returns &#x27;01&#x27;
- * @example
- * getStateCodeFromCountyFips(01000)
- * // throws Error
- * @example
- * getStateCodeFromCountyFips(&#x27;01&#x27;)
- * // throws Error
- *
- */
-export function getStateCodeFromCountyFips(countyFips) {
-  if (!countyFips || typeof countyFips !&#x3D;&#x3D; &quot;string&quot;) {
-    console.error(&quot;Invalid county FIPS code:&quot;, {
-      value: countyFips,
-      type: typeof countyFips,
-      expected: &quot;string of 5 digits&quot;,
-      hint: &#x27;County FIPS should be a string like &quot;36001&quot;&#x27;,
-    });
-    throw new Error(&quot;Invalid county FIPS code&quot;);
-  }
-
-  // Only allow digits
-  if (!/^\d+$/.test(countyFips)) {
-    console.error(&quot;County FIPS contains non-digits:&quot;, {
-      value: countyFips,
-      match: countyFips.match(/\D+/g),
-      expected: &quot;only digits 0-9&quot;,
-      hint: &quot;Remove any special characters, letters, or spaces&quot;,
-    });
-    throw new Error(&quot;County FIPS code must contain only digits&quot;);
-  }
-
-  if (countyFips.length &amp;lt; 2) {
-    console.error(&quot;County FIPS code too short:&quot;, {
-      value: countyFips,
-      length: countyFips.length,
-      expected: &quot;5 digits (minimum 2)&quot;,
-      hint: &#x27;County FIPS should be 5 digits, like &quot;36001&quot;&#x27;,
-    });
-    throw new Error(&quot;Invalid county FIPS code length&quot;);
-  }
-
-  return countyFips.slice(0, 2);
-}
+// Re-export universal helpers
+export {
+  parseVotes,
+  cleanCandidateName,
+  cleanCandidateNames,
+  splitName,
+  formatNameForDisplay,
+} from &#x27;./src/universal-helpers.js&#x27;;
 
 /**
- * @desc Given the absolute number of votes a candidate has received, and the total number of votes in the election, returns the percentage of votes the candidate has received.
+ * Given the absolute number of votes a candidate has received, and the total number of votes in the election, returns the percentage of votes the candidate has received.
  * @param {number} candidateVote - The number of votes the candidate has received.
- * @param {number} totalVotes - The total number of votes in the election.
+ * @param {number} totalVote - The total number of votes in the election.
  * @returns {string} - The percentage of votes the candidate has received, formatted to one decimal place.
  * @example
  * candidateVotePercentage(100, 200)
@@ -393,11 +176,11 @@ export function getStateCodeFromCountyFips(countyFips) {
 export function candidateVotePercentage(candidateVote, totalVote) {
   // Handle null/undefined inputs
   if (candidateVote &#x3D;&#x3D; null || totalVote &#x3D;&#x3D; null) {
-    console.warn(&quot;Null or undefined vote values:&quot;, {
+    console.warn(&#x27;Null or undefined vote values:&#x27;, {
       candidateVote,
       totalVote,
     });
-    return &quot;NaN&quot;;
+    return &#x27;NaN&#x27;;
   }
 
   // Convert inputs to numbers
@@ -406,29 +189,29 @@ export function candidateVotePercentage(candidateVote, totalVote) {
 
   // Handle NaN after conversion
   if (isNaN(candidateNum) || isNaN(totalNum)) {
-    console.warn(&quot;Non-numeric vote values:&quot;, {
+    console.warn(&#x27;Non-numeric vote values:&#x27;, {
       candidateVote,
       totalVote,
     });
-    return &quot;NaN&quot;;
+    return &#x27;NaN&#x27;;
   }
 
   // Handle zero total votes
   if (totalNum &#x3D;&#x3D;&#x3D; 0) {
-    console.warn(&quot;Division by zero:&quot;, {
+    console.warn(&#x27;Division by zero:&#x27;, {
       candidateVote,
       totalVote,
     });
-    return &quot;NaN&quot;;
+    return &#x27;NaN&#x27;;
   }
 
   // Handle negative values
   if (candidateNum &amp;lt; 0 || totalNum &amp;lt; 0) {
-    console.warn(&quot;Negative vote values:&quot;, {
+    console.warn(&#x27;Negative vote values:&#x27;, {
       candidateVote,
       totalVote,
     });
-    return &quot;NaN&quot;;
+    return &#x27;NaN&#x27;;
   }
 
   // Calculate percentage (allow negative values)
@@ -437,7 +220,7 @@ export function candidateVotePercentage(candidateVote, totalVote) {
 }
 
 /**
- * @desc Given an array of candidate objects, returns a sorted array of candidate objects, sorted by the number of votes they have received with the specified sort function.
+ * @description Given an array of candidate objects, returns a sorted array of candidate objects, sorted by the number of votes they have received with the specified sort function.
  *
  * @param {Array} candidates - An array of candidate objects.
  * @param {function(number, number): number} [sortFunction] - The function to use to sort the candidates (like d3.descending)
@@ -454,7 +237,7 @@ export function candidateVotePercentage(candidateVote, totalVote) {
  * &#x60;sortFunction&#x60; if you need a different order – its contract is identical to
  * &#x60;Array.prototype.sort&#x60;.
  *
- * @typedef {Object} Candidate
+ * @typedef {object} Candidate
  * @property {number|string} candidatevotes – Vote total for the candidate.
  * @property {any} [*] – Additional properties are allowed and untouched.
  *
@@ -484,62 +267,62 @@ export function candidateVotePercentage(candidateVote, totalVote) {
  */
 export function sortCandidatesByVotes(raceCandidateArray, sortFunction) {
   if (!raceCandidateArray) {
-    console.error(&quot;Invalid candidates array:&quot;, {
+    console.error(&#x27;Invalid candidates array:&#x27;, {
       value: raceCandidateArray,
       type: typeof raceCandidateArray,
-      expected: &quot;array of candidate objects&quot;,
+      expected: &#x27;array of candidate objects&#x27;,
       hint: &quot;Make sure you&#x27;re passing a valid array of candidates&quot;,
     });
     return undefined;
   }
 
   if (!Array.isArray(raceCandidateArray)) {
-    console.error(&quot;Candidates must be an array:&quot;, {
+    console.error(&#x27;Candidates must be an array:&#x27;, {
       value: raceCandidateArray,
       type: typeof raceCandidateArray,
-      expected: &quot;array&quot;,
-      hint: &quot;Convert your data to an array before sorting&quot;,
+      expected: &#x27;array&#x27;,
+      hint: &#x27;Convert your data to an array before sorting&#x27;,
     });
     return undefined;
   }
 
   if (raceCandidateArray.length &#x3D;&#x3D;&#x3D; 0) {
-    console.error(&quot;Empty candidates array:&quot;, {
+    console.error(&#x27;Empty candidates array:&#x27;, {
       value: raceCandidateArray,
       length: 0,
-      expected: &quot;at least one candidate&quot;,
-      hint: &quot;Check why your candidates array is empty&quot;,
+      expected: &#x27;at least one candidate&#x27;,
+      hint: &#x27;Check why your candidates array is empty&#x27;,
     });
     return undefined;
   }
 
   if (raceCandidateArray.length &#x3D;&#x3D;&#x3D; 1) {
-    console.warn(&quot;Single candidate array:&quot;, {
+    console.warn(&#x27;Single candidate array:&#x27;, {
       candidate: raceCandidateArray[0],
-      hint: &quot;Sorting a single candidate might indicate a data issue&quot;,
+      hint: &#x27;Sorting a single candidate might indicate a data issue&#x27;,
     });
     return raceCandidateArray;
   }
 
   // Default descending sort if no function provided or if function is invalid
   const safeSortFunction &#x3D;
-    typeof sortFunction &#x3D;&#x3D;&#x3D; &quot;function&quot; ? sortFunction : (a, b) &#x3D;&gt; b - a;
+    typeof sortFunction &#x3D;&#x3D;&#x3D; &#x27;function&#x27; ? sortFunction : (a, b) &#x3D;&gt; b - a;
 
   try {
     return raceCandidateArray.sort(function (x, y) {
       // Log any candidates with missing or invalid vote counts
-      if (!(&quot;candidatevotes&quot; in x)) {
-        console.error(&quot;Candidate missing votes:&quot;, {
+      if (!(&#x27;candidatevotes&#x27; in x)) {
+        console.error(&#x27;Candidate missing votes:&#x27;, {
           candidate: x,
-          expected: &quot;candidatevotes property&quot;,
-          hint: &quot;Each candidate must have a candidatevotes property&quot;,
+          expected: &#x27;candidatevotes property&#x27;,
+          hint: &#x27;Each candidate must have a candidatevotes property&#x27;,
         });
       }
-      if (!(&quot;candidatevotes&quot; in y)) {
-        console.error(&quot;Candidate missing votes:&quot;, {
+      if (!(&#x27;candidatevotes&#x27; in y)) {
+        console.error(&#x27;Candidate missing votes:&#x27;, {
           candidate: y,
-          expected: &quot;candidatevotes property&quot;,
-          hint: &quot;Each candidate must have a candidatevotes property&quot;,
+          expected: &#x27;candidatevotes property&#x27;,
+          hint: &#x27;Each candidate must have a candidatevotes property&#x27;,
         });
       }
 
@@ -549,21 +332,21 @@ export function sortCandidatesByVotes(raceCandidateArray, sortFunction) {
 
       // Log problematic vote values
       if (isNaN(xVotes)) {
-        console.error(&quot;Invalid vote count:&quot;, {
+        console.error(&#x27;Invalid vote count:&#x27;, {
           candidate: x,
           voteValue: x?.candidatevotes,
           convertedTo: xVotes,
-          expected: &quot;numeric value&quot;,
-          hint: &quot;Vote counts must be convertible to numbers&quot;,
+          expected: &#x27;numeric value&#x27;,
+          hint: &#x27;Vote counts must be convertible to numbers&#x27;,
         });
       }
       if (isNaN(yVotes)) {
-        console.error(&quot;Invalid vote count:&quot;, {
+        console.error(&#x27;Invalid vote count:&#x27;, {
           candidate: y,
           voteValue: y?.candidatevotes,
           convertedTo: yVotes,
-          expected: &quot;numeric value&quot;,
-          hint: &quot;Vote counts must be convertible to numbers&quot;,
+          expected: &#x27;numeric value&#x27;,
+          hint: &#x27;Vote counts must be convertible to numbers&#x27;,
         });
       }
 
@@ -574,10 +357,10 @@ export function sortCandidatesByVotes(raceCandidateArray, sortFunction) {
 
       // Handle Infinity cases
       if (!isFinite(xVotes) || !isFinite(yVotes)) {
-        console.warn(&quot;Non-finite vote count:&quot;, {
+        console.warn(&#x27;Non-finite vote count:&#x27;, {
           values: { x: xVotes, y: yVotes },
-          handling: &quot;Using sign to determine order&quot;,
-          hint: &quot;Check for division by zero or very large numbers&quot;,
+          handling: &#x27;Using sign to determine order&#x27;,
+          hint: &#x27;Check for division by zero or very large numbers&#x27;,
         });
       }
       if (!isFinite(xVotes) &amp;amp;&amp;amp; !isFinite(yVotes)) return 0;
@@ -587,88 +370,44 @@ export function sortCandidatesByVotes(raceCandidateArray, sortFunction) {
       try {
         return safeSortFunction(xVotes, yVotes);
       } catch (err) {
-        console.error(&quot;Sort function failed:&quot;, {
+        console.error(&#x27;Sort function failed:&#x27;, {
           error: err.message,
           values: { x: xVotes, y: yVotes },
           sortFunction: sortFunction?.toString(),
-          fallback: &quot;Using default descending sort&quot;,
-          hint: &quot;Check your sort function for errors&quot;,
+          fallback: &#x27;Using default descending sort&#x27;,
+          hint: &#x27;Check your sort function for errors&#x27;,
         });
         return yVotes - xVotes;
       }
     });
   } catch (err) {
-    console.error(&quot;Sorting failed:&quot;, {
+    console.error(&#x27;Sorting failed:&#x27;, {
       error: err.message,
       array: raceCandidateArray,
       length: raceCandidateArray.length,
       sampleValues: raceCandidateArray.slice(0, 3),
-      handling: &quot;Returning original array&quot;,
-      hint: &quot;Check array contents and sort function&quot;,
+      handling: &#x27;Returning original array&#x27;,
+      hint: &#x27;Check array contents and sort function&#x27;,
     });
     return raceCandidateArray;
   }
 }
 
 /**
- *
- * @param {string} stateFips
- * @returns {string} - The state name
- * @throws {Error} - If the state fips code is invalid.
- * @example
- * stateFipsToName(&#x27;01&#x27;)
- * // returns &#x27;Alabama&#x27;
- *
- */
-
-export function stateFipsToName(stateFips) {
-  return stateNameHash[stateFips];
-}
-
-/**
- * @description Get the state fips code from the abbreviation, like &#x27;NY&#x27; to &#x27;36&#x27;
- * @param {string} stateAbbr - The state abbreviation.
- * @returns {string} - The state fips code.
- * @example
- * stateAbbrToFips(&#x27;NY&#x27;)
- * // returns &#x27;36&#x27;
- */
-export function stateAbbrToFips(stateAbbr) {
-  if (!stateAbbr) return undefined;
-  const stateName &#x3D; stateAbbrToName(stateAbbr);
-  if (!stateName) return undefined;
-  return Object.keys(stateNameHash).find(
-    (key) &#x3D;&gt; stateNameHash[key] &#x3D;&#x3D;&#x3D; stateName
-  );
-}
-
-/**
- *
- * @param {string} stateName
- * @returns {string} - The state fips code
- * @throws {Error} - If the state name is invalid.
- * @example
- * getStateFipsFromStateName(&#x27;Alabama&#x27;)
- * // returns &#x27;01&#x27;
- */
-export function stateNameToFips(stateName) {
-  return Object.keys(stateNameHash).find(
-    (key) &#x3D;&gt; stateNameHash[key] &#x3D;&#x3D;&#x3D; stateName
-  );
-}
-
-/**
  * @param {string} raceType
- * @returns {array} - An array of the available district types
+ * @returns {Array} - An array of the available district types
  * @example
  * boundariesAvailableForRaceType(&#x27;president&#x27;)
  * // returns [&#x27;state&#x27;, &#x27;county&#x27;]
  * @example
  * boundariesAvailableForRaceType(&#x27;senate&#x27;)
- * // returns [&#x27;state&#x27;]
+ * // returns [&#x27;county&#x27;]
  * @example
  * boundariesAvailableForRaceType(&#x27;house&#x27;)
  * // returns [&#x27;district&#x27;]
+ * @example
+ * boundariesAvailableForRaceType(&#x27;governor&#x27;)
+ * // returns [&#x27;state&#x27;, &#x27;county&#x27;]
  * @example
  * boundariesAvailableForRaceType(2016)
  * // returns null
@@ -676,13 +415,20 @@ export function stateNameToFips(stateName) {
 
 export function boundariesAvailableForRaceType(raceType) {
   const availableBoundaries &#x3D; [];
-  if (raceType &#x3D;&#x3D;&#x3D; &quot;president&quot;) {
-    availableBoundaries.push(&quot;state&quot;);
-    availableBoundaries.push(&quot;county&quot;);
-  } else if (raceType &#x3D;&#x3D;&#x3D; &quot;senate&quot;) {
-    availableBoundaries.push(&quot;county&quot;);
-  } else if (raceType &#x3D;&#x3D;&#x3D; &quot;house&quot;) {
-    availableBoundaries.push(&quot;district&quot;);
+  if (raceType &#x3D;&#x3D;&#x3D; &#x27;president&#x27;) {
+    availableBoundaries.push(&#x27;state&#x27;);
+    availableBoundaries.push(&#x27;county&#x27;);
+  } else if (raceType &#x3D;&#x3D;&#x3D; &#x27;senate&#x27;) {
+    // Senate races are statewide — STATE is the natural boundary (a senate
+    // choropleth colors states by winner). County is also valid where a state
+    // reports senate returns by county.
+    availableBoundaries.push(&#x27;state&#x27;);
+    availableBoundaries.push(&#x27;county&#x27;);
+  } else if (raceType &#x3D;&#x3D;&#x3D; &#x27;house&#x27;) {
+    availableBoundaries.push(&#x27;district&#x27;);
+  } else if (raceType &#x3D;&#x3D;&#x3D; &#x27;governor&#x27;) {
+    availableBoundaries.push(&#x27;state&#x27;);
+    availableBoundaries.push(&#x27;county&#x27;);
   } else return null;
   return availableBoundaries;
 }
@@ -706,10 +452,355 @@ export function isBoundaryAvailableForRaceType(raceType, boundaryType) {
   return availableBoundaries.includes(boundaryType);
 }
 
-// Configuration
-const config &#x3D; {
-  votePercentDecimalPlaces: 1,
+// &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+// INTERNATIONAL PARTY COLOR SYSTEM
+// &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
+/**
+ * International Party Color System
+ *
+ * Provides standardized colors for political parties across different countries
+ * based on established international color conventions and ideological spectrum.
+ *
+ * Features:
+ * - Ideological spectrum-based color mapping
+ * - Country-specific party mappings for US, UK, DE, FR, CA, AU
+ * - Vote share intensity adjustments using HSL manipulation
+ * - Extensible for new countries and electoral systems
+ */
+
+/**
+ * Core party color definitions using established international conventions
+ */
+const PARTY_COLORS &#x3D; {
+  // &#x3D;&#x3D;&#x3D; IDEOLOGICAL SPECTRUM &#x3D;&#x3D;&#x3D;
+  // Left-wing parties (Social Democratic, Socialist, Communist)
+  &#x27;social-democratic&#x27;: &#x27;#E53E3E&#x27;, // Red - International socialist color
+  socialist: &#x27;#C53030&#x27;, // Darker red
+  communist: &#x27;#9B2C2C&#x27;, // Deep red
+  labour: &#x27;#E53E3E&#x27;, // Red (UK Labour, Australian Labor, etc.)
+
+  // Center-left parties (Liberal, Progressive)
+  liberal: &#x27;#3182CE&#x27;, // Blue - Liberal tradition
+  progressive: &#x27;#2B6CB0&#x27;, // Blue-progressive
+  democrat: &#x27;#3182CE&#x27;, // Blue (US Democratic tradition)
+
+  // Center parties (Centrist, Independent)
+  centrist: &#x27;#805AD5&#x27;, // Purple - Middle ground
+  independent: &#x27;#718096&#x27;, // Gray - Non-partisan
+  moderate: &#x27;#4A5568&#x27;, // Dark gray
+
+  // Center-right parties (Conservative, Christian Democratic)
+  conservative: &#x27;#1A365D&#x27;, // Dark blue (Conservative tradition)
+  &#x27;christian-democratic&#x27;: &#x27;#2D3748&#x27;, // Dark blue-gray
+  republican: &#x27;#E53E3E&#x27;, // Red (US Republican tradition)
+
+  // Right-wing parties (Nationalist, Populist)
+  nationalist: &#x27;#744210&#x27;, // Brown - Traditional right-wing
+  populist: &#x27;#F56500&#x27;, // Orange - Modern populist movements
+  libertarian: &#x27;#ECC94B&#x27;, // Yellow-gold - Individual freedom
+
+  // Green parties (Environmental)
+  green: &#x27;#38A169&#x27;, // Green - Universal environmental color
+  ecological: &#x27;#2F855A&#x27;, // Darker green
+
+  // Other common party types
+  other: &#x27;#A0AEC0&#x27;, // Light gray - Catch-all
+  unknown: &#x27;#E2E8F0&#x27;, // Very light gray - No data
 };
+
+/**
+ * Country-specific party mappings
+ * Maps actual party names/abbreviations to ideological categories
+ */
+const COUNTRY_PARTY_MAPPINGS &#x3D; {
+  US: {
+    // United States
+    dem: &#x27;democrat&#x27;,
+    democratic: &#x27;democrat&#x27;,
+    democrat: &#x27;democrat&#x27;,
+    d: &#x27;democrat&#x27;, // Normalized Democratic party
+    rep: &#x27;republican&#x27;,
+    republican: &#x27;republican&#x27;,
+    gop: &#x27;republican&#x27;,
+    r: &#x27;republican&#x27;, // Normalized Republican party
+    green: &#x27;green&#x27;,
+    grn: &#x27;green&#x27;, // Green party abbreviation
+    g: &#x27;green&#x27;, // Normalized Green party
+    libertarian: &#x27;libertarian&#x27;,
+    lib: &#x27;libertarian&#x27;, // Libertarian abbreviation
+    l: &#x27;libertarian&#x27;, // Normalized Libertarian party
+    independent: &#x27;independent&#x27;,
+    ind: &#x27;independent&#x27;,
+  },
+
+  UK: {
+    // United Kingdom
+    labour: &#x27;labour&#x27;,
+    lab: &#x27;labour&#x27;,
+    conservative: &#x27;conservative&#x27;,
+    con: &#x27;conservative&#x27;,
+    tory: &#x27;conservative&#x27;,
+    &#x27;liberal-democrat&#x27;: &#x27;liberal&#x27;,
+    libdem: &#x27;liberal&#x27;,
+    ld: &#x27;liberal&#x27;,
+    green: &#x27;green&#x27;,
+    snp: &#x27;nationalist&#x27;, // Scottish National Party
+    ukip: &#x27;populist&#x27;, // UK Independence Party
+    brexit: &#x27;populist&#x27;, // Brexit Party
+  },
+
+  DE: {
+    // Germany
+    spd: &#x27;social-democratic&#x27;, // Social Democratic Party
+    cdu: &#x27;conservative&#x27;, // Christian Democratic Union
+    csu: &#x27;conservative&#x27;, // Christian Social Union
+    fdp: &#x27;liberal&#x27;, // Free Democratic Party
+    linke: &#x27;socialist&#x27;, // The Left
+    gruene: &#x27;green&#x27;, // Alliance 90/The Greens
+    afd: &#x27;populist&#x27;, // Alternative for Germany
+  },
+
+  FR: {
+    // France
+    ps: &#x27;social-democratic&#x27;, // Socialist Party
+    lr: &#x27;conservative&#x27;, // The Republicans
+    &#x27;en-marche&#x27;: &#x27;centrist&#x27;, // En Marche (Macron)
+    fn: &#x27;populist&#x27;, // National Front
+    rn: &#x27;populist&#x27;, // National Rally
+    fi: &#x27;socialist&#x27;, // France Insoumise
+    eelv: &#x27;green&#x27;, // Europe Ecology – The Greens
+  },
+
+  CA: {
+    // Canada
+    liberal: &#x27;liberal&#x27;,
+    conservative: &#x27;conservative&#x27;,
+    ndp: &#x27;social-democratic&#x27;, // New Democratic Party
+    bloc: &#x27;nationalist&#x27;, // Bloc Québécois
+    green: &#x27;green&#x27;,
+  },
+
+  AU: {
+    // Australia
+    labor: &#x27;labour&#x27;, // Australian Labor Party
+    alp: &#x27;labour&#x27;,
+    liberal: &#x27;conservative&#x27;, // Liberal Party (center-right in AU)
+    nationals: &#x27;conservative&#x27;, // National Party
+    greens: &#x27;green&#x27;,
+    &#x27;one-nation&#x27;: &#x27;populist&#x27;, // One Nation
+  },
+};
+
+/**
+ * Get the appropriate color for a political party
+ *
+ * @param {string} partyName - The party name or abbreviation
+ * @param {string} [country&#x3D;&#x27;US&#x27;] - ISO country code (default: US)
+ * @param {object} [options&#x3D;{}] - Additional options
+ * @param {boolean} [options.normalize&#x3D;true] - Whether to normalize party name first
+ * @returns {string} Hex color code for the party
+ *
+ * @example
+ * getPartyColor(&#x27;DEM&#x27;) // Returns &#x27;#3182CE&#x27; (blue)
+ * getPartyColor(&#x27;Conservative&#x27;, &#x27;UK&#x27;) // Returns &#x27;#1A365D&#x27; (dark blue)
+ * getPartyColor(&#x27;SPD&#x27;, &#x27;DE&#x27;) // Returns &#x27;#E53E3E&#x27; (red)
+ */
+export function getPartyColor(partyName, country &#x3D; &#x27;US&#x27;, options &#x3D; {}) {
+  const { normalize &#x3D; true } &#x3D; options;
+
+  if (!partyName) return PARTY_COLORS[&#x27;unknown&#x27;];
+
+  // Normalize party name if requested
+  let normalizedParty &#x3D; partyName;
+  if (normalize) {
+    normalizedParty &#x3D; _normalizeParty(partyName);
+  }
+
+  // Convert to lowercase for lookup
+  const lowerParty &#x3D; normalizedParty.toLowerCase();
+
+  // Check country-specific mappings first
+  const countryMappings &#x3D; COUNTRY_PARTY_MAPPINGS[country.toUpperCase()] || {};
+  const ideologicalCategory &#x3D; countryMappings[lowerParty];
+
+  if (ideologicalCategory &amp;amp;&amp;amp; PARTY_COLORS[ideologicalCategory]) {
+    return PARTY_COLORS[ideologicalCategory];
+  }
+
+  // Try direct color lookup (for ideological categories)
+  if (PARTY_COLORS[lowerParty]) {
+    return PARTY_COLORS[lowerParty];
+  }
+
+  // Fallback to &#x27;other&#x27; color
+  return PARTY_COLORS[&#x27;other&#x27;];
+}
+
+/**
+ * Get color with vote share intensity
+ * Adjusts color saturation/brightness based on vote share for more nuanced visualization
+ *
+ * @param {string} partyName - The party name or abbreviation
+ * @param {number} voteShare - Vote share as decimal (0.0 to 1.0)
+ * @param {string} [country&#x3D;&#x27;US&#x27;] - ISO country code
+ * @returns {string} Hex color code adjusted for vote share
+ *
+ * @example
+ * getPartyColorWithIntensity(&#x27;DEM&#x27;, 0.6) // Darker blue for 60% vote share
+ * getPartyColorWithIntensity(&#x27;REP&#x27;, 0.4) // Lighter red for 40% vote share
+ */
+export function getPartyColorWithIntensity(
+  partyName,
+  voteShare,
+  country &#x3D; &#x27;US&#x27;
+) {
+  const baseColor &#x3D; getPartyColor(partyName, country);
+
+  if (!voteShare || voteShare &amp;lt; 0 || voteShare &gt; 1) {
+    return baseColor;
+  }
+
+  // Convert hex to HSL for easier manipulation
+  const hsl &#x3D; hexToHsl(baseColor);
+  if (!hsl) return baseColor;
+
+  // Adjust lightness based on vote share
+  // Higher vote share &#x3D; darker (more saturated) color
+  // Lower vote share &#x3D; lighter (less saturated) color
+  const minLightness &#x3D; 20; // Darkest color at 100% vote share
+  const maxLightness &#x3D; 70; // Lightest color at ~30% vote share
+  const adjustedLightness &#x3D;
+    maxLightness - voteShare * (maxLightness - minLightness);
+
+  return hslToHex(hsl.h, hsl.s, Math.max(minLightness, adjustedLightness));
+}
+
+/**
+ * Get all available party colors for a country
+ * Useful for generating legends or color palettes
+ *
+ * @param {string} [country&#x3D;&#x27;US&#x27;] - ISO country code
+ * @returns {object} Map of party names to colors
+ */
+export function getCountryPartyColors(country &#x3D; &#x27;US&#x27;) {
+  const countryMappings &#x3D; COUNTRY_PARTY_MAPPINGS[country.toUpperCase()] || {};
+  const result &#x3D; {};
+
+  for (const [partyName, ideologicalCategory] of Object.entries(
+    countryMappings
+  )) {
+    result[partyName] &#x3D;
+      PARTY_COLORS[ideologicalCategory] || PARTY_COLORS[&#x27;other&#x27;];
+  }
+
+  return result;
+}
+
+/**
+ * Helper function to convert hex color to HSL
+ * @param hex
+ * @private
+ */
+function hexToHsl(hex) {
+  // Remove # if present
+  hex &#x3D; hex.replace(&#x27;#&#x27;, &#x27;&#x27;);
+
+  // Parse RGB values
+  const r &#x3D; parseInt(hex.substr(0, 2), 16) / 255;
+  const g &#x3D; parseInt(hex.substr(2, 2), 16) / 255;
+  const b &#x3D; parseInt(hex.substr(4, 2), 16) / 255;
+
+  const max &#x3D; Math.max(r, g, b);
+  const min &#x3D; Math.min(r, g, b);
+  const diff &#x3D; max - min;
+
+  let h &#x3D; 0;
+  let s &#x3D; 0;
+  const l &#x3D; (max + min) / 2;
+
+  if (diff !&#x3D;&#x3D; 0) {
+    s &#x3D; l &gt; 0.5 ? diff / (2 - max - min) : diff / (max + min);
+
+    switch (max) {
+      case r:
+        h &#x3D; ((g - b) / diff) % 6;
+        break;
+      case g:
+        h &#x3D; (b - r) / diff + 2;
+        break;
+      case b:
+        h &#x3D; (r - g) / diff + 4;
+        break;
+    }
+    h *&#x3D; 60;
+    if (h &amp;lt; 0) h +&#x3D; 360;
+  }
+
+  return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+}
+
+/**
+ * Helper function to convert HSL to hex color
+ * @param h
+ * @param s
+ * @param l
+ * @private
+ */
+function hslToHex(h, s, l) {
+  h &#x3D; h % 360;
+  s &#x3D; s / 100;
+  l &#x3D; l / 100;
+
+  const c &#x3D; (1 - Math.abs(2 * l - 1)) * s;
+  const x &#x3D; c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m &#x3D; l - c / 2;
+
+  let r &#x3D; 0,
+    g &#x3D; 0,
+    b &#x3D; 0;
+
+  if (h &gt;&#x3D; 0 &amp;amp;&amp;amp; h &amp;lt; 60) {
+    r &#x3D; c;
+    g &#x3D; x;
+    b &#x3D; 0;
+  } else if (h &gt;&#x3D; 60 &amp;amp;&amp;amp; h &amp;lt; 120) {
+    r &#x3D; x;
+    g &#x3D; c;
+    b &#x3D; 0;
+  } else if (h &gt;&#x3D; 120 &amp;amp;&amp;amp; h &amp;lt; 180) {
+    r &#x3D; 0;
+    g &#x3D; c;
+    b &#x3D; x;
+  } else if (h &gt;&#x3D; 180 &amp;amp;&amp;amp; h &amp;lt; 240) {
+    r &#x3D; 0;
+    g &#x3D; x;
+    b &#x3D; c;
+  } else if (h &gt;&#x3D; 240 &amp;amp;&amp;amp; h &amp;lt; 300) {
+    r &#x3D; x;
+    g &#x3D; 0;
+    b &#x3D; c;
+  } else if (h &gt;&#x3D; 300 &amp;amp;&amp;amp; h &amp;lt; 360) {
+    r &#x3D; c;
+    g &#x3D; 0;
+    b &#x3D; x;
+  }
+
+  r &#x3D; Math.round((r + m) * 255);
+  g &#x3D; Math.round((g + m) * 255);
+  b &#x3D; Math.round((b + m) * 255);
+
+  return &#x27;#&#x27; + [r, g, b].map((x) &#x3D;&gt; x.toString(16).padStart(2, &#x27;0&#x27;)).join(&#x27;&#x27;);
+}
+
+// Re-export display names for candidates and county-equivalents
+export {
+  nameCase,
+  commonName,
+  surnameOf,
+  countyEquivalentLabel,
+  COMMON_CANDIDATE_NAMES,
+} from &#x27;./src/names.js&#x27;;
 </code></pre>
           </article>
         </div>
@@ -720,7 +811,7 @@ const config &#x3D; {
   <footer id="jsdoc-footer" class="jsdoc-footer">
     <div id="jsdoc-footer-container">
       <p>
-        Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc</a> 3.6.11 on May 14, 2025.
+        Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc</a> 3.6.11 on December 18, 2026.
       </p>
     </div>
   </footer>
